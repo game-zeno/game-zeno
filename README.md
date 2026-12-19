@@ -1,13 +1,18 @@
 # Game Zeno — PC Games Library
 
-A responsive static recreation of the Game Zeno Google Sites homepage, built with plain HTML, CSS, and JavaScript.
+A responsive static recreation of the public Game Zeno Google Sites catalogue.
 
 ## Features
-- Dark gaming-inspired responsive design with lime accents.
-- Welcome, quick-start guide, announcements, newly-added games, and A–Z catalogue sections.
-- Search, alphabetical filters, A–Z/Z–A sorting, and game detail dialogs.
+- Gaming-themed responsive layout.
+- Welcome/how-to-download, announcements, newly-added titles, and game catalogue.
+- Separate filters for **Pre-installed PC Games**, **More Pre-installed Games**, **Classic Games**, and **Emulator Games**.
+- Search, A–Z letter filter, sorting, and category counts.
+- Every game card is a direct, one-click outbound link.
 - Mobile navigation and Ctrl/⌘ + K search shortcut.
 - GitHub Pages deployment workflow.
+
+## Outbound links
+The original Google Sites cards redirect to third-party `.rar` game archives. This recreation does not reproduce those archive URLs. PC catalogue cards open the matching Steam store search; emulator catalogue cards open a web search for the title's official publisher/store page. This retains one-click outbound navigation while directing visitors toward legitimate sources.
 
 ## Run locally
 Open `index.html` in a browser, or run:
@@ -18,13 +23,8 @@ python -m http.server 8000
 
 Then visit http://localhost:8000.
 
-## Customize
-Edit the `games` array in `script.js`. Add verified publisher/store URLs to `officialUrl` for the game details popup.
+## Customize the catalogue
+Edit `sourceGroups` and `featuredTitles` near the top of `script.js`. Update `officialDestination(game)` if you have verified, authorized product URLs for particular titles.
 
-The current catalogue is sample content for the recreated layout; update it with the exact titles and official links from your source site. This project is a catalogue interface and does not host game installers.
-
-## Deploy
-The included GitHub Actions workflow deploys the repository root to GitHub Pages. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
-
-## Reference
-Recreated from the publicly shared Game Zeno page structure: welcome/how-to-download, announcements, newly-added PC games, and an A–Z pre-installed games catalogue. Some catalogue names and text are representative until the full source content is confirmed.
+## Deploy with GitHub Pages
+The `.github/workflows/pages.yml` workflow publishes the repository root after a push to `main`. In the repository, open **Settings → Pages** and set the source to **GitHub Actions**.
