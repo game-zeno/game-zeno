@@ -1068,6 +1068,24 @@ async function initializeGameCatalogue() {
   } catch (error) {
     console.warn('Game Zeno: using default catalogue because game overrides could not be loaded.', error);
   }
+  const dbConfig = window.GAMEZENO_SUPABASE_CONFIG || {};
+  if (dbConfig.url && dbConfig.publishableKey) {
+    try {
+      const dbResponse = await fetch(dbConfig.url.replace(/\/$/, '') + '/rest/v1/games?select=base_title,display_name,thumbnail_url,redirect_url', {
+        headers: { apikey: dbConfig.publishableKey, Authorization: 'Bearer ' + dbConfig.publishableKey }
+      });
+      if (!dbResponse.ok) throw new Error('Supabase HTTP ' + dbResponse.status);
+      const records = await dbResponse.json();
+      const byTitle = new Map(records.map(row => [row.base_title, row]));
+      for (const game of games) {
+        const row = byTitle.get(game.baseTitle);
+        if (!row) continue;
+        if (row.display_name) { game.title = row.display_name; game.glyph = game.title.replace(/^The /i, '')[0] || 'G'; }
+        if (typeof row.thumbnail_url === 'string') game.cover = row.thumbnail_url;
+        if (typeof row.redirect_url === 'string') game.customRedirect = row.redirect_url;
+      }
+    } catch (error) { console.warn('Supabase catalogue unavailable; using bundled game data.', error); }
+  }
   featured = featuredTitles.map(title => games.find(game => game.baseTitle === title)).filter(Boolean);
   renderNewGames();
   renderCatalogue();
