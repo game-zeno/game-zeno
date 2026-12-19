@@ -1072,6 +1072,7 @@ async function initializeGameCatalogue() {
   if (dbConfig.url && dbConfig.publishableKey) {
     try {
       const dbResponse = await fetch(dbConfig.url.replace(/\/$/, '') + '/rest/v1/games?select=base_title,display_name,thumbnail_url,redirect_url', {
+        cache: 'no-store',
         headers: { apikey: dbConfig.publishableKey, Authorization: 'Bearer ' + dbConfig.publishableKey }
       });
       if (!dbResponse.ok) throw new Error('Supabase HTTP ' + dbResponse.status);
