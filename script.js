@@ -19,6 +19,34 @@ Animal Crossing - New Horizons|Demon Slayer - The Hinokami Chronicles|Fight Nigh
   `
 };
 
+const originalCovers = {
+  "Call of Duty: Modern Warfare 4": "https://sites.google.com/sitesv-images-rt/APXyLQcf2rkZKd27RKE0SXQZYB-CqWdm0vYjMqLZq3Jdwk8zZG0TVzXNDzIE_MSGe-mVyI0RUi3r27AP2r8r0EWz11p75yjXRfagNYXP8lPAhqSb6ZaVo6SR18_qAItmRpSAi35b4xmbnTknvks054Cjr-bGdg2XLpRmGhyo2Ux_KZkxUYqlNiLhPpTZ_bEnOWZOqSKAeDJlek7yyqZd8Ow6w4Y8f5OWAUHfhoBCNhCYAkI%3Dw1280",
+  "Prison Architect": "https://sites.google.com/sitesv-images-rt/APXyLQfhS73D5OQla8_3-sYxzyAV7yS7GbXsvA8FHkn0IALPUM3ur_6XBHlNv4zJKG-oZ82hp566E6BuxBjtlyLXlNcFe9zScQZ7GwfEI7TCHU_JdAILSUS7WIdEYld21rr2E9LcF66HJ8LCtmI9jvl2lyL0xPIYloRb6Z6yqq9m1H7b_do1hHEEylyYm9LAn4aA9-CcI5qof41PZZVUgVTBCiZvSqjSnCmoledbfGFBFyk%3Dw1280",
+  "Qliphah in Providences Shadow": "https://sites.google.com/sitesv-images-rt/APXyLQfujp8VZ-Qzsxcm0XsA9xXh5AU_tHccyXTdjNLJ_ssOl-fo77TPdzM0ROI11YoFx1zFUDIN7TM26ci_eHNKS24v1NslIYQEqhO2Z3kL5ivxgatkS5BZhgdPcKHsL_RXlSc56Xms-Idn-2ouS7T_6RvSfN9qXNHY8Cz0Vfpa5HddQ8lzLmBsRLeV0Ud3t5lZ8_aNV2xm7m3BXVOx2zU40p2CM0D3iRUH3NXC5la4UOg%3Dw1280",
+  "Quarantine Zone The Last Check": "https://sites.google.com/sitesv-images-rt/APXyLQfTM3EPPhjqXjQuv4jjF0oiqueAMAHzXgCbYKzWG1OfsycUp2jZVqovPuJ2Qql5du_Jy5gjHGKREZq-BIIxbHah0v_U-zYBITf8RWJjtyLJ870mgeDOFWV11qwl9tSxTNNnx-jH5qNEidMYRwrBHted3xEPxBW5S9D-YMocP87Yq3D_e-w4eqvPGzdJorkC6x5eOvlMLiyJDjIB9ohC4spVuFg2BzYawBZfVtjQpOE%3Dw1280",
+  "Slay The Princess": "https://sites.google.com/sitesv-images-rt/APXyLQfhVmbgFl9sRCav2LDwAqmXdLy7sdBaUipZfjHMy-_vHiZrfHhEOSgzQ31Lxotog9jeH4gbNB1irHuWDnueaA2i-1pmWUoGpaqQqLXWVYSQghXUB4jMvsXzPEX61SpYCX8fIM9jmScCcAqv-d-SREcFrc8KXs3w4Sr_RKrKpxNj-82O7Z73xX1AoDND20KkOsA9OsAepCl1mkUADAFMbINdZijFlITJ-_rY2p11hHE%3Dw1280",
+  "Spider-man: Web of Shadows": "https://sites.google.com/sitesv-images-rt/APXyLQeeeV2rEdqvm3plSkv3X0wicbfwD0ZGgNYaaz5HAq92DwuB6fZOSz16hmb4WnDq8VLfflASNwOSgMNl02WPnjykXiv3h4fIG2qXuOlO4dZhBsYFESO3gmdz44JvkWjSBvluGRdSqOUa5UuPx8OE8iJExCHD8dnmkgZ5uf_YOSoeMcBdg1GpK-txgzeyl48QJQe6ivK-haAb2-df8be_6veE4S5brlvNj0MznjMq_Qg%3Dw1280",
+  "007 First Light": "https://sites.google.com/sitesv-images-rt/APXyLQf8rtvhG3O_dsWPkXZ5IJoKkF4iEHsr497rPBU7e_fC7Hkq01S7SpvkvPMPCA3GuSkQS9WYWU1Nz-VI5QTlWzDCc-q8IqVz1mzo4qFqiFqXXz0KgaoghXzrgkwnRMr0iEh88umrSY_YJ0tcDe-Jk4fZ6NYVW-7D9lxMqXO61jOzhxwz2tEtKJEFmFuQRlCe0X-UhVuid1uqqKaTi_D8U5vuNyQjSdiSvL1SlKw0%3Dw1280",
+  "7 Days To Die": "https://sites.google.com/sitesv-images-rt/APXyLQdAdnZiXoK_FD1C725WYB-qi6-6PHvBxXCpaO2pGjoN8sm-WOTjPlPiJ20GYGOWcykL7EQm7xbljrilrjD7h3coSZxUcOvKTXm5drQA2BDbKOON_KZzluW1q6AwEU_vUxEW8LYnuLT5kZBOClxqooReZmKnZia63TcVEt70pL1Bu8HjQZZi3MfBBMfcDESaqq2C8ByVFXcxWrZvRZ6yBDm0RryOzC8ZPUK1E9roWUQ%3Dw1280",
+  "A Difficult Game About Climbing": "https://sites.google.com/sitesv-images-rt/APXyLQeDJbgtSb8Hq-6IHxrugw7xGMxdLhWomx2Fbm5QzE54Vko02XcMlDlhahnoxjax_eoRJksTqnOCUq_VqNFMjLfQI04DwPK2KaHG03SpNA0gPBwYbzNn2CtY6B3BYiM_XYNbSSEg-jPW2NfF0g84OMXmhGdhPZujpy5igpaj1cBsc_KidrI88SXNB_Yt1A0f5Kt1mdeq2AfTZzlY_54ksPnW6eSeW6iJomDXr0xiWEw%3Dw1280",
+  "A Little to the Left": "https://sites.google.com/sitesv-images-rt/APXyLQcJi1sMnzYSYDgMB0OoNo2DejyskBlNXlDfisYvuIqUa75IzWNqoIKu8wyT13g_Y-vp-hYOi0awKoTkQYCpGLFwpochRop6RC7CQhdEd49qjNjNLZ3XTqZIfpJYRBgzBRWE-YWx8pfF-nHgWAUAnPI8MZxiCnJpv4Amb8MVkYj3H6vUE0XHrdGh3CfKJf7ylQSy24DuouzGqNiXy7BqtNOOacEZ_9uKOmDV66YYtkE%3Dw1280",
+  "A Plague's Tale - Innocence": "https://sites.google.com/sitesv-images-rt/APXyLQfdZRFCY51GzI3dqybBOd1NFKqP2movZsea1-QydVVD4VfXrpdkEb7AmpFf1Qp8CnH44ZUOxunWZv5CQrhSDxzjLhdl8_tZgE_xtPFppgRQt4qeqeszbAmEE-SbNKORC6XKX2MkBOUgHv4-Ro11JJ1AQ8gEQhRuTW7WcNRVWEATZGfCh4r5xar96dYFVUqz2n1q_CdpDNfHz4OMbMg1e1QS6EBB217eDWljk_q3%3Dw1280",
+  "A Plague's Tale - Requiem": "https://sites.google.com/sitesv-images-rt/APXyLQcfxS8hUpH7QN4EfQ2ghFOI11pcXiObGegHPD_gNl4jSL94YfFR9KjmpEq2osec71CiKiBq6uMn91Hwt5xdvCczq7V-VqJcR84TG05uf51QKpXmE61fzYHFVke9P7xYZ1ta-wiSXdpy5GvvAwWJW8itCJEX9XTta-8ElWTJW-ukrC_GbyZ5Pz-0X_PV-jOFL2qPUABkZ5RjDkIjN7Wg3wUCy3Zzi882_x0-1yGu4KY%3Dw1280",
+  "Ace Combat 7 - Skies Unknown": "https://sites.google.com/sitesv-images-rt/APXyLQcJ5cDL3A9IO3dpfAyZnupwDcRx8YkAmY72XgIyylFXWkT6MD9Bu_Gv-zifqIGsuOmnmw6_XEQZai9z80CWqWp2Y_44Y08UbTj5KzI7dQQFPPXOpMqPBxBitUuOnlGaOy-MuklyiqaqFvBNBKSSVJVzNOzhwbFcGmSwh4UMcahutBr8sEPLXJ9b8OA4R-Wam7IFbzLWsBLM0rKUisnlXbPB9IlB8B-4Zwg95uS2xxk%3Dw1280",
+  "Age of Empires": "https://sites.google.com/sitesv-images-rt/APXyLQcofYwoCw9L_rUAWkNfiOJm6gp-k15ihv7KpOSCXVEe8hN-dpo-xm5yCbMr-Jn0HzFGLVg8Q4MTHh-RPZxOfUM1qRMkbLxm6PaxUCt4qmI4IxwrX38sYOBKW8_ESyD8VyWFWLY2HV0bLBps9oHSU1V9y_jXz_7MRMlzzmYfABmoCLxN5LhZZWHk1ETMvTpgk0Z7SnTP_cA3KnzG7IbsceC9xLBaYEJ-ho5q8GYs%3Dw1280",
+  "Age of Empires II": "https://sites.google.com/sitesv-images-rt/APXyLQdV4CsksPxVNgW2KNQ33i-7Pa60qCejp_RSKUkXa404ofpe8qwOp_e1qMiL30VffvHJ144RfdBPTfkKEIlQVLVUpC7H-g48Io51Sn4FbdQiJzA49hwyQZFQu9HDa7My9zee0YGSckC6IYXSd1c138C1Ne4mMA0rOmezJsMB_f6Syk7yifOLBCWRcECeNmkF6owZdKfpaBDH8iwFOAHPAHRHYqkij8iw25tNLZ0w%3Dw1280",
+  "Age of Empires III": "https://sites.google.com/sitesv-images-rt/APXyLQcq-82IJdPU5tE2jzd3tTOCnaddE5n_N3dsrgGcEHOlQnwAsQ5Nf_BAWhZy181zCFpXJGp_KM7cMPG8UBG_Qk9JO_bEPZWrXN8TyuisnKZnlfqu2c9HU27OS2huoANJ5Nu5pBo6vmOwMYgGSZBLEuvdKlBs_XR1RK2blr2ea_xnW1q19Nqm6QT-IevfHsEZ2BCIVMyvf1hYwHbBSGj3e1LHZEiG6y0zo7R45IaLAKc%3Dw1280",
+  "Age of Empires IV": "https://sites.google.com/sitesv-images-rt/APXyLQe8YZb62rAjRjQvIPtzY05ee3aHkzYiermUKHgdh6GHiSfIW0rsL0mnYfbkD-B2KHSCawYw9wwfG6qxC30B4AQf02wplndNSUwLHIdMUJFT_2YREjdhFPe_i_QnusHmFnWjjSO9zZ6zcTWilL6_TO6PTN16nTSaw0V9LzGFVkmUkKvoHEygdH22Re6Jrgy5yxeDlP5PS5S8sG5hpob8MCi_0urk2p7kt8x85r-AC8U%3Dw1280",
+  "Alan Wake": "https://sites.google.com/sitesv-images-rt/APXyLQc2J-6PSjc3H28NS6RdiU15jv4v8Txyq2C7ZIswb3PDsGOTFpZWZpf8Iep15ULXjiD_3HCDbV6XfmE9o40KQZA3Iy1uZbt6cQ8cCezaqaHPMZmSnXBnlp6fCeazdabWNE9bzHv0HxBj4mZWFydoUSmE3-dtK5DBG7VsL6Fbctt0mAcjr7rPrvkKn6eAxpfTzLIyZLVNvT-AfSvQkrXpaW8hhx7EY-go0PnOv0Pm%3Dw1280",
+  "Alan Wake 2": "https://sites.google.com/sitesv-images-rt/APXyLQdNsEQd_gIIRWbxkWz4sFMBu36JNAM8see18sKklLbGAtMoPIO7scMUYlyr3tUrOad0Q1Ue7766sk1znteLhCiWmtmDzhR_X7Epf53wW3pXIENtAoVBUHNaXQ0hDrra1VI5vTKZMvG5BS11tTnUT1EBN7KPBpIMkTfWfDPF00Ii-CSR_NWfp-fx7jRgGvhhUxpO4tl7XznjpGdfYXZ-wF3Uy00a64j7dx2iVYsA76c%3Dw1280",
+  "Alien Isolation": "https://sites.google.com/sitesv-images-rt/APXyLQdd3Q4hzZWbqjctlptHuVkB27gNqw9rYxn53tQINX5tZBH5Quy4nSatBEguIQqyY_kTtPVnFk3yNVebnjimhwr4laqCR8n16oaC_qV759tFDt5ikkk4YYmry4x82tU0MncDQezJ9GTvxsXNedR8H7_WZFXozeWCHfnQNFhctxicCe8cxyFqBgAEBSQ9HJXXo5fwt4whu2rpzhqupV-WSsKngk_yuGp-SNVECljm15I%3Dw1280",
+  "Amnesia: The Bunker": "https://sites.google.com/sitesv-images-rt/APXyLQcExNmd29X700XQyvPmSmqIm8J4f2ljjSs1Gs7ko6LkFo5UCgf3Qz2w16kJESx5O3_o3iGEMxqbFKCTEXht25eUvGuUG-DV11vJWQnDUe0qyErY3SRr4_n-i0_jL3ieF3dGFs2_zUD2RAF8eblM1OI6GYnXlSG37IhNIVkxWBLLiXiO_B2cxZgw7OY4og0EKFsK91AZckxbWAuGqi9tFlrPEyDNRwsnO6ElfcmJr0A%3Dw1280",
+  "Armored Core VI - Fires of Rubicon": "https://sites.google.com/sitesv-images-rt/APXyLQe01wzGZ9q8DjLKML7xaSTF6alh1GFvAJLnYNLvX3nuse4b9xabjrOCgJVXGHSUYAkor2fD1o-kGVNOsOlB9U_Ks84KLe-vyjomo8ny1yWhpaX_ymbgRvgsPtLMNk1-T76n1hjVl1fr1acVHr0UdjgeeGlqeBE04a7xWRKcFaXKfbdR_4qcaFbKQXGZ0E77zDwTp9Px14Y8oPTNd_E6TPEYgJxIF89Pc8wWzWVkt30%3Dw1280",
+  "Assassin's Creed": "https://sites.google.com/sitesv-images-rt/APXyLQczOnELzfHzjpLOdl7_SQX31yp4OaEgnuyOPrI0eGwk5nTAHkbhGxJ2m_0mIvoV-o7plxbw0XCasgKp4LqJFlUMEwLwfos1rvWwxUvGBO2zZ-RWiBHrvQvsvCtTgnNoOX6pLs8f6mNnbXuWioh31Vo9w36VdGBLFxxShO1e831Vn1_y4t1SRrzA1-dBqOwXpGlNFSzomJMkZkGx5AuVKahQL6K74XQTNbXfrstl%3Dw1280",
+  "AC II": "https://sites.google.com/sitesv-images-rt/APXyLQdzRD65V_TGxdCLoyyUM7p9RrNc_d45LfW-604cagkTWkxzl2FRkR7H8N85ODJK-wDdsp88wwESfgMcK8rqiY1tFJqwzMl5cXCBTSKNid3ApZLhcV7z9XyU3xCQLxAmq4FQgCF1FVjszeEL7hr0eYl_HglPpnWJiA-dLLGiR-wK5sJxMWDuVDxjvpWkjtEjjcnqecM-UC7-4Asuv1em2f1_y1Sgz8jpuwp46DRW%3Dw1280",
+  "AC III": "https://sites.google.com/sitesv-images-rt/APXyLQep8VSA3S4e3tl3i1unS0vsGFLRuxyhhOO1LpnAiHU6JHMVrsf6SOcMu-WIsxXrzhPEf9kESfrrFzaToIuOQs8STkaUkxoepOlFIvmwndmZnJaaw_NqJDOsxgjM8rC53XAv0R4MkxkwEBYyvxVz7X8gRHYQXvfjdprReJGpeLeOXeuBdTp58AgaBbxV98IiVIlTa6qtuT8ZioK040NU6Q3I4LTU3-BUy_yNn2o4%3Dw1280"
+};
+
 const featuredTitles = [
   'Call of Duty: Modern Warfare 4',
   'Prison Architect',
@@ -516,11 +544,13 @@ function getVisibleGames() {
 }
 function gameCard(game, index) {
   const colours = ['#526f4c', '#7c5c43', '#4e6871', '#7a4e50', '#65734b', '#655a83', '#8a6c3e'];
-  return `<a class="catalogue-card" ${openLinkAttrs(game)}>
-    <span class="catalogue-initial" style="--initial-bg:${colours[index % colours.length]}">${escapeHtml(game.glyph)}</span>
-    <span class="catalogue-game-text"><strong title="${escapeHtml(game.title)}">${escapeHtml(game.title)}</strong><small>${escapeHtml(game.group.replace(' (A–Z)','').toUpperCase())}</small></span>
-    <span class="catalogue-open" aria-hidden="true">↗</span>
-  </a>`;
+  const cover = originalCovers[game.title];
+  const initial = cover
+    ? '<span class="catalogue-initial image-thumb" style="--initial-bg:' + colours[index % colours.length] + '"><img src="' + escapeHtml(cover) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>' + escapeHtml(game.glyph) + '</span></span>'
+    : '<span class="catalogue-initial" style="--initial-bg:' + colours[index % colours.length] + '">' + escapeHtml(game.glyph) + '</span>';
+  return '<a class="catalogue-card" ' + openLinkAttrs(game) + '>' + initial +
+    '<span class="catalogue-game-text"><strong title="' + escapeHtml(game.title) + '">' + escapeHtml(game.title) + '</strong><small>' + escapeHtml(game.group.replace(' (A–Z)','').toUpperCase()) + '</small></span>' +
+    '<span class="catalogue-open" aria-hidden="true">↗</span></a>';
 }
 function renderAlphabet() {
   const available = new Set(games.filter(game => activeGroup === 'ALL GAMES' || game.group === activeGroup).map(game => game.title[0].toUpperCase()));
@@ -537,14 +567,15 @@ function renderCatalogue() {
   renderAlphabet();
 }
 function renderNewGames() {
-  newGamesGrid.innerHTML = featured.map((game, index) => `
-    <a class="new-game-card" ${openLinkAttrs(game)}>
-      <div class="game-poster" style="--poster:${['linear-gradient(135deg,#9b4641,#28343a)','linear-gradient(135deg,#597f6d,#24353b)','linear-gradient(135deg,#7561a0,#262b3c)','linear-gradient(135deg,#a06d42,#2e3432)','linear-gradient(135deg,#6c598e,#272d3e)','linear-gradient(135deg,#4c7582,#26383c)'][index]}">
-        <div class="poster-orb"></div><div class="poster-glyph">${escapeHtml(game.glyph)}</div>
-        <span class="poster-label">GAME ZENO / NEWLY ADDED</span><strong class="poster-title">${escapeHtml(game.title.toUpperCase())}</strong>
-      </div>
-      <div class="new-card-info"><div><small>PC GAME / ${escapeHtml(game.group.replace(' (A–Z)','').toUpperCase())}</small><strong>${escapeHtml(game.title)}</strong></div><span class="round-arrow" aria-hidden="true">↗</span></div>
-    </a>`).join('');
+  newGamesGrid.innerHTML = featured.map((game, index) => {
+    const image = originalCovers[game.title] ? '<img class="poster-image" src="' + escapeHtml(originalCovers[game.title]) + '" alt="' + escapeHtml(game.title) + ' cover" loading="lazy" decoding="async" onerror="this.remove()">' : '';
+    const gradients = ['linear-gradient(135deg,#9b4641,#28343a)','linear-gradient(135deg,#597f6d,#24353b)','linear-gradient(135deg,#7561a0,#262b3c)','linear-gradient(135deg,#a06d42,#2e3432)','linear-gradient(135deg,#6c598e,#272d3e)','linear-gradient(135deg,#4c7582,#26383c)'];
+    return '<a class="new-game-card" ' + openLinkAttrs(game) + '>' +
+      '<div class="game-poster" style="--poster:' + gradients[index] + '">' + image +
+      '<div class="poster-orb"></div><div class="poster-glyph">' + escapeHtml(game.glyph) + '</div>' +
+      '<span class="poster-label">GAME ZENO / NEWLY ADDED</span><strong class="poster-title">' + escapeHtml(game.title.toUpperCase()) + '</strong></div>' +
+      '<div class="new-card-info"><div><small>PC GAME / ' + escapeHtml(game.group.replace(' (A–Z)','').toUpperCase()) + '</small><strong>' + escapeHtml(game.title) + '</strong></div><span class="round-arrow" aria-hidden="true">↗</span></div></a>';
+  }).join('');
 }
 catalogueTabs.addEventListener('click', event => {
   const button = event.target.closest('[data-group]');
