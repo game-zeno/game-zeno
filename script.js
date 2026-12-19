@@ -543,13 +543,9 @@ function getVisibleGames() {
     : a.title.localeCompare(b.title));
 }
 function coverImageMarkup(title, className, width = 480) {
-  const original = originalCovers[title];
-  if (!original) return '';
-  // Google Sites cover links can be blocked when embedded cross-site. Try the
-  // public wsrv.nl image cache first, then fall back to the original image URL.
-  const proxied = 'https://wsrv.nl/?url=' + encodeURIComponent(original) +
-    '&w=' + width + '&output=webp&q=84';
-  return `<img class="${escapeHtml(className)}" src="${escapeHtml(proxied)}" data-fallback="${escapeHtml(original)}" alt="${escapeHtml(title)} cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if (this.dataset.fallback) { this.src = this.dataset.fallback; this.dataset.fallback = ''; } else { this.classList.add('image-load-failed'); }">`;
+  const source = originalCovers[title];
+  if (!source) return '';
+  return `<img class="${escapeHtml(className)}" src="${escapeHtml(source)}" alt="${escapeHtml(title)} cover" loading="lazy" decoding="async">`;
 }
 
 function gameCard(game, index) {
