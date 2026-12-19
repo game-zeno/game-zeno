@@ -39,3 +39,10 @@ Edit `sourceGroups` and `featuredTitles` near the top of `script.js`. Update `of
 
 ## Deploy with GitHub Pages
 The `.github/workflows/pages.yml` workflow publishes the repository root after a push to `main`. In the repository, open **Settings → Pages** and set the source to **GitHub Actions**.
+
+
+## Production hosting
+
+The production frontend is deployed on **Vercel** from the `main` branch. GitHub is the source repository; Vercel builds and hosts the public site. Supabase provides the Auth, database, Storage and Edge Function backend. The `supabase-config.js` file contains only the public project URL and publishable API key. Do not commit any Supabase secret or service-role key.
+
+After pushing to `main`, verify the deployment in the Vercel project for `game-zeno`. The GitHub Pages workflow is a separate legacy preview and is not the production host.
