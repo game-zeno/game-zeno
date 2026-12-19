@@ -27,7 +27,7 @@ const featuredTitles = [
   'Slay The Princess',
   'Spider-man: Web of Shadows'
 ];
-const groupNames = Object.keys(sourceGroups);
+const groupNames = ['ALL GAMES', ...Object.keys(sourceGroups)];
 const parseGroup = (group) => sourceGroups[group].split('|').map(s => s.trim()).filter(Boolean);
 const games = groupNames.flatMap(group => parseGroup(group).map(title => ({ title, group, glyph: title.replace(/^The /i,'')[0] || 'G' })));
 const allTitles = new Set(games.map(game => game.title));
@@ -68,14 +68,14 @@ function openLinkAttrs(game) {
 }
 function renderTabs() {
   catalogueTabs.innerHTML = groupNames.map(group => {
-    const count = parseGroup(group).length;
+    const count = group === 'ALL GAMES' ? games.length : parseGroup(group).length;
     return `<button class="category-button ${activeGroup === group ? 'active' : ''}" data-group="${escapeHtml(group)}" aria-pressed="${activeGroup === group}">${escapeHtml(group)} <span>${count}</span></button>`;
   }).join('');
 }
 function getVisibleGames() {
   const query = gameSearch.value.trim().toLowerCase();
   return games.filter(game => {
-    const groupMatch = game.group === activeGroup;
+    const groupMatch = activeGroup === 'ALL GAMES' || game.group === activeGroup;
     const letterMatch = activeLetter === 'ALL' || game.title.toUpperCase().startsWith(activeLetter);
     const queryMatch = !query || game.title.toLowerCase().includes(query);
     return groupMatch && letterMatch && queryMatch;
@@ -92,7 +92,7 @@ function gameCard(game, index) {
   </a>`;
 }
 function renderAlphabet() {
-  const available = new Set(games.filter(game => game.group === activeGroup).map(game => game.title[0].toUpperCase()));
+  const available = new Set(games.filter(game => activeGroup === 'ALL GAMES' || game.group === activeGroup).map(game => game.title[0].toUpperCase()));
   alphabetFilter.innerHTML = `<button class="letter-button ${activeLetter === 'ALL' ? 'active' : ''}" data-letter="ALL">ALL</button>` +
     alphabet.map(letter => `<button class="letter-button ${activeLetter === letter ? 'active' : ''}" data-letter="${letter}" ${available.has(letter) ? '' : 'disabled'}>${letter}</button>`).join('');
 }
