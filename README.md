@@ -21,9 +21,7 @@ The original Google Sites cards redirect to third-party `.rar` game archives. Th
 
 ## Admin editor
 
-Open the [Game Zeno admin page](https://mackhenri67.github.io/game-zeno/admin.html) to edit any catalogue tile's display name, thumbnail, and redirect destination. The editor publishes updates to `game-overrides.json`; uploaded images are committed under `images/custom/`.
-
-To publish, create a GitHub fine-grained personal access token limited to this repository, with **Contents: Read and write**. Paste it into the admin page. The token stays in page memory only and is cleared when you sign out or close/reload the page. Do not share the token. Changes trigger the GitHub Pages deployment workflow.
+Open the admin console at `/admin.html` on the production Vercel domain. Sign in with the authorised Supabase Auth administrator account to edit game names, thumbnails and redirect destinations, and to run the link-health scan.
 
 ## Run locally
 Open `index.html` in a browser, or run:
@@ -37,7 +35,7 @@ Then visit http://localhost:8000.
 ## Customize the catalogue
 Edit `sourceGroups` and `featuredTitles` near the top of `script.js`. Update `officialDestination(game)` if you have verified, authorized product URLs for particular titles.
 
-## Deploy with GitHub Pages
+## Legacy GitHub Pages preview
 The `.github/workflows/pages.yml` workflow publishes the repository root after a push to `main`. In the repository, open **Settings → Pages** and set the source to **GitHub Actions**.
 
 
