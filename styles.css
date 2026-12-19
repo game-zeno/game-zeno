@@ -23,3 +23,14 @@
 .new-game-card .new-card-info{color:var(--text)}
 .round-arrow{flex:0 0 34px}
 @media(max-width:700px){.catalogue-tabs{gap:6px}.category-button{padding:9px 10px;font-size:8px}}
+
+
+/* Original Google Sites cover art */
+.game-poster{isolation:isolate}
+.poster-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.game-poster:before{background:linear-gradient(0deg,#000d 0%,#0004 45%,#0002 100%),repeating-linear-gradient(135deg,transparent 0 18px,#ffffff08 19px 20px)}
+.poster-glyph{z-index:0;text-shadow:0 3px 14px #0009}
+.poster-label,.poster-title{z-index:1}
+.catalogue-initial.image-thumb{position:relative;overflow:hidden;isolation:isolate}
+.image-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.image-thumb span{position:relative;z-index:1;text-shadow:0 1px 6px #000b}
