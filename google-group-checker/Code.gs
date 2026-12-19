@@ -55,12 +55,18 @@ function isDirectMemberOfAnyApprovedGroup(email) {
 }
 
 function testGroupAccess() {
+  const checkerEmail = Session.getEffectiveUser().getEmail();
+  if (!checkerEmail) {
+    throw new Error("Could not read the Google account running this script.");
+  }
   const accessible = [];
   for (const groupEmail of GAMEZENO_GROUP_EMAILS) {
     const group = GroupsApp.getGroupByEmail(groupEmail);
+    // hasUser also verifies the script owner can query the group's member list.
+    group.hasUser(checkerEmail);
     accessible.push(group.getEmail());
   }
-  console.log("Accessible Game Zeno groups: " + accessible.length + "/" + GAMEZENO_GROUP_EMAILS.length);
+  console.log("Member-list access confirmed for " + accessible.length + "/" + GAMEZENO_GROUP_EMAILS.length + " groups.");
 }
 
 function jsonResponse(value) {
