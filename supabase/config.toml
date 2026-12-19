@@ -2,3 +2,6 @@ project_id = "game-zeno"
 
 [functions.check-game-links]
 verify_jwt = true
+
+[functions.authorize-site-access]
+verify_jwt = true

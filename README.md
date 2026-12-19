@@ -44,3 +44,7 @@ The `.github/workflows/pages.yml` workflow publishes the repository root after a
 The production frontend is deployed on **Vercel** from the `main` branch. GitHub is the source repository; Vercel builds and hosts the public site. Supabase provides the Auth, database, Storage and Edge Function backend. The `supabase-config.js` file contains only the public project URL and publishable API key. Do not commit any Supabase secret or service-role key.
 
 After pushing to `main`, verify the deployment in the Vercel project for `game-zeno`. The GitHub Pages workflow is a separate legacy preview and is not the production host.
+
+## Main-site Google Group login
+
+The main catalogue now has a Google sign-in gate designed to verify direct membership in any of the five approved groups before data is returned. Complete [`docs/google-group-login-setup.md`](docs/google-group-login-setup.md) before enabling the protected database policy or merging the login gate to production.
