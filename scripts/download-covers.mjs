@@ -36,56 +36,115 @@ try {
     userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
   });
   const page = await context.newPage();
-  const byUrl = new Map(entries.map(item => [item.url, item]));
-  const saved = new Map();
-  const capturePromises = [];
-
+  page.on('requestfailed', request => {
+    if (request.url().includes('sitesv-images-rt')) {
+      console.log('REQUEST FAILED ' + request.url() + ' :: ' + (request.failure()?.errorText || 'unknown'));
+    }
+  });
   page.on('response', response => {
-    const request = response.request();
-    let firstRequest = request;
-    while (firstRequest.redirectedFrom()) firstRequest = firstRequest.redirectedFrom();
-    const item = byUrl.get(firstRequest.url());
-    if (!item || !response.ok()) return;
-    const promise = (async () => {
-      const headers = await response.allHeaders();
-      const bytes = Buffer.from(await response.body());
-      const extension = extensionFor(headers['content-type'], bytes);
-      if (!extension) {
-        console.log('IGNORED non-image for ' + item.title + ': ' + (headers['content-type'] || 'unknown'));
-        return;
-      }
-      const filename = slugify(item.title) + '.' + extension;
-      await fs.writeFile(path.join(OUTPUT_DIR, filename), bytes);
-      saved.set(item.title, 'images/covers/' + filename);
-      console.log('SAVED ' + item.title + ' (' + bytes.length + ' bytes) from ' + response.url());
-    })().catch(error => console.log('CAPTURE FAILED ' + item.title + ': ' + String(error)));
-    capturePromises.push(promise);
+    if (response.url().includes('sitesv-images-rt')) {
+      console.log('IMAGE HTTP ' + response.status() + ' ' + response.url());
+    }
   });
 
   const pageResponse = await page.goto(SOURCE_PAGE, { waitUntil: 'domcontentloaded', timeout: 90000 });
   if (!pageResponse || !pageResponse.ok()) {
     throw new Error('The public Google Sites page did not load: ' + (pageResponse?.status() ?? 'no response'));
   }
+  await page.waitForTimeout(2500);
   console.log('Opened source page: ' + page.url());
 
-  // Request each original image as an actual <img> on the Google Sites origin.
-  // This preserves the normal browser referrer/redirect behavior used by the page.
-  const probes = await page.evaluate(async urls => {
-    const results = [];
-    for (const url of urls) {
-      const result = await new Promise(resolve => {
-        const img = new Image();
-        img.referrerPolicy = 'unsafe-url';
-        img.loading = 'eager';
-        img.onload = () => resolve({ url, ok: true, width: img.naturalWidth, height: img.naturalHeight });
-        img.onerror = () => resolve({ url, ok: false, width: 0, height: 0 });
-        img.src = url;
-        document.body.appendChild(img);
-      });
-      results.push(result);
+  const pageData = await page.evaluate(() => {
+    const anchors = [...document.querySelectorAll('a')];
+    const imageAnchors = anchors.filter(a => a.href.includes('sitesv-images-rt'));
+    const cards = imageAnchors.map((a, index) => {
+      let title = '';
+      let titleAnchor = a.nextElementSibling?.querySelector?.('a');
+      if (!titleAnchor && a.nextElementSibling?.matches?.('a')) titleAnchor = a.nextElementSibling;
+      if (titleAnchor) title = titleAnchor.innerText.trim();
+      if (!title) {
+        const nearby = anchors.slice(anchors.indexOf(a) + 1).find(x =>
+          !x.href.includes('sitesv-images-rt') && x.innerText.trim() &&
+          x.innerText.trim() !== 'Image');
+        title = nearby?.innerText.trim() || '';
+      }
+      return {
+        title, url: a.href,
+        imageHtml: a.innerHTML.slice(0, 400),
+        parentHtml: a.parentElement?.outerHTML.slice(0, 1400) || '',
+        index
+      };
+    });
+    return {
+      imageCount: imageAnchors.length,
+      imgElements: [...document.images].slice(0, 12).map(img => ({
+        src: img.src, currentSrc: img.currentSrc, alt: img.alt,
+        width: img.naturalWidth, height: img.naturalHeight
+      })),
+      firstAnchors: anchors.slice(0, 30).map(a => ({
+        text: a.innerText.trim().slice(0, 90), href: a.href
+      })),
+      cards
+    };
+  });
+
+  console.log('SOURCE IMAGE LINKS FOUND: ' + pageData.imageCount);
+  console.log('SOURCE IMG ELEMENTS: ' + JSON.stringify(pageData.imgElements));
+  console.log('FIRST SOURCE ANCHORS: ' + JSON.stringify(pageData.firstAnchors));
+  console.log('FIRST CARD RELATIONSHIPS: ' + JSON.stringify(pageData.cards.slice(0, 8).map(c => ({
+    title:c.title,url:c.url,parentHtml:c.parentHtml
+  }))));
+
+  // Match every original page cover to a catalogue title. The source HTML orders
+  // each image anchor immediately before its corresponding game link.
+  const normalized = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const source = await fs.readFile(SCRIPT_PATH, 'utf8');
+  const groupsBlock = source.match(/const sourceGroups = \{([\s\S]*?)\n\};/);
+  if (!groupsBlock) throw new Error('Could not read sourceGroups from script.js');
+  const titleSet = new Set();
+  for (const group of groupsBlock[1].matchAll(/^\s*"[^"]+": `([\s\S]*?)`\s*,?\s*$/gm)) {
+    for (const title of group[1].split('|').map(x => x.trim()).filter(Boolean)) titleSet.add(title);
+  }
+  const titleByNormalized = new Map([...titleSet].map(title => [normalized(title), title]));
+  const discovered = [];
+  for (const card of pageData.cards) {
+    const catalogueTitle = titleByNormalized.get(normalized(card.title));
+    if (catalogueTitle && card.url) discovered.push({title:catalogueTitle,url:card.url});
+  }
+  // Keep any existing mapped titles if source DOM text matching did not recognize
+  // their label; they are still valid source card image records.
+  const oldBlock = source.match(/const originalCovers = \{([\s\S]*?)\n\};/);
+  if (oldBlock) {
+    for (const match of oldBlock[1].matchAll(/^\s*"([^"]+)":\s*"(https?:\/\/[^"]+)"\s*,?\s*$/gm)) {
+      if (!discovered.some(item => item.title === match[1])) discovered.push({title:match[1],url:match[2]});
     }
-    return results;
-  }, entries.map(entry => entry.url));
+  }
+  console.log('MATCHED GAME COVER LINKS: ' + discovered.length + ' / ' + titleSet.size);
+  const allEntries = discovered;
+
+  const saved = new Map();
+  for (const item of allEntries) {
+    try {
+      const response = await context.request.get(item.url, {
+        timeout: 30000,
+        headers: { referer: SOURCE_PAGE, origin: 'https://sites.google.com' }
+      });
+      const bytes = Buffer.from(await response.body());
+      const headers = response.headers();
+      const extension = response.ok() ? extensionFor(headers['content-type'], bytes) : null;
+      if (!extension) {
+        console.log('DOWNLOAD FAILED ' + item.title + ' HTTP ' + response.status() +
+          ' content-type=' + (headers['content-type'] || 'unknown'));
+        continue;
+      }
+      const filename = slugify(item.title) + '.' + extension;
+      await fs.writeFile(path.join(OUTPUT_DIR, filename), bytes);
+      saved.set(item.title, 'images/covers/' + filename);
+      console.log('SAVED ' + item.title + ' (' + bytes.length + ' bytes)');
+    } catch (error) {
+      console.log('DOWNLOAD FAILED ' + item.title + ': ' + String(error));
+    }
+  }
 
   await Promise.all(capturePromises);
   for (const probe of probes) {
@@ -96,6 +155,9 @@ try {
   }
 
   if (!saved.size) throw new Error('Zero image files downloaded. Refusing to deploy.');
+  if (saved.size < titleSet.size * 0.85) {
+    throw new Error('Only ' + saved.size + ' of ' + titleSet.size + ' catalogue covers downloaded; refusing to publish an incomplete image set.');
+  }
   const nextMap = Object.fromEntries(entries.map(item => [item.title, saved.get(item.title) || item.url]));
   const replacement = 'const originalCovers = ' + JSON.stringify(nextMap, null, 2) + ';';
   const updated = source.replace(/const originalCovers = \{[\s\S]*?\n\};/, replacement);
