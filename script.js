@@ -453,7 +453,7 @@ const featuredTitles = [
 const groupNames = Object.keys(sourceGroups);
 const tabNames = ['ALL GAMES', ...groupNames];
 const parseGroup = (group) => sourceGroups[group].split('|').map(s => s.trim()).filter(Boolean);
-const games = groupNames.flatMap(group => parseGroup(group).map((title, sourceIndex) => ({ title, group, sourceIndex, glyph: title.replace(/^The /i,'')[0] || 'G' })));
+let games = groupNames.flatMap(group => parseGroup(group).map((title, sourceIndex) => ({ baseTitle: title, title, group, sourceIndex, cover: originalCovers[title] || '', customRedirect: undefined, glyph: title.replace(/^The /i,'')[0] || 'G' })));
 const allTitles = new Set(games.map(game => game.title));
 
 const redirectLists = {
@@ -887,7 +887,7 @@ const redirectLists = {
   ]
 };
 
-const featured = featuredTitles.map(title => games.find(game => game.title === title)).filter(Boolean);
+let featured = [];
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 const alphabetFilter = document.getElementById('alphabetFilter');
@@ -913,6 +913,7 @@ function escapeHtml(value) {
  * to a store search for the named title instead of reproducing archive mirrors.
  */
 function officialDestination(game) {
+  if (game.customRedirect !== undefined) return game.customRedirect;
   return redirectLists[game.group]?.[game.sourceIndex] || null;
 }
 function openLinkAttrs(game) {
@@ -938,14 +939,15 @@ function getVisibleGames() {
     : a.title.localeCompare(b.title));
 }
 function coverImageMarkup(title, className, width = 480) {
-  const source = originalCovers[title];
+  const game = games.find(item => item.title === title || item.baseTitle === title);
+  const source = game ? game.cover : (originalCovers[title] || '');
   if (!source) return '';
   return `<img class="${escapeHtml(className)}" src="${escapeHtml(source)}" alt="${escapeHtml(title)} cover" loading="lazy" decoding="async">`;
 }
 
 function gameCard(game, index) {
   const colours = ['#526f4c', '#7c5c43', '#4e6871', '#7a4e50', '#65734b', '#655a83', '#8a6c3e'];
-  const initial = originalCovers[game.title]
+  const initial = game.cover
     ? '<span class="catalogue-initial image-thumb" style="--initial-bg:' + colours[index % colours.length] + '">' + coverImageMarkup(game.title, 'catalogue-cover', 140) + '<span>' + escapeHtml(game.glyph) + '</span></span>'
     : '<span class="catalogue-initial" style="--initial-bg:' + colours[index % colours.length] + '">' + escapeHtml(game.glyph) + '</span>';
   return '<a class="catalogue-card" ' + openLinkAttrs(game) + '>' + initial +
@@ -1047,5 +1049,27 @@ document.addEventListener('keydown', event => {
     document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
   }
 });
-renderNewGames();
-renderCatalogue();
+async function initializeGameCatalogue() {
+  try {
+    const response = await fetch('game-overrides.json', { cache: 'no-store' });
+    if (response.ok) {
+      const overrides = await response.json();
+      for (const game of games) {
+        const override = overrides[game.baseTitle];
+        if (!override) continue;
+        if (typeof override.name === 'string' && override.name.trim()) {
+          game.title = override.name.trim();
+          game.glyph = game.title.replace(/^The /i, '')[0] || 'G';
+        }
+        if (typeof override.image === 'string') game.cover = override.image.trim();
+        if (typeof override.redirect === 'string') game.customRedirect = override.redirect.trim();
+      }
+    }
+  } catch (error) {
+    console.warn('Game Zeno: using default catalogue because game overrides could not be loaded.', error);
+  }
+  featured = featuredTitles.map(title => games.find(game => game.baseTitle === title)).filter(Boolean);
+  renderNewGames();
+  renderCatalogue();
+}
+initializeGameCatalogue();

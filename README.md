@@ -19,6 +19,12 @@ A responsive static recreation of the public Game Zeno Google Sites catalogue.
 ## Outbound links
 The original Google Sites cards redirect to third-party `.rar` game archives. This recreation does not reproduce those archive URLs. PC catalogue cards open the matching Steam store search; emulator catalogue cards open a web search for the title's official publisher/store page. This retains one-click outbound navigation while directing visitors toward legitimate sources.
 
+## Admin editor
+
+Open the [Game Zeno admin page](https://mackhenri67.github.io/game-zeno/admin.html) to edit any catalogue tile's display name, thumbnail, and redirect destination. The editor publishes updates to `game-overrides.json`; uploaded images are committed under `images/custom/`.
+
+To publish, create a GitHub fine-grained personal access token limited to this repository, with **Contents: Read and write**. Paste it into the admin page. The token stays in page memory only and is cleared when you sign out or close/reload the page. Do not share the token. Changes trigger the GitHub Pages deployment workflow.
+
 ## Run locally
 Open `index.html` in a browser, or run:
 
