@@ -23,6 +23,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate site and admin scripts
+        run: |
+          node --check script.js
+          node --check admin.js
+          node -e "const games = require('./admin-catalogue.json'); if (games.length !== 420) throw new Error('Expected 420 catalogue records'); JSON.parse(require('fs').readFileSync('game-overrides.json', 'utf8')); console.log('Admin editor syntax and 420-game catalogue validated.');"
       - name: Install Playwright browser
         run: |
           npm install --no-save --package-lock=false playwright
@@ -47,9 +52,12 @@ jobs:
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: .
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify all live game cover images
         run: node scripts/check-live-images.mjs
