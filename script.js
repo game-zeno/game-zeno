@@ -923,7 +923,7 @@ function openLinkAttrs(game) {
 }
 function renderTabs() {
   catalogueTabs.innerHTML = tabNames.map(group => {
-    const count = group === 'ALL GAMES' ? games.length : parseGroup(group).length;
+    const count = group === 'ALL GAMES' ? games.length : games.filter(game => game.group === group).length;
     return `<button class="category-button ${activeGroup === group ? 'active' : ''}" data-group="${escapeHtml(group)}" aria-pressed="${activeGroup === group}">${escapeHtml(group)} <span>${count}</span></button>`;
   }).join('');
 }
@@ -1071,19 +1071,34 @@ async function initializeGameCatalogue() {
   const dbConfig = window.GAMEZENO_SUPABASE_CONFIG || {};
   if (dbConfig.url && dbConfig.publishableKey) {
     try {
-      const dbResponse = await fetch(dbConfig.url.replace(/\/$/, '') + '/rest/v1/games?select=base_title,display_name,thumbnail_url,redirect_url', {
+      const dbResponse = await fetch(dbConfig.url.replace(/\/$/, '') + '/rest/v1/games?select=base_title,display_name,category,thumbnail_url,redirect_url', {
         cache: 'no-store',
         headers: { apikey: dbConfig.publishableKey, Authorization: 'Bearer ' + dbConfig.publishableKey }
       });
       if (!dbResponse.ok) throw new Error('Supabase HTTP ' + dbResponse.status);
       const records = await dbResponse.json();
       const byTitle = new Map(records.map(row => [row.base_title, row]));
+      const existingTitles = new Set(games.map(game => game.baseTitle));
       for (const game of games) {
         const row = byTitle.get(game.baseTitle);
         if (!row) continue;
         if (row.display_name) { game.title = row.display_name; game.glyph = game.title.replace(/^The /i, '')[0] || 'G'; }
         if (typeof row.thumbnail_url === 'string') game.cover = row.thumbnail_url;
         if (typeof row.redirect_url === 'string') game.customRedirect = row.redirect_url;
+      }
+      for (const row of records) {
+        if (existingTitles.has(row.base_title)) continue;
+        const group = groupNames.includes(row.category) ? row.category : groupNames[0];
+        const title = row.display_name || row.base_title;
+        games.push({
+          baseTitle: row.base_title,
+          title,
+          group,
+          sourceIndex: -1,
+          cover: row.thumbnail_url || '',
+          customRedirect: row.redirect_url || '',
+          glyph: title.replace(/^The /i, '')[0] || 'G'
+        });
       }
     } catch (error) { console.warn('Supabase catalogue unavailable; using bundled game data.', error); }
   }
