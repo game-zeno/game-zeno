@@ -156,6 +156,29 @@ try {
       ' game covers were captured from the source page. Refusing to publish an incomplete image set.');
   }
 
+  // The Google Sites thumbnail matched to Ace Combat 7 is a logo, not the game's cover.
+  // Replace it with the licensed Bandai Namco cover artwork hosted on Wikimedia Commons.
+  const verifiedCoverOverrides = new Map([
+    ['Ace Combat 7 - Skies Unknown', 'https://upload.wikimedia.org/wikipedia/commons/6/66/ACE_COMBAT_7_SKIES_UNKNOWN_cover_art.png']
+  ]);
+  for (const [title, url] of verifiedCoverOverrides) {
+    const response = await fetch(url, {
+      headers: { 'User-Agent': 'GameZenoCoverSync/1.0 (GitHub Actions)' }
+    });
+    if (!response.ok) throw new Error('Could not fetch verified cover for ' + title + ': HTTP ' + response.status);
+    const body = Buffer.from(await response.arrayBuffer());
+    const extension = extensionFor(response.headers.get('content-type'), body);
+    if (extension !== 'png' || body.length < 40000 ||
+        body.toString('ascii', 1, 4) !== 'PNG' ||
+        body.readUInt32BE(16) !== 253 || body.readUInt32BE(20) !== 353) {
+      throw new Error('Verified cover validation failed for ' + title);
+    }
+    const filename = slugify(title) + '.png';
+    await fs.writeFile(path.join(OUTPUT_DIR, filename), body);
+    saved.set(title, 'images/covers/' + filename);
+    console.log('VERIFIED COVER OVERRIDE: ' + title + ' (' + body.length + ' bytes, 253x353 PNG)');
+  }
+
   const coverMap = Object.fromEntries(titles.map(title => [title, saved.get(title) || '']));
   const replacement = 'const originalCovers = ' + JSON.stringify(coverMap, null, 2) + ';';
   const updated = source.replace(/const originalCovers = \{[\s\S]*?\n\};/, replacement);
