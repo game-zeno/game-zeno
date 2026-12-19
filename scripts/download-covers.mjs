@@ -75,6 +75,10 @@ try {
 
   const pageImages = await page.evaluate(gameTitles => {
     const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    const aliases = new Map([
+      ['acecombat7skiesuknown', 'Ace Combat 7 - Skies Unknown'],
+      ['marvelsgaurdiansofthegalaxy', "Marvel's Guardians of the Galaxy"]
+    ]);
     const images = [...document.images];
     return images.map((img, index) => {
       const ancestorTexts = [];
@@ -87,6 +91,8 @@ try {
       let title = '';
       for (const text of rawTexts) {
         const n = normalize(text);
+        const alias = [...aliases].find(([sourceName]) => n.includes(sourceName));
+        if (alias) { title = alias[1]; break; }
         const hits = gameTitles.filter(candidate => {
           const t = normalize(candidate);
           return t.length > 3 && n.includes(t);
