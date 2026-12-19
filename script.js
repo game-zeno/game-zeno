@@ -542,11 +542,20 @@ function getVisibleGames() {
     ? b.title.localeCompare(a.title)
     : a.title.localeCompare(b.title));
 }
+function coverImageMarkup(title, className, width = 480) {
+  const original = originalCovers[title];
+  if (!original) return '';
+  // Google Sites cover links can be blocked when embedded cross-site. Try the
+  // public wsrv.nl image cache first, then fall back to the original image URL.
+  const proxied = 'https://wsrv.nl/?url=' + encodeURIComponent(original) +
+    '&w=' + width + '&output=webp&q=84';
+  return `<img class="${escapeHtml(className)}" src="${escapeHtml(proxied)}" data-fallback="${escapeHtml(original)}" alt="${escapeHtml(title)} cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if (this.dataset.fallback) { this.src = this.dataset.fallback; this.dataset.fallback = ''; } else { this.classList.add('image-load-failed'); }">`;
+}
+
 function gameCard(game, index) {
   const colours = ['#526f4c', '#7c5c43', '#4e6871', '#7a4e50', '#65734b', '#655a83', '#8a6c3e'];
-  const cover = originalCovers[game.title];
-  const initial = cover
-    ? '<span class="catalogue-initial image-thumb" style="--initial-bg:' + colours[index % colours.length] + '"><img src="' + escapeHtml(cover) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>' + escapeHtml(game.glyph) + '</span></span>'
+  const initial = originalCovers[game.title]
+    ? '<span class="catalogue-initial image-thumb" style="--initial-bg:' + colours[index % colours.length] + '">' + coverImageMarkup(game.title, 'catalogue-cover', 140) + '<span>' + escapeHtml(game.glyph) + '</span></span>'
     : '<span class="catalogue-initial" style="--initial-bg:' + colours[index % colours.length] + '">' + escapeHtml(game.glyph) + '</span>';
   return '<a class="catalogue-card" ' + openLinkAttrs(game) + '>' + initial +
     '<span class="catalogue-game-text"><strong title="' + escapeHtml(game.title) + '">' + escapeHtml(game.title) + '</strong><small>' + escapeHtml(game.group.replace(' (A–Z)','').toUpperCase()) + '</small></span>' +
@@ -568,7 +577,7 @@ function renderCatalogue() {
 }
 function renderNewGames() {
   newGamesGrid.innerHTML = featured.map((game, index) => {
-    const image = originalCovers[game.title] ? '<img class="poster-image" src="' + escapeHtml(originalCovers[game.title]) + '" alt="' + escapeHtml(game.title) + ' cover" loading="lazy" decoding="async" onerror="this.remove()">' : '';
+    const image = coverImageMarkup(game.title, 'poster-image', 640);
     const gradients = ['linear-gradient(135deg,#9b4641,#28343a)','linear-gradient(135deg,#597f6d,#24353b)','linear-gradient(135deg,#7561a0,#262b3c)','linear-gradient(135deg,#a06d42,#2e3432)','linear-gradient(135deg,#6c598e,#272d3e)','linear-gradient(135deg,#4c7582,#26383c)'];
     return '<a class="new-game-card" ' + openLinkAttrs(game) + '>' +
       '<div class="game-poster" style="--poster:' + gradients[index] + '">' + image +
@@ -612,6 +621,33 @@ document.getElementById('primaryNav').addEventListener('click', event => {
     document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
   }
 });
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(theme, persist = false) {
+  const selected = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = selected;
+  const isDark = selected === 'dark';
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(!isDark));
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    const icon = themeToggle.querySelector('.theme-toggle-icon');
+    const label = themeToggle.querySelector('.theme-toggle-label');
+    if (icon) icon.textContent = isDark ? '☼' : '☾';
+    if (label) label.textContent = isDark ? 'LIGHT MODE' : 'DARK MODE';
+  }
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = isDark ? '#080b09' : '#f5f7f5';
+  if (persist) {
+    try { localStorage.setItem('gamezeno-theme', selected); } catch (error) {}
+  }
+}
+let savedTheme = 'dark';
+try { savedTheme = localStorage.getItem('gamezeno-theme') || 'dark'; } catch (error) {}
+applyTheme(savedTheme);
+themeToggle?.addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+});
+
 document.getElementById('year').textContent = new Date().getFullYear();
 document.addEventListener('keydown', event => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
