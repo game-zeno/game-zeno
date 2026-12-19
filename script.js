@@ -1,161 +1,161 @@
 /*
- * Game Zeno catalogue
- * Replace or extend the entries below with your real catalogue.
- * Add an authorized publisher/store URL in officialUrl to show a source link.
+ * Game Zeno catalogue replica
+ * Catalogue titles and sections are transcribed from the public reference page.
+ * To keep outbound destinations legitimate, each title opens an official-store search,
+ * not third-party game archives or installer mirrors.
  */
-const games = [
-  {title:'A Plague Tale: Requiem',category:'Adventure',description:'A cinematic adventure following two siblings through a dangerous world.',officialUrl:'',featured:true,palette:'plague',glyph:'A'},
-  {title:'Assassin’s Creed Mirage',category:'Action / Adventure',description:'Explore a richly detailed historic setting in this action-adventure experience.',officialUrl:'',featured:false,palette:'mirage',glyph:'M'},
-  {title:'Baldur’s Gate 3',category:'Role-playing',description:'A story-rich role-playing adventure built around choices and exploration.',officialUrl:'',featured:true,palette:'baldur',glyph:'B'},
-  {title:'Call of Duty: Modern Warfare',category:'Action',description:'A modern military action game. Check the official publisher page for editions and requirements.',officialUrl:'',featured:false,palette:'duty',glyph:'C'},
-  {title:'Cyberpunk 2077',category:'Role-playing',description:'An open-world role-playing adventure set in a futuristic city.',officialUrl:'',featured:true,palette:'cyber',glyph:'C'},
-  {title:'Days Gone',category:'Action / Adventure',description:'An open-world survival action adventure.',officialUrl:'',featured:false,palette:'days',glyph:'D'},
-  {title:'Dying Light 2',category:'Action / Survival',description:'A first-person action adventure with parkour and survival elements.',officialUrl:'',featured:false,palette:'dying',glyph:'2'},
-  {title:'Elden Ring',category:'Action RPG',description:'Explore a vast fantasy world in this action role-playing game.',officialUrl:'',featured:true,palette:'elden',glyph:'E'},
-  {title:'F1 24',category:'Racing',description:'A Formula racing experience featuring official teams and drivers.',officialUrl:'',featured:false,palette:'f1',glyph:'F'},
-  {title:'Fallout 4',category:'Role-playing',description:'Explore a post-apocalyptic open world and shape your own story.',officialUrl:'',featured:false,palette:'fallout',glyph:'4'},
-  {title:'Forza Horizon 5',category:'Racing',description:'An open-world driving experience set in a vibrant landscape.',officialUrl:'',featured:true,palette:'forza',glyph:'5'},
-  {title:'God of War',category:'Action / Adventure',description:'A myth-inspired action adventure about a father and son.',officialUrl:'',featured:false,palette:'god',glyph:'G'},
-  {title:'Grand Theft Auto V',category:'Action / Open World',description:'An open-world action game set in the city of Los Santos.',officialUrl:'',featured:true,palette:'gta',glyph:'V'},
-  {title:'Hades',category:'Action / Roguelike',description:'Battle through the underworld in this fast-paced action game.',officialUrl:'',featured:false,palette:'hades',glyph:'H'},
-  {title:'Hogwarts Legacy',category:'Action RPG',description:'Explore a magical world in an open-world action role-playing adventure.',officialUrl:'',featured:false,palette:'hogwarts',glyph:'H'},
-  {title:'Hollow Knight',category:'Action / Platformer',description:'Explore a beautifully hand-drawn underground kingdom.',officialUrl:'',featured:false,palette:'hollow',glyph:'H'},
-  {title:'It Takes Two',category:'Co-op Adventure',description:'A cooperative adventure designed around two-player teamwork.',officialUrl:'',featured:false,palette:'ittakes',glyph:'2'},
-  {title:'Just Cause 4',category:'Action / Open World',description:'An open-world action game built around creative movement and physics.',officialUrl:'',featured:false,palette:'just',glyph:'4'},
-  {title:'Mortal Kombat 11',category:'Fighting',description:'A fighting game with cinematic story and competitive modes.',officialUrl:'',featured:false,palette:'mortal',glyph:'11'},
-  {title:'Red Dead Redemption 2',category:'Action / Adventure',description:'An open-world western adventure with a detailed story and world.',officialUrl:'',featured:true,palette:'reddead',glyph:'R'},
-  {title:'Resident Evil 4',category:'Horror / Action',description:'A survival-horror action adventure.',officialUrl:'',featured:false,palette:'resident',glyph:'4'},
-  {title:'Sekiro: Shadows Die Twice',category:'Action',description:'A challenging action adventure set in a reimagined historical Japan.',officialUrl:'',featured:false,palette:'sekiro',glyph:'S'},
-  {title:'Stardew Valley',category:'Simulation / RPG',description:'Build a new life, grow a farm, and get to know the local community.',officialUrl:'',featured:false,palette:'stardew',glyph:'S'},
-  {title:'The Witcher 3: Wild Hunt',category:'Role-playing',description:'A story-driven fantasy role-playing adventure in a vast open world.',officialUrl:'',featured:true,palette:'witcher',glyph:'W'},
-  {title:'Uncharted: Legacy of Thieves',category:'Action / Adventure',description:'A cinematic action-adventure collection.',officialUrl:'',featured:false,palette:'uncharted',glyph:'U'},
-  {title:'Valorant',category:'Tactical Shooter',description:'A character-based tactical shooter. Visit the official site for access details.',officialUrl:'',featured:false,palette:'valorant',glyph:'V'},
-  {title:'Watch Dogs: Legion',category:'Action / Open World',description:'An open-world action game set in a near-future city.',officialUrl:'',featured:false,palette:'watchdogs',glyph:'W'},
-  {title:'The Long Dark',category:'Survival',description:'A thoughtful wilderness survival experience.',officialUrl:'',featured:false,palette:'longdark',glyph:'L'},
-  {title:'XCOM 2',category:'Strategy',description:'A turn-based tactical strategy game.',officialUrl:'',featured:false,palette:'xcom',glyph:'X'},
-  {title:'Yakuza: Like a Dragon',category:'Role-playing',description:'A story-focused role-playing game set in modern Japan.',officialUrl:'',featured:false,palette:'yakuza',glyph:'Y'},
-  {title:'The Elder Scrolls V: Skyrim',category:'Role-playing',description:'Explore a large fantasy world filled with quests and discoveries.',officialUrl:'',featured:false,palette:'skyrim',glyph:'V'}
-];
-
-const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-const alphabetFilter=document.getElementById('alphabetFilter');
-const catalogueGrid=document.getElementById('catalogueGrid');
-const newGamesGrid=document.getElementById('newGamesGrid');
-const gameSearch=document.getElementById('gameSearch');
-const gameSort=document.getElementById('gameSort');
-const gameCount=document.getElementById('gameCount');
-const emptyState=document.getElementById('emptyState');
-const gameDialog=document.getElementById('gameDialog');
-let activeLetter='ALL';
-
-const paletteMap={
-  plague:'linear-gradient(135deg,#75624f,#282a29)',mirage:'linear-gradient(135deg,#9b7445,#263b3a)',baldur:'linear-gradient(135deg,#794c3b,#222d39)',
-  duty:'linear-gradient(135deg,#70756c,#252b2d)',cyber:'linear-gradient(135deg,#b17b32,#4b3039)',days:'linear-gradient(135deg,#5f593d,#26332e)',
-  dying:'linear-gradient(135deg,#a45c30,#282c2a)',elden:'linear-gradient(135deg,#8a7144,#272f2c)',f1:'linear-gradient(135deg,#a03f38,#292d34)',
-  fallout:'linear-gradient(135deg,#487c80,#28363a)',forza:'linear-gradient(135deg,#579e95,#35445a)',god:'linear-gradient(135deg,#6e7775,#353e47)',
-  gta:'linear-gradient(135deg,#8f6348,#344a45)',hades:'linear-gradient(135deg,#a64b29,#36252a)',hogwarts:'linear-gradient(135deg,#776b8c,#293342)',
-  hollow:'linear-gradient(135deg,#567b85,#29353b)',ittakes:'linear-gradient(135deg,#967a4c,#374c4b)',just:'linear-gradient(135deg,#588078,#33414a)',
-  mortal:'linear-gradient(135deg,#a04d33,#32252a)',reddead:'linear-gradient(135deg,#9c5637,#3b302a)',resident:'linear-gradient(135deg,#65736b,#252c2c)',
-  sekiro:'linear-gradient(135deg,#9a5542,#2e3335)',stardew:'linear-gradient(135deg,#70a267,#334d44)',witcher:'linear-gradient(135deg,#8e6741,#34353b)',
-  uncharted:'linear-gradient(135deg,#977e54,#344c4f)',valorant:'linear-gradient(135deg,#9b464e,#303036)',watchdogs:'linear-gradient(135deg,#66858b,#292e34)',
-  longdark:'linear-gradient(135deg,#758c94,#33434b)',xcom:'linear-gradient(135deg,#688171,#293a3d)',yakuza:'linear-gradient(135deg,#9d4544,#342b37)',skyrim:'linear-gradient(135deg,#767c86,#333943)'
+const sourceGroups = {
+  "PRE-INSTALLED PC GAMES (A–Z)": `
+007 First Light|7 Days To Die|A Difficult Game About Climbing|A Little to the Left|A Plague's Tale - Innocence|A Plague's Tale - Requiem|Ace Combat 7 - Skies Unknown|Age of Empires|Age of Empires II|Age of Empires III|Age of Empires IV|Alan Wake|Alan Wake 2|Alien Isolation|Amnesia: The Bunker|Armored Core VI - Fires of Rubicon|Assassin's Creed|AC II|AC III|AC IV - Black Flag|Assassin's Creed Black Flag Resynced|AC - Brotherhood|AC - Mirage|AC - Odyssey|AC - Origins|AC - Revelations|AC - Rogue|AC - Shadows|AC - Syndicate|AC - Unity|AC - Valhalla|Assetto Corsa Competizione|Astroneer|Attack on Titan|Attack on Titan 2|Balatro|Baldur's Gate 3|Batman - Arkham Asylum|Batman - Arkham Knight|Battle Realms - Zen Edition|Battlefield 1|Battlefield V|Bendy and the Ink Machine|Bendy and the Dark Revival|BeamNG Drive|Bioshock|Black Myth: Wukong|Blasphemous|Blasphemous 2|Borderlands|Borderlands 2|Brothers - Remake|Bully|Burnout Paradise|Call of Duty|Call of Duty 2|COD - Advanced Warfare|COD - Black Ops|COD - Black Ops II|COD - Black Ops III|COD - Ghosts|COD - Infinite Warfare|COD - Modern Warfare|COD - Modern Warfare 2|COD - Modern Warfare 3|Call of Duty: Modern Warfare 4|COD - World at War (VPN Multiplayer)|COD - WWII|Celeste|Chrono Trigger|Cities Skylines|Cities Skylines II|Civilization V|C&C - Generals Zero Hour|C&C - Red Alert 2|C&C - Red Alert 3|C&C 3 - Tiberium Wars|Company of Heroes|Company of Heroes 2|Company of Heroes 3|Contraband Police|Counter Strike 1.6|Counter Strike - Extreme|Crash Bandicoot 4 - It's About Time|Crimson Desert|Cult of the Lamb|Cuphead|Cyberpunk 2077|Danganronpa - Trigger Happy Havoc|Dark Souls|Dark Souls 2|Dark Souls 3|Dave the Diver|Days Gone|Dead Cells|Dead Island|Dead Island 2|Dead Rising|Dead Rising 2|Dead Rising 3|Dead Rising 4|Dead Space|Dead Space 2|Dead Space 3|Deadpool|Death Stranding - Director's Cut|Death Stranding 2 - On the Beach|Deliver At All Costs|Deltarune|Detroit - Become Human|Devil May Cry 1-3|Devil May Cry 4|Devil May Cry 5|Diablo|Diablo II|Dispatch|Do Not Feed the Monkeys|Don't Starve|DOOM Eternal|Doki Doki Literature Club Plus!|DBZ - Kakarot|Dragon Ball: Sparking! ZERO|Dragon Ball: XenoVerse|Dredge|Driver San Fransisco|Dungreed|Dying Light|Dying Light 2|Dying Light - The Beast|Elden Ring|Euro Truck Simulator 2|Expedition 33|F1 2020|Fable Anniversary|Factorio|Fallout 4|Far Cry|Far Cry 2|Far Cry 3|Far Cry 4|Far Cry 5|Far Cry 6|Far Cry Primal|FIFA 23|FTF - Home Alone|FTF - Northwood Hitchhike|FTF - Carson House|FTF - Ironbark Lookout|FTF - Woodbury Getaway|FNAF|FNAF 2|FNAF 3|FNAF 4|FNAF - Sister Location|FNAF - Security Breach|FNAF - Into the Pit|FF - I-VI Remastered|FF VII Remake Integrade|FF VII Rebirth|Forager|Forza Horizon 6|Frostpunk|Gears Of War|Geometry Dash|Get to Work|Getting Over It with Bennett Foddy|Ghost of Tsushima|God of War|God of War - Ragnarok|GTA III|GTA - Vice City|GTA - San Andreas|GTA IV|GTA V|Hades|Halo - The Master Chief Collection|Happy Game|Harvest Moon - Light of Hope|Harvest Moon - One World|Harvest Moon - The Winds of Anthos|High on Life|Hitman: Blood Money|Hitman: World of Assasination|Hogwarts Legacy|Hollow Knight|Hollow Knight - Silksong|House Flipper|Horizon Forbidden West|Horizon Zero Dawn|Hotline Miami|Hotline Miami 2 - Wrong Number|InZOI|Jump Force|Kingdoms of Amalur Re-Reckoning|Kingdom Come: Deliverance II|Left 4 Dead|Left 4 Dead 2|Legionbound|LEGO City - Undercover|LEGO Marvel Super Heroes|LEGO Star Wars The Complete Saga|Lies Of P|Limbo|Little Nightmares|Little Nightmares II|Little Nightmares III|Life is Strange Remastered|Life is Strange - Before the Storm Remastered|Life is Strange - True Colors|MADDEN NFL 20|Mafia|Mafia II|Mafia III|Manhunt|Manhunt 2|MARVEL vs CAPCOM - Fighting Collection Arcade Classics|Marvel's Guardians of the Galaxy|Marvel's Spider-Man Miles Morales|Marvel's Spider-Man Remastered|Marvel's Spider-Man 2|Max Payne|Max Payne 2|Medal of Honor: Airborne|Medal of Honor (2010)|Metal Gear Rising - Revengeance|Metal Gear Solid V - The Phantom Pain|Metal Gear Solid - Snake Eater|Metaphor: ReFantazio|Microsoft Flight Simulator|Minecraft|Minecraft Dungeons|Minecraft Dungeons II|Minecraft Story Mode|Minecraft Story Mode - Season Two|Mirror's Edge|Monster Hunter Rise: Sunbreak|Mortal Kombat X|MotoGP 26|Mount and Blade Warband|Mount and Blade II - Bannerlord|Mouse: P.I For Hire|Naruto - UNS|Naruto - UNS 2|Naruto - UNS 3|Naruto - UNS 4|NBA 2K14|NBA 2K16|NBA 2K19|NBA 2K23|NBA 2K27|NFS Carbon|NFS Heat|NFS - Hot Pursuit|NFS MW 2005|NFS MW 2012|NFS ProStreet|NFS Rivals|NFS Shift|NFS Underground|NFS Underground 2|NieR Automata|NINJA GAIDEN 2 Black|NINJA GAIDEN 4|NINJA GAIDEN - Ragebound|No, I'm not a Human|Not A Hero|OMORI|One Piece Odyssey|Only Up!|Outlast|Outlast 2|Oxygen Not Included|Papers, Please|Pentiment|Portal|PRAGMATA|Prince of Persia - The Forgotten Sands|Prison Architect|Project Zomboid|Prototype|Prototype 2|Ready or Not|Red Dead Redemption 2|Red Dead Redemption|Resident Evil 0|Resident Evil|Resident Evil 2|Resident Evil 3|Resident Evil 4|Resident Evil 5|Resident Evil 6|Resident Evil 7 - Biohazard|Resident Evil Village|Resident Evil Requiem|Resident Evil - Revelations|Resident Evil Revelations 2|RimWorld|Rise of the Tomb Raider|Schedule I|Sekiro: Shadows Die Twice|Shadow of the Tomb Raider|SIFU|Silent Hill Homecoming|Silent Hill 2|Silent Hill f|Sleeping Dogs|SNK vs. Capcom: SVC Chaos|Sons of the Forest|Spec Ops: The Line|Splinter Cell - Chaos Theory|Stardew Valley|State of Decay|State of Decay 2|STElNS;GATE|Stray|Street Fighter 30th Anniversary Collection|Street Fighter V|Stronghold - Definitive Edition|Stronghold Crusader|Subnautica|Subnautica Below Zero|Suikoden I & II HD Remaster|Tales from the Borderlands|TEKKEN 8|Terraria|Tetris - Forever|The Binding of Isaac|The Evil Within|The Evil Within 2|The Elder Scrolls IV: Oblivion Remastered|The Elder Scrolls V: Skyrim Legendary Edition|The Escapists|The Forest|The House of the Dead (Remake)|The King is Watching|The Last Of Us Part 1|The Last Of Us Part II - Remastered|The Lord of the Rings - The Battle for Middle Earth|The Lord of the Rings - The Battle for Middle Earth II|The NOexistenceN of you AND me|The Precinct|The Sims - Legacy Collection|The Sims 2 - Legacy Collection|The Sims 3|The Sims 4|The Walking Dead - Definitive Edition|The Witcher 3 - Wild Hunt|The Witcher 3 Wild Hunt Remastered|This War of Mine|To the Moon|Tomb Raider|Totally Accurate Battle Simulator|Transformers - Fall of Cybertron|Transformers - War for Cybertron|Ultimate Marvel Vs. Capcom 3|Uncharted - Legacy of Thieves Collection|Undertale|Ultimate Spider-man|Unleaving|Until Then|Warcraft III|Warhammer 40k - Space Marines|Warhammer 40k - Space Marines 2|Watch Dogs|Watch Dogs 2|What Remains of Edith Finch|World War Z - Aftermath|WWE 2K25|Zombie Army - Trilogy
+  `,
+  "MORE PRE-INSTALLED GAMES": `
+Baldi's Basics Plus|Bum Simulator|Heretic + Hexen|IDLE BOSS RUSH|Misao|NEEDY STREAMER OVERLOAD|Qliphah in Providences Shadow|Quarantine Zone The Last Check|Refuted Wind|Slay The Princess|Spider-man: Web of Shadows|Sixty Four|Supermarket Simulator
+  `,
+  "CLASSIC GAMES (A–Z)": `
+Alchemy|Alice Greenfingers|Amazing Adventures: The Lost Tomb|Amazing Adventures 2: Around the World|Amazing Adventures 3: The Caribbean Secret|Amazing Adventures 4: The Forgotten Dynasty|Amazing Adventures 5: Riddle of the Two Knights|AstroPop Deluxe|Bejeweled Deluxe|Bejeweled 2 Deluxe|Bejeweled 3|Bejeweled Blitz|Bejeweled Twist|Bookworm Adventures Deluxe|Bookworm Adventures Volume 2|Bookworm Deluxe|Diner Dash 2 - Restaurant Rescue|Family Feud|Feeding Frenzy|Feeding Frenzy 2: Shipwreck Showdown Deluxe|Peggle Deluxe|Peggle Nights Deluxe - Expanded Edition|Peggle - World Of Warcraft Edition|Plants vs. Zombies|Zuma Deluxe|Zuma's Revenge
+  `,
+  "EMULATOR GAMES (A–Z)": `
+Animal Crossing - New Horizons|Demon Slayer - The Hinokami Chronicles|Fight Night Champions|Kirby's Return to Dream Land|Mario Kart 8 Deluxe|Persona 3 Portable|Persona 4 Golden|Persona 5 Royal|Pokemon Legends - Arceus|Super Mario Bros. Wonder|Super Smash Bros. Ultimate|The Legend Of Zelda - Breath of the Wild
+  `
 };
-const initials=['#526f4c','#7c5c43','#4e6871','#7a4e50','#65734b','#655a83','#8a6c3e'];
 
-function escapeHtml(value){
-  return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const featuredTitles = [
+  'Call of Duty: Modern Warfare 4',
+  'Prison Architect',
+  'Qliphah in Providences Shadow',
+  'Quarantine Zone The Last Check',
+  'Slay The Princess',
+  'Spider-man: Web of Shadows'
+];
+const groupNames = Object.keys(sourceGroups);
+const parseGroup = (group) => sourceGroups[group].split('|').map(s => s.trim()).filter(Boolean);
+const games = groupNames.flatMap(group => parseGroup(group).map(title => ({ title, group, glyph: title.replace(/^The /i,'')[0] || 'G' })));
+const allTitles = new Set(games.map(game => game.title));
+const featured = featuredTitles.map(title => games.find(game => game.title === title)).filter(Boolean);
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+const alphabetFilter = document.getElementById('alphabetFilter');
+const catalogueTabs = document.getElementById('catalogueTabs');
+const catalogueGrid = document.getElementById('catalogueGrid');
+const newGamesGrid = document.getElementById('newGamesGrid');
+const gameSearch = document.getElementById('gameSearch');
+const gameSort = document.getElementById('gameSort');
+const gameCount = document.getElementById('gameCount');
+const emptyState = document.getElementById('emptyState');
+let activeLetter = 'ALL';
+let activeGroup = groupNames[0];
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[char]));
 }
-function getOrderedGames(){
-  const query=gameSearch.value.trim().toLowerCase();
-  return games.filter(game=>{
-    const matchesLetter=activeLetter==='ALL'||game.title.toLocaleUpperCase().startsWith(activeLetter);
-    const matchesQuery=!query||`${game.title} ${game.category} ${game.description}`.toLowerCase().includes(query);
-    return matchesLetter&&matchesQuery;
-  }).sort((a,b)=>gameSort.value==='za'?b.title.localeCompare(a.title):a.title.localeCompare(b.title));
+
+/*
+ * The source page's outbound buttons lead to external game archive hosts.
+ * This version keeps the same one-click outbound behavior, but routes visitors
+ * to a store search for the named title instead of reproducing archive mirrors.
+ */
+function officialDestination(game) {
+  const title = game.title;
+  if (game.group === 'EMULATOR GAMES (A–Z)') {
+    return 'https://www.google.com/search?q=' + encodeURIComponent(title + ' official publisher store');
+  }
+  return 'https://store.steampowered.com/search/?term=' + encodeURIComponent(title);
 }
-function gameCard(game,index){
-  return `<article class="catalogue-card">
-    <span class="catalogue-initial" style="--initial-bg:${initials[index%initials.length]}">${escapeHtml(game.glyph||game.title[0])}</span>
-    <div class="catalogue-game-text"><strong title="${escapeHtml(game.title)}">${escapeHtml(game.title)}</strong><small>${escapeHtml(game.category.toUpperCase())}</small></div>
-    <button class="catalogue-open" data-game="${escapeHtml(game.title)}" aria-label="View ${escapeHtml(game.title)} details">↗</button>
-  </article>`;
+function openLinkAttrs(game) {
+  return `href="${officialDestination(game)}" target="_blank" rel="noopener noreferrer" aria-label="Find official store page for ${escapeHtml(game.title)}"`;
 }
-function renderAlphabet(){
-  const available=new Set(games.map(game=>game.title[0].toUpperCase()));
-  alphabetFilter.innerHTML=`<button class="letter-button ${activeLetter==='ALL'?'active':''}" data-letter="ALL">ALL</button>`+alphabet.map(letter=>
-    `<button class="letter-button ${activeLetter===letter?'active':''}" data-letter="${letter}" ${available.has(letter)?'':'disabled'}>${letter}</button>`
-  ).join('');
+function renderTabs() {
+  catalogueTabs.innerHTML = groupNames.map(group => {
+    const count = parseGroup(group).length;
+    return `<button class="category-button ${activeGroup === group ? 'active' : ''}" data-group="${escapeHtml(group)}" aria-pressed="${activeGroup === group}">${escapeHtml(group)} <span>${count}</span></button>`;
+  }).join('');
 }
-function renderCatalogue(){
-  const result=getOrderedGames();
-  gameCount.textContent=String(result.length).padStart(2,'0');
-  catalogueGrid.innerHTML=result.map(gameCard).join('');
-  emptyState.hidden=result.length!==0;
-  catalogueGrid.hidden=result.length===0;
+function getVisibleGames() {
+  const query = gameSearch.value.trim().toLowerCase();
+  return games.filter(game => {
+    const groupMatch = game.group === activeGroup;
+    const letterMatch = activeLetter === 'ALL' || game.title.toUpperCase().startsWith(activeLetter);
+    const queryMatch = !query || game.title.toLowerCase().includes(query);
+    return groupMatch && letterMatch && queryMatch;
+  }).sort((a, b) => gameSort.value === 'za'
+    ? b.title.localeCompare(a.title)
+    : a.title.localeCompare(b.title));
+}
+function gameCard(game, index) {
+  const colours = ['#526f4c', '#7c5c43', '#4e6871', '#7a4e50', '#65734b', '#655a83', '#8a6c3e'];
+  return `<a class="catalogue-card" ${openLinkAttrs(game)}>
+    <span class="catalogue-initial" style="--initial-bg:${colours[index % colours.length]}">${escapeHtml(game.glyph)}</span>
+    <span class="catalogue-game-text"><strong title="${escapeHtml(game.title)}">${escapeHtml(game.title)}</strong><small>${escapeHtml(game.group.replace(' (A–Z)','').toUpperCase())}</small></span>
+    <span class="catalogue-open" aria-hidden="true">↗</span>
+  </a>`;
+}
+function renderAlphabet() {
+  const available = new Set(games.filter(game => game.group === activeGroup).map(game => game.title[0].toUpperCase()));
+  alphabetFilter.innerHTML = `<button class="letter-button ${activeLetter === 'ALL' ? 'active' : ''}" data-letter="ALL">ALL</button>` +
+    alphabet.map(letter => `<button class="letter-button ${activeLetter === letter ? 'active' : ''}" data-letter="${letter}" ${available.has(letter) ? '' : 'disabled'}>${letter}</button>`).join('');
+}
+function renderCatalogue() {
+  const result = getVisibleGames();
+  gameCount.textContent = String(result.length).padStart(2, '0');
+  catalogueGrid.innerHTML = result.map(gameCard).join('');
+  emptyState.hidden = result.length !== 0;
+  catalogueGrid.hidden = result.length === 0;
+  renderTabs();
   renderAlphabet();
 }
-function renderNewGames(){
-  const featured=games.filter(game=>game.featured).slice(0,3);
-  newGamesGrid.innerHTML=featured.map(game=>`
-    <article class="new-game-card">
-      <div class="game-poster" style="--poster:${paletteMap[game.palette]||'linear-gradient(135deg,#62736b,#28343a)'}">
-        <div class="poster-orb"></div><div class="poster-glyph">${escapeHtml(game.glyph||game.title[0])}</div>
-        <span class="poster-label">GAME ZENO / FEATURED</span><strong class="poster-title">${escapeHtml(game.title.toUpperCase())}</strong>
+function renderNewGames() {
+  newGamesGrid.innerHTML = featured.map((game, index) => `
+    <a class="new-game-card" ${openLinkAttrs(game)}>
+      <div class="game-poster" style="--poster:${['linear-gradient(135deg,#9b4641,#28343a)','linear-gradient(135deg,#597f6d,#24353b)','linear-gradient(135deg,#7561a0,#262b3c)','linear-gradient(135deg,#a06d42,#2e3432)','linear-gradient(135deg,#6c598e,#272d3e)','linear-gradient(135deg,#4c7582,#26383c)'][index]}">
+        <div class="poster-orb"></div><div class="poster-glyph">${escapeHtml(game.glyph)}</div>
+        <span class="poster-label">GAME ZENO / NEWLY ADDED</span><strong class="poster-title">${escapeHtml(game.title.toUpperCase())}</strong>
       </div>
-      <div class="new-card-info"><div><small>PC GAME / ${escapeHtml(game.category.toUpperCase())}</small><strong>${escapeHtml(game.title)}</strong></div><button class="round-arrow" data-game="${escapeHtml(game.title)}" aria-label="View ${escapeHtml(game.title)} details">↗</button></div>
-    </article>`).join('');
+      <div class="new-card-info"><div><small>PC GAME / ${escapeHtml(game.group.replace(' (A–Z)','').toUpperCase())}</small><strong>${escapeHtml(game.title)}</strong></div><span class="round-arrow" aria-hidden="true">↗</span></div>
+    </a>`).join('');
 }
-function openGame(title){
-  const game=games.find(item=>item.title===title);
-  if(!game)return;
-  document.getElementById('dialogTitle').textContent=game.title;
-  document.getElementById('dialogDescription').textContent=game.description;
-  document.getElementById('dialogMeta').innerHTML=`<span>PC GAME</span><span>${escapeHtml(game.category.toUpperCase())}</span>`;
-  document.getElementById('dialogArt').style.background=paletteMap[game.palette]||'linear-gradient(120deg,#314934,#121c1d)';
-  const link=document.getElementById('officialLink');
-  const hint=document.getElementById('dialogHint');
-  if(game.officialUrl){link.href=game.officialUrl;link.hidden=false;hint.hidden=true;}
-  else{link.hidden=true;hint.hidden=false;}
-  gameDialog.showModal();
-}
-
-alphabetFilter.addEventListener('click',event=>{
-  const button=event.target.closest('[data-letter]');
-  if(!button||button.disabled)return;
-  activeLetter=button.dataset.letter;
+catalogueTabs.addEventListener('click', event => {
+  const button = event.target.closest('[data-group]');
+  if (!button) return;
+  activeGroup = button.dataset.group;
+  activeLetter = 'ALL';
   renderCatalogue();
 });
-gameSearch.addEventListener('input',renderCatalogue);
-gameSort.addEventListener('change',renderCatalogue);
-catalogueGrid.addEventListener('click',event=>{
-  const button=event.target.closest('[data-game]');
-  if(button)openGame(button.dataset.game);
+alphabetFilter.addEventListener('click', event => {
+  const button = event.target.closest('[data-letter]');
+  if (!button || button.disabled) return;
+  activeLetter = button.dataset.letter;
+  renderCatalogue();
 });
-newGamesGrid.addEventListener('click',event=>{
-  const button=event.target.closest('[data-game]');
-  if(button)openGame(button.dataset.game);
+gameSearch.addEventListener('input', renderCatalogue);
+gameSort.addEventListener('change', renderCatalogue);
+document.getElementById('clearFilters').addEventListener('click', () => {
+  activeLetter = 'ALL';
+  activeGroup = groupNames[0];
+  gameSearch.value = '';
+  gameSort.value = 'az';
+  renderCatalogue();
 });
-document.getElementById('clearFilters').addEventListener('click',()=>{
-  activeLetter='ALL';gameSearch.value='';gameSort.value='az';renderCatalogue();
+document.getElementById('menuToggle').addEventListener('click', () => {
+  const button = document.getElementById('menuToggle');
+  const nav = document.getElementById('primaryNav');
+  const open = nav.classList.toggle('open');
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 });
-document.getElementById('menuToggle').addEventListener('click',()=>{
-  const button=document.getElementById('menuToggle');
-  const nav=document.getElementById('primaryNav');
-  const open=nav.classList.toggle('open');
-  button.setAttribute('aria-expanded',String(open));
-  button.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-});
-document.getElementById('primaryNav').addEventListener('click',event=>{
-  if(event.target.closest('a')){
+document.getElementById('primaryNav').addEventListener('click', event => {
+  if (event.target.closest('a')) {
     document.getElementById('primaryNav').classList.remove('open');
-    document.getElementById('menuToggle').setAttribute('aria-expanded','false');
+    document.getElementById('menuToggle').setAttribute('aria-expanded', 'false');
   }
 });
-document.getElementById('year').textContent=new Date().getFullYear();
-document.addEventListener('keydown',event=>{
-  if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
-    event.preventDefault();gameSearch.focus();
-    document.getElementById('library').scrollIntoView({behavior:'smooth'});
+document.getElementById('year').textContent = new Date().getFullYear();
+document.addEventListener('keydown', event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    gameSearch.focus();
+    document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
   }
 });
 renderNewGames();
