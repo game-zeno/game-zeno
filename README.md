@@ -8,6 +8,7 @@ A responsive static recreation of the public Game Zeno Google Sites catalogue.
 - Separate filters for **Pre-installed PC Games**, **More Pre-installed Games**, **Classic Games**, and **Emulator Games**.
 - Search, A–Z letter filter, sorting, and category counts.
 - Every game card is a direct, one-click outbound link.
+- Reuses original Google Sites cover art for the newly-added row and the first catalogue entries; missing source art falls back to the game's letter tile.
 - Mobile navigation and Ctrl/⌘ + K search shortcut.
 - GitHub Pages deployment workflow.
 
