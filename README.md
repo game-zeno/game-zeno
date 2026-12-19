@@ -12,6 +12,10 @@ A responsive static recreation of the public Game Zeno Google Sites catalogue.
 - Mobile navigation and Ctrl/⌘ + K search shortcut.
 - GitHub Pages deployment workflow.
 
+## Image credits
+
+- **Ace Combat 7: Skies Unknown** cover artwork: Bandai Namco Entertainment America, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ACE_COMBAT_7_SKIES_UNKNOWN_cover_art.png), licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
 ## Outbound links
 The original Google Sites cards redirect to third-party `.rar` game archives. This recreation does not reproduce those archive URLs. PC catalogue cards open the matching Steam store search; emulator catalogue cards open a web search for the title's official publisher/store page. This retains one-click outbound navigation while directing visitors toward legitimate sources.
 
