@@ -34,3 +34,13 @@
 .catalogue-initial.image-thumb{position:relative;overflow:hidden;isolation:isolate}
 .image-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .image-thumb span{position:relative;z-index:1;text-shadow:0 1px 6px #000b}
+
+
+/* Ensure cover artwork is painted above card backgrounds. */
+.game-poster:before{z-index:1}
+.poster-image{z-index:0}
+.poster-orb{z-index:2}
+.poster-glyph{z-index:3}
+.poster-label,.poster-title{z-index:4}
+.image-thumb img{z-index:0}
+.image-thumb span{z-index:1}
