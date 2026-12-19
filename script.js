@@ -27,7 +27,8 @@ const featuredTitles = [
   'Slay The Princess',
   'Spider-man: Web of Shadows'
 ];
-const groupNames = ['ALL GAMES', ...Object.keys(sourceGroups)];
+const groupNames = Object.keys(sourceGroups);
+const tabNames = ['ALL GAMES', ...groupNames];
 const parseGroup = (group) => sourceGroups[group].split('|').map(s => s.trim()).filter(Boolean);
 const games = groupNames.flatMap(group => parseGroup(group).map(title => ({ title, group, glyph: title.replace(/^The /i,'')[0] || 'G' })));
 const allTitles = new Set(games.map(game => game.title));
@@ -67,7 +68,7 @@ function openLinkAttrs(game) {
   return `href="${officialDestination(game)}" target="_blank" rel="noopener noreferrer" aria-label="Find official store page for ${escapeHtml(game.title)}"`;
 }
 function renderTabs() {
-  catalogueTabs.innerHTML = groupNames.map(group => {
+  catalogueTabs.innerHTML = tabNames.map(group => {
     const count = group === 'ALL GAMES' ? games.length : parseGroup(group).length;
     return `<button class="category-button ${activeGroup === group ? 'active' : ''}" data-group="${escapeHtml(group)}" aria-pressed="${activeGroup === group}">${escapeHtml(group)} <span>${count}</span></button>`;
   }).join('');
