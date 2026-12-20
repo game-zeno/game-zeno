@@ -196,8 +196,9 @@ function classifyPage(
   const hasAttachment = /attachment/i.test(page.contentDisposition);
   const isBinary = !!page.contentType && !/text\/|json|xml|javascript|xhtml/i.test(page.contentType);
 
-  const missing = /(file|download|link|requested item|requested file).{0,80}(not found|does not exist|is not available|is unavailable|has been removed|was removed|has been deleted|is deleted|has expired|expired)/i.test(visible) ||
-    /(no such file|file not found|file has been deleted|file was removed|file is no longer available|download link expired|link has expired|content not found|requested file could not be found)/i.test(visible);
+  const bodyEvidence = visible + " " + raw.slice(0, 80000);
+  const missing = /(file|download|link|requested item|requested file).{0,80}(not found|does not exist|is not available|is unavailable|has been removed|was removed|has been deleted|is deleted|has expired|expired)/i.test(bodyEvidence) ||
+    /(no such file|file not found|file has been deleted|file was removed|file is no longer available|download link expired|link has expired|content not found|requested file could not be found)/i.test(bodyEvidence);
   if (missing) {
     return { status: "not_found", detail: "The final page content explicitly says the file or link is missing, removed or expired." };
   }
