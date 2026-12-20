@@ -10,10 +10,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="member-auth.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="script.js" defer></script>
 </head>
 <body>
+  <section class="member-gate" id="memberGate" aria-labelledby="memberGateTitle">
+    <div class="member-gate-card">
+      <div class="member-brand"><span class="member-brand-mark">G<span>Z</span></span><span><strong>GAME ZENO</strong><small>MEMBER ACCESS</small></span></div>
+      <div class="member-gate-kicker">PRIVATE PC GAME LIBRARY</div>
+      <h1 id="memberGateTitle">YOUR LIBRARY.<br><span>YOUR ACCESS.</span></h1>
+      <p class="member-gate-copy">Sign in with the Google account that belongs to one of the approved Game Zeno PC Games groups. Membership is checked before the catalogue is loaded.</p>
+      <button class="member-google-button" id="memberGoogleLogin" type="button"><span class="google-g-mark" aria-hidden="true">G</span> CONTINUE WITH GOOGLE <span aria-hidden="true">↗</span></button>
+      <p class="member-gate-status" id="memberLoginStatus" role="status" aria-live="polite">Access is restricted to approved Google Group members.</p>
+      <div class="member-gate-foot"><span>GROUP-VERIFIED ACCESS</span><span>GAME ZENO / PC LIBRARY</span></div>
+    </div>
+  </section>
+  <div id="siteContent" hidden>
   <div class="announcement-bar">
     <span class="announcement-dot"></span>
     <span>WELCOME TO GAME ZENO</span>
@@ -35,6 +49,7 @@
       <a class="nav-link" href="#library">Game Library</a>
       <a class="nav-link" href="#how-to">How to Download</a>
       <a class="nav-cta" href="#library">Explore Games <span>↗</span></a>
+      <button class="member-signout" id="memberSignOut" type="button" hidden>SIGN OUT</button>
       <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode">
         <span class="theme-toggle-icon" aria-hidden="true">☼</span>
         <span class="theme-toggle-label">LIGHT MODE</span>
@@ -164,5 +179,6 @@
     <div class="dialog-art" id="dialogArt"><span>GAME ZENO / PC LIBRARY</span></div>
     <div class="dialog-content"><span class="dialog-kicker">GAME DETAILS</span><h2 id="dialogTitle">Game title</h2><p id="dialogDescription"></p><div class="dialog-meta" id="dialogMeta"></div><a class="button button-primary dialog-link" id="officialLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Official game page ↗</a><p class="dialog-hint" id="dialogHint">Add an official game URL in <code>script.js</code> to enable this link.</p></div>
   </dialog>
+  </div>
 </body>
 </html>

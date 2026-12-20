@@ -1,0 +1,24 @@
+/* Google Group membership gate */
+.member-gate{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 10%,rgba(102,196,90,.12),transparent 52%),#080b09;color:#f2f5f0}
+.member-gate[hidden]{display:none!important}
+.member-gate-card{width:min(100%,530px);padding:clamp(26px,5vw,48px);background:#131916;border:1px solid rgba(230,240,232,.16);box-shadow:0 28px 90px rgba(0,0,0,.55)}
+.member-brand{display:flex;align-items:center;gap:12px;margin-bottom:42px}
+.member-brand-mark{display:grid;place-items:center;width:45px;height:45px;border:1px solid #66c45a;color:#f2f5f0;font:900 23px/1 "Barlow Condensed",Impact,sans-serif}
+.member-brand-mark span{color:#66c45a}
+.member-brand strong,.member-brand small{display:block}
+.member-brand strong{font:900 17px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.12em}
+.member-brand small{margin-top:5px;font-size:8px;letter-spacing:.18em;color:#90a095}
+.member-gate-kicker{font-size:9px;font-weight:900;letter-spacing:.22em;color:#66c45a}
+.member-gate-card h1{font:900 clamp(44px,8vw,68px)/.91 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.02em;margin:15px 0 18px}
+.member-gate-card h1 span{color:#66c45a}
+.member-gate-copy{color:#aab6ac;font-size:13px;line-height:1.85;margin:0 0 25px}
+.member-google-button{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding:15px 18px;border:0;background:#66c45a;color:#0b120a;font-size:10px;font-weight:900;letter-spacing:.11em;cursor:pointer}
+.member-google-button:disabled{opacity:.55;cursor:wait}
+.google-g-mark{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#4285f4;font:900 16px Arial,sans-serif}
+.member-gate-status{min-height:38px;margin:16px 0 0;color:#91a095;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+.member-gate-status.is-error{color:#ff9b8f}
+.member-gate-foot{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:14px;border-top:1px solid rgba(230,240,232,.12);font-size:8px;font-weight:800;letter-spacing:.13em;color:#77847a}
+.member-signout{border:1px solid var(--line);background:transparent;color:var(--muted);font-size:8px;font-weight:900;letter-spacing:.12em;padding:8px 10px;cursor:pointer}
+.member-signout:hover{border-color:var(--green);color:var(--green)}
+.member-signout[hidden]{display:none!important}
+@media(max-width:540px){.member-gate{padding:14px}.member-gate-card{padding:25px 20px}.member-brand{margin-bottom:32px}.member-gate-foot{flex-direction:column;gap:5px}.member-signout{padding:7px 8px}}
