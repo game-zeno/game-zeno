@@ -85,7 +85,7 @@ function installMembershipSyncTrigger() {
   return result;
 }
 
-/** Reads and synchronizes all five approved groups, one group at a time. */
+/** Bulk-syncs four groups; the primary group is checked per user at login. */
 function syncApprovedGroupMembers() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) {
@@ -150,8 +150,11 @@ function syncApprovedGroupMembers() {
     const result = JSON.parse(responseText);
     if (!result.success) throw new Error("Supabase rejected membership sync: " + responseText.slice(0, 500));
     if (!result.complete) {
-      console.warn("Partial sync: " + result.synced_groups.length + "/" +
-        BULK_SYNC_GROUP_EMAILS.length + " bulk-sync groups succeeded.");
+      const deferred = (result.failed_groups || []).map(function(item) {
+        return item.group_email;
+      }).join(", ");
+      console.warn("Partial membership roster sync: " + result.synced_groups.length +
+        " bulk groups synchronized. Deferred or failed groups: " + deferred + ".");
     }
     console.log("Membership sync: " + result.synced_groups.length + "/" + BULK_SYNC_GROUP_EMAILS.length +
       " bulk groups, " + result.total_memberships_synced + " memberships. " +
