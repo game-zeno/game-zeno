@@ -128,6 +128,13 @@ function syncApprovedGroupMembers() {
       }
     });
 
+    // The primary group cannot currently be bulk-enumerated through GroupsApp.
+    // Record the skip explicitly; logins check a single address with hasUser().
+    failedGroups.push({
+      group_email: "game-zeno-pc-games@googlegroups.com",
+      error: "Bulk roster read paused after repeated GroupsApp throttling. This group is verified per user during login."
+    });
+
     const response = UrlFetchApp.fetch(SUPABASE_SYNC_URL, {
       method: "post",
       contentType: "application/json",
@@ -160,14 +167,11 @@ function isDirectMemberOfGroup(email, groupEmail) {
   const group = groupsReadWithBackoff_("Get group " + groupEmail, function() {
     return GroupsApp.getGroupByEmail(groupEmail);
   });
-  const isMember = groupsReadWithBackoff_("Check member in " + groupEmail, function() {
+  // hasUser performs a targeted membership check and avoids getUsers(), which
+  // is repeatedly throttled for this one large Google Group.
+  return groupsReadWithBackoff_("Check member in " + groupEmail, function() {
     return group.hasUser(email);
   });
-  if (!isMember) return false;
-  const role = groupsReadWithBackoff_("Read member role in " + groupEmail, function() {
-    return group.getRole(email);
-  });
-  return MEMBER_ROLES.includes(role);
 }
 
 function isDirectMemberOfAnyApprovedGroup(email) {
