@@ -1,20 +1,23 @@
 const GAMEZENO_GROUP_EMAILS = [
-  "game-zeno-pc-games@googlegroups.com",
   "gzpcgames@googlegroups.com",
   "preinstalledgamezeno@googlegroups.com",
   "prebundlegz@googlegroups.com",
-  "prebundlegamezeno@googlegroups.com"
+  "prebundlegamezeno@googlegroups.com",
+  // Read the group that was burst-limited last, after the others have cooled down.
+  "game-zeno-pc-games@googlegroups.com"
 ];
 const SECRET_PROPERTY_NAME = "GAMEZENO_SHARED_SECRET";
 const SUPABASE_SYNC_URL = "https://yaqlpisehmpspwklbnmf.supabase.co/functions/v1/sync-google-group-members";
 const MEMBER_ROLES = [GroupsApp.Role.OWNER, GroupsApp.Role.MANAGER, GroupsApp.Role.MEMBER];
 
-// Keep a 1.5-second gap between Groups service calls. Retry burst-limit responses.
+// Google Groups can apply a wider burst window to large member-list reads.
+ // Leave a 3-second gap between service calls and use a longer retry schedule.
 let LAST_GROUPS_READ_AT = 0;
 function groupsReadWithBackoff_(label, callback) {
   let lastError = null;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const waitMs = 1500 - (Date.now() - LAST_GROUPS_READ_AT);
+  const retryDelays = [5000, 10000, 20000];
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const waitMs = 3000 - (Date.now() - LAST_GROUPS_READ_AT);
     if (waitMs > 0) Utilities.sleep(waitMs);
     try {
       const result = callback();
@@ -25,10 +28,10 @@ function groupsReadWithBackoff_(label, callback) {
       lastError = error;
       const message = String(error);
       const burstLimited = /too many times in a short time|try Utilities\.sleep/i.test(message);
-      if (!burstLimited || attempt === 2) {
+      if (!burstLimited || attempt === 3) {
         throw new Error(label + " failed: " + message);
       }
-      const retryDelay = 2500 * (attempt + 1);
+      const retryDelay = retryDelays[attempt];
       console.warn(label + " was burst-limited. Retrying after " + retryDelay + " ms.");
       Utilities.sleep(retryDelay);
     }
