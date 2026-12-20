@@ -1,10 +1,17 @@
 const GAMEZENO_GROUP_EMAILS = [
+  "game-zeno-pc-games@googlegroups.com",
   "gzpcgames@googlegroups.com",
   "preinstalledgamezeno@googlegroups.com",
   "prebundlegz@googlegroups.com",
-  "prebundlegamezeno@googlegroups.com",
-  // Read the group that was burst-limited last, after the others have cooled down.
-  "game-zeno-pc-games@googlegroups.com"
+  "prebundlegamezeno@googlegroups.com"
+];
+// This group supports single-address checks but its full member list is currently
+// unavailable through GroupsApp, so do not enumerate it during scheduled syncs.
+const BULK_SYNC_GROUP_EMAILS = [
+  "gzpcgames@googlegroups.com",
+  "preinstalledgamezeno@googlegroups.com",
+  "prebundlegz@googlegroups.com",
+  "prebundlegamezeno@googlegroups.com"
 ];
 const SECRET_PROPERTY_NAME = "GAMEZENO_SHARED_SECRET";
 const SUPABASE_SYNC_URL = "https://yaqlpisehmpspwklbnmf.supabase.co/functions/v1/sync-google-group-members";
@@ -52,7 +59,14 @@ function doPost(e) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return jsonResponse({ ok: false, error: "invalid_email" });
     }
-    return jsonResponse({ ok: true, member: isDirectMemberOfAnyApprovedGroup(email) });
+    const groupEmail = String(body.groupEmail || "").trim().toLowerCase();
+    if (groupEmail && !GAMEZENO_GROUP_EMAILS.includes(groupEmail)) {
+      return jsonResponse({ ok: false, error: "invalid_group" });
+    }
+    const member = groupEmail
+      ? isDirectMemberOfGroup(email, groupEmail)
+      : isDirectMemberOfAnyApprovedGroup(email);
+    return jsonResponse({ ok: true, member: member });
   } catch (error) {
     console.error("Game Zeno group membership check failed: " + String(error));
     return jsonResponse({ ok: false, error: "membership_check_unavailable" });
@@ -84,7 +98,7 @@ function syncApprovedGroupMembers() {
     const groups = [];
     const failedGroups = [];
 
-    GAMEZENO_GROUP_EMAILS.forEach(function(groupEmail) {
+    BULK_SYNC_GROUP_EMAILS.forEach(function(groupEmail) {
       try {
         const group = groupsReadWithBackoff_("Get group " + groupEmail, function() {
           return GroupsApp.getGroupByEmail(groupEmail);
@@ -130,30 +144,35 @@ function syncApprovedGroupMembers() {
     if (!result.success) throw new Error("Supabase rejected membership sync: " + responseText.slice(0, 500));
     if (!result.complete) {
       console.warn("Partial sync: " + result.synced_groups.length + "/" +
-        GAMEZENO_GROUP_EMAILS.length + " groups succeeded. Failed groups retain their last successful cache.");
+        BULK_SYNC_GROUP_EMAILS.length + " bulk-sync groups succeeded.");
     }
-    console.log("Membership sync: " + result.synced_groups.length + "/" + GAMEZENO_GROUP_EMAILS.length +
-      " groups, " + result.total_memberships_synced + " memberships.");
+    console.log("Membership sync: " + result.synced_groups.length + "/" + BULK_SYNC_GROUP_EMAILS.length +
+      " bulk groups, " + result.total_memberships_synced + " memberships. " +
+      "game-zeno-pc-games@googlegroups.com is checked per user at login.");
     return result;
   } finally {
     lock.releaseLock();
   }
 }
 
+function isDirectMemberOfGroup(email, groupEmail) {
+  if (!GAMEZENO_GROUP_EMAILS.includes(groupEmail)) return false;
+  const group = groupsReadWithBackoff_("Get group " + groupEmail, function() {
+    return GroupsApp.getGroupByEmail(groupEmail);
+  });
+  const isMember = groupsReadWithBackoff_("Check member in " + groupEmail, function() {
+    return group.hasUser(email);
+  });
+  if (!isMember) return false;
+  const role = groupsReadWithBackoff_("Read member role in " + groupEmail, function() {
+    return group.getRole(email);
+  });
+  return MEMBER_ROLES.includes(role);
+}
+
 function isDirectMemberOfAnyApprovedGroup(email) {
   for (const groupEmail of GAMEZENO_GROUP_EMAILS) {
-    const group = groupsReadWithBackoff_("Get group " + groupEmail, function() {
-      return GroupsApp.getGroupByEmail(groupEmail);
-    });
-    const isMember = groupsReadWithBackoff_("Check member in " + groupEmail, function() {
-      return group.hasUser(email);
-    });
-    if (isMember) {
-      const role = groupsReadWithBackoff_("Read member role in " + groupEmail, function() {
-        return group.getRole(email);
-      });
-      if (MEMBER_ROLES.includes(role)) return true;
-    }
+    if (isDirectMemberOfGroup(email, groupEmail)) return true;
   }
   return false;
 }
