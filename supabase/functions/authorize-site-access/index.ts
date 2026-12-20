@@ -5,6 +5,7 @@ const GROUP_CHECKER_URL = Deno.env.get("GOOGLE_GROUP_CHECK_URL") ?? "";
 const GROUP_CHECKER_SECRET = Deno.env.get("GOOGLE_GROUP_CHECK_SECRET") ?? "";
 const GROUP_EMAILS = ["game-zeno-pc-games@googlegroups.com","gzpcgames@googlegroups.com","preinstalledgamezeno@googlegroups.com","prebundlegz@googlegroups.com","prebundlegamezeno@googlegroups.com"];
 const CACHE_MAX_AGE_MS = 3 * 60 * 60 * 1000;
+const NEGATIVE_LIVE_CACHE_MS = 10 * 60 * 1000;
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -117,10 +118,46 @@ const handler = withSupabase({ auth: "user" }, async (_req: Request, ctx: any) =
   );
   if (groupsWithoutSnapshot.length > 0) {
     for (const groupEmail of groupsWithoutSnapshot) {
+      // Reuse a recent per-email result for groups whose full roster cannot be
+      // enumerated. Positive results live for three hours; negative results
+      // live for ten minutes so newly-added members are not delayed for long.
+      const { data: checks, error: checkError } = await ctx.supabaseAdmin
+        .from("google_group_memberships").select("member_role,synced_at")
+        .eq("group_email", groupEmail).eq("member_email", email).limit(1);
+      if (checkError) {
+        console.error("Live membership cache lookup failed:", checkError.message);
+        await revokeGrant(ctx.supabaseAdmin, user.id);
+        return reply({ authorized: false, reason: "membership_cache_unavailable" }, 503);
+      }
+      const cachedCheck = checks?.[0];
+      if (cachedCheck?.synced_at) {
+        const age = now - new Date(cachedCheck.synced_at).getTime();
+        const isPositive = ["OWNER", "MANAGER", "MEMBER"].includes(String(cachedCheck.member_role).toUpperCase());
+        const ttl = isPositive ? CACHE_MAX_AGE_MS : NEGATIVE_LIVE_CACHE_MS;
+        if (age >= 0 && age <= ttl) {
+          if (isPositive) {
+            return await grantAccess(ctx.supabaseAdmin, user.id, email, "group_member_live_cache");
+          }
+          continue;
+        }
+      }
+
       const live = await legacyMembershipCheck(email, groupEmail);
       if (!live.ok) {
         await revokeGrant(ctx.supabaseAdmin, user.id);
         return reply({ authorized: false, reason: live.reason }, 503);
+      }
+      const checkedAt = new Date().toISOString();
+      const { error: cacheWriteError } = await ctx.supabaseAdmin
+        .from("google_group_memberships").upsert({
+          group_email: groupEmail,
+          member_email: email,
+          member_role: live.member ? "MEMBER" : "NOT_MEMBER",
+          sync_id: crypto.randomUUID(),
+          synced_at: checkedAt,
+        }, { onConflict: "group_email,member_email" });
+      if (cacheWriteError) {
+        console.error("Could not cache live membership result:", cacheWriteError.message);
       }
       if (live.member) {
         return await grantAccess(ctx.supabaseAdmin, user.id, email, "group_member_live_fallback");
