@@ -287,8 +287,7 @@ function parsePrimaryGroupRosterCsv_(csvText) {
   const header = rows[0].map(function(value) { return String(value || "").trim().toLowerCase(); });
   const emailIndex = header.findIndex(function(value) { return /email|e-mail|address/i.test(value); });
   const roleIndex = header.findIndex(function(value) { return /role/i.test(value); });
-  const hasHeader = emailIndex >= 0;
-  const startAt = hasHeader ? 1 : 0;
+  const startAt = emailIndex >= 0 ? 1 : 0;
   const unique = new Map();
 
   for (let i = startAt; i < rows.length; i++) {
@@ -296,12 +295,12 @@ function parsePrimaryGroupRosterCsv_(csvText) {
     let rawEmail = emailIndex >= 0 ? row[emailIndex] : "";
     if (!rawEmail) {
       rawEmail = row.find(function(value) {
-        return /^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(String(value || "").trim());
+        return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(String(value || "").trim());
       }) || "";
     }
 
     const email = String(rawEmail || "").trim().replace(/^mailto:/i, "").toLowerCase();
-    if (!/^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(email)) continue;
+    if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) continue;
     if (email === "game-zeno-pc-games@googlegroups.com" || email.endsWith("@googlegroups.com")) continue;
 
     const roleText = roleIndex >= 0 ? String(row[roleIndex] || "").trim().toUpperCase() : "MEMBER";
@@ -342,12 +341,12 @@ function parseCsvRows_(text) {
     } else if (ch === ",") {
       row.push(cell);
       cell = "";
-    } else if (ch === "\\n") {
+    } else if (ch === "\n") {
       row.push(cell);
       rows.push(row);
       row = [];
       cell = "";
-    } else if (ch !== "\\r") {
+    } else if (ch !== "\r") {
       cell += ch;
     }
   }
