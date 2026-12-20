@@ -70,8 +70,10 @@ const handler = withSupabase({ auth: "user" }, async (_req: Request, ctx: any) =
     return reply({ authorized: false, reason: "membership_cache_unavailable" }, 503);
   }
 
-  // Before the first successful scheduled sync, retain the existing live checker.
-  if (!states || states.length === 0) {
+  // Failed first-time syncs create error rows with no last_synced_at. Keep the
+  // original live checker until every user's group cache has a good first snapshot.
+  const hasAnySuccessfulSync = (states || []).some((state: any) => !!state.last_synced_at);
+  if (!hasAnySuccessfulSync) {
     const legacy = await legacyMembershipCheck(email);
     if (!legacy.ok) {
       await revokeGrant(ctx.supabaseAdmin, user.id);
@@ -84,9 +86,11 @@ const handler = withSupabase({ auth: "user" }, async (_req: Request, ctx: any) =
     return await grantAccess(ctx.supabaseAdmin, user.id, email, "group_member_legacy_fallback");
   }
 
+  // A failed refresh does not discard a recent successful snapshot. Keep using
+  // that last-known-good membership list for up to three hours.
   const now = Date.now();
   const freshGroups = (states || [])
-    .filter((state: any) => !state.last_error && state.last_synced_at &&
+    .filter((state: any) => state.last_synced_at &&
       now - new Date(state.last_synced_at).getTime() <= CACHE_MAX_AGE_MS)
     .map((state: any) => state.group_email)
     .filter((groupEmail: string) => GROUP_EMAILS.includes(groupEmail));
