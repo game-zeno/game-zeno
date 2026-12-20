@@ -30,15 +30,15 @@ async function grantAccess(db: any, userId: string, email: string, role = "group
   }
   return reply({ authorized: true, role, expiresAt: expiresAt.toISOString() });
 }
-async function legacyMembershipCheck(email: string) {
+async function legacyMembershipCheck(email: string, groupEmail?: string) {
   if (!GROUP_CHECKER_URL || !GROUP_CHECKER_SECRET) {
     return { ok: false, member: false, reason: "checker_not_configured" };
   }
   try {
     const result = await fetch(GROUP_CHECKER_URL, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, secret: GROUP_CHECKER_SECRET }),
-      signal: AbortSignal.timeout(12000),
+      body: JSON.stringify({ email, secret: GROUP_CHECKER_SECRET, ...(groupEmail ? { groupEmail } : {}) }),
+      signal: AbortSignal.timeout(45000),
     });
     const membership = await result.json();
     if (!result.ok || membership?.ok !== true) {
@@ -105,6 +105,29 @@ const handler = withSupabase({ auth: "user" }, async (_req: Request, ctx: any) =
       return reply({ authorized: false, reason: "membership_cache_unavailable" }, 503);
     }
     if (matches && matches.length > 0) return await grantAccess(ctx.supabaseAdmin, user.id, email);
+  }
+
+  // For groups that have never produced a bulk snapshot, verify only that
+  // specific group by checking this user's address. This avoids downloading
+  // the entire member list from the group whose getUsers() call is throttled.
+  const groupsWithoutSnapshot = GROUP_EMAILS.filter((groupEmail: string) =>
+    !(states || []).some((state: any) =>
+      state.group_email === groupEmail && !!state.last_synced_at
+    )
+  );
+  if (groupsWithoutSnapshot.length > 0) {
+    for (const groupEmail of groupsWithoutSnapshot) {
+      const live = await legacyMembershipCheck(email, groupEmail);
+      if (!live.ok) {
+        await revokeGrant(ctx.supabaseAdmin, user.id);
+        return reply({ authorized: false, reason: live.reason }, 503);
+      }
+      if (live.member) {
+        return await grantAccess(ctx.supabaseAdmin, user.id, email, "group_member_live_fallback");
+      }
+    }
+    await revokeGrant(ctx.supabaseAdmin, user.id);
+    return reply({ authorized: false, reason: "not_a_group_member" }, 403);
   }
 
   await revokeGrant(ctx.supabaseAdmin, user.id);
