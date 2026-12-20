@@ -200,6 +200,165 @@ function testGroupAccess() {
   console.log("Member-list access confirmed for " + accessible.length + "/" + GAMEZENO_GROUP_EMAILS.length + " groups.");
 }
 
+
+/**
+ * Imports a Google Groups CSV export of the primary group into Supabase.
+ *
+ * Before running:
+ * 1. Export the Members list for game-zeno-pc-games@googlegroups.com from Google Groups.
+ * 2. Upload the CSV to your Google Drive.
+ * 3. In Apps Script > Project Settings > Script properties, add:
+ *    GAMEZENO_PRIMARY_GROUP_CSV_FILE_ID = <the uploaded Drive file ID>
+ *
+ * This makes the exported roster a timestamped Supabase membership snapshot.
+ * It does not add or remove members in Google Groups.
+ */
+function syncPrimaryGroupRosterFromDriveCsv() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) {
+    throw new Error("Another membership synchronization is already running. Try again after it finishes.");
+  }
+
+  try {
+    const secret = PropertiesService.getScriptProperties().getProperty(SECRET_PROPERTY_NAME) || "";
+    if (!secret) throw new Error("Missing Script Property: " + SECRET_PROPERTY_NAME);
+
+    const fileId = PropertiesService.getScriptProperties()
+      .getProperty("GAMEZENO_PRIMARY_GROUP_CSV_FILE_ID") || "";
+    if (!fileId) {
+      throw new Error("Set GAMEZENO_PRIMARY_GROUP_CSV_FILE_ID in Apps Script Project Settings > Script properties.");
+    }
+
+    const file = DriveApp.getFileById(fileId);
+    const csvText = file.getBlob().getDataAsString("UTF-8");
+    const members = parsePrimaryGroupRosterCsv_(csvText);
+
+    if (members.length < 1) {
+      throw new Error("No valid member email addresses were found in the CSV. No Supabase data was changed.");
+    }
+    if (members.length > 50000) {
+      throw new Error("The CSV contains more than 50,000 members; refusing to import it.");
+    }
+
+    console.log("Importing " + members.length + " unique direct members from Drive file: " + file.getName());
+
+    const response = UrlFetchApp.fetch(SUPABASE_SYNC_URL, {
+      method: "post",
+      contentType: "application/json",
+      headers: { "x-gamezeno-sync-secret": secret },
+      payload: JSON.stringify({
+        groups: [{
+          group_email: "game-zeno-pc-games@googlegroups.com",
+          members: members
+        }],
+        failed_groups: []
+      }),
+      muteHttpExceptions: true
+    });
+
+    const status = response.getResponseCode();
+    const responseText = response.getContentText();
+    if (status < 200 || status >= 300) {
+      throw new Error("Supabase roster import failed with HTTP " + status + ": " + responseText.slice(0, 500));
+    }
+
+    const result = JSON.parse(responseText);
+    if (!result.success || !result.synced_groups ||
+        !result.synced_groups.some(function(item) {
+          return item.group_email === "game-zeno-pc-games@googlegroups.com" &&
+            item.member_count === members.length;
+        })) {
+      throw new Error("Supabase did not confirm the complete primary-group snapshot: " + responseText.slice(0, 700));
+    }
+
+    console.log("Primary group snapshot saved to Supabase: " + members.length + " members.");
+    console.log("The snapshot is timestamped and can be used by the site membership cache.");
+    return result;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Parse the Groups CSV export and retain only direct individual member emails. */
+function parsePrimaryGroupRosterCsv_(csvText) {
+  const rows = parseCsvRows_(csvText);
+  if (!rows.length) return [];
+
+  const header = rows[0].map(function(value) { return String(value || "").trim().toLowerCase(); });
+  const emailIndex = header.findIndex(function(value) { return /email|e-mail|address/i.test(value); });
+  const roleIndex = header.findIndex(function(value) { return /role/i.test(value); });
+  const hasHeader = emailIndex >= 0;
+  const startAt = hasHeader ? 1 : 0;
+  const unique = new Map();
+
+  for (let i = startAt; i < rows.length; i++) {
+    const row = rows[i];
+    let rawEmail = emailIndex >= 0 ? row[emailIndex] : "";
+    if (!rawEmail) {
+      rawEmail = row.find(function(value) {
+        return /^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(String(value || "").trim());
+      }) || "";
+    }
+
+    const email = String(rawEmail || "").trim().replace(/^mailto:/i, "").toLowerCase();
+    if (!/^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(email)) continue;
+    if (email === "game-zeno-pc-games@googlegroups.com" || email.endsWith("@googlegroups.com")) continue;
+
+    const roleText = roleIndex >= 0 ? String(row[roleIndex] || "").trim().toUpperCase() : "MEMBER";
+    if (roleText.includes("BANNED")) continue;
+    let role = "MEMBER";
+    if (roleText.includes("OWNER")) role = "OWNER";
+    else if (roleText.includes("MANAGER")) role = "MANAGER";
+    unique.set(email, role);
+  }
+
+  return Array.from(unique.entries()).map(function(entry) {
+    return { email: entry[0], role: entry[1] };
+  });
+}
+
+/** RFC-4180-style CSV row parser with quoted commas and escaped quotes. */
+function parseCsvRows_(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          quoted = false;
+        }
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"') {
+      quoted = true;
+    } else if (ch === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (ch === "\\n") {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+    } else if (ch !== "\\r") {
+      cell += ch;
+    }
+  }
+
+  if (cell.length || row.length) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
 function jsonResponse(value) {
   return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
 }
