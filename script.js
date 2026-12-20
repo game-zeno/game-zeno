@@ -168,13 +168,39 @@ document.addEventListener('keydown', event => {
     document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
   }
 });
-async function initializeGameCatalogue() {
+const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v1';
+const CATALOGUE_CACHE_TTL_MS = 15 * 60 * 1000;
+const CATALOGUE_CACHE_STALE_FALLBACK_MS = 24 * 60 * 60 * 1000;
+
+function readCachedCatalogue() {
+  try {
+    const value = JSON.parse(localStorage.getItem(CATALOGUE_CACHE_KEY) || 'null');
+    if (value && Array.isArray(value.rows) && Number.isFinite(value.cachedAt)) return value;
+  } catch (error) {}
+  return null;
+}
+function clearCatalogueCache() {
+  try { localStorage.removeItem(CATALOGUE_CACHE_KEY); } catch (error) {}
+}
+async function getCatalogueRows() {
+  const cached = readCachedCatalogue();
+  if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_TTL_MS) return cached.rows;
   const { data, error } = await memberDb
     .from('games')
     .select('base_title,display_name,category,thumbnail_url,redirect_url,updated_at')
     .order('display_name', { ascending: true });
-  if (error) throw error;
+  if (error) {
+    if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_STALE_FALLBACK_MS) return cached.rows;
+    throw error;
+  }
   const rows = data || [];
+  try {
+    localStorage.setItem(CATALOGUE_CACHE_KEY, JSON.stringify({ cachedAt: Date.now(), rows }));
+  } catch (error) {}
+  return rows;
+}
+async function initializeGameCatalogue() {
+  const rows = await getCatalogueRows();
   games = rows.map(row => {
     const title = row.display_name || row.base_title;
     return {
@@ -238,6 +264,7 @@ async function authorizeMemberSession(session) {
     const { data, error } = await memberDb.functions.invoke('authorize-site-access');
     if (error) throw error;
     if (data?.authorized !== true) {
+      clearCatalogueCache();
       const reason = data?.reason;
       await memberDb.auth.signOut();
       const message = reason === 'not_a_group_member'
@@ -288,6 +315,10 @@ async function beginGoogleMemberLogin() {
 }
 memberLoginButton.addEventListener('click', beginGoogleMemberLogin);
 memberSignOutButton.addEventListener('click', async () => {
+  clearCatalogueCache();
+  siteCatalogueLoaded = false;
+  games = [];
+  featured = [];
   if (memberDb) await memberDb.auth.signOut();
   authorizedToken = null;
   showMemberGate('You have signed out. Sign in again with an approved group member account.');
@@ -300,6 +331,10 @@ if (!memberConfig.url || !memberConfig.publishableKey || !window.supabase?.creat
   showMemberGate('Sign in with the Google account that belongs to one of the approved groups.');
   memberDb.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_OUT') {
+      clearCatalogueCache();
+      siteCatalogueLoaded = false;
+      games = [];
+      featured = [];
       authorizedToken = null;
       showMemberGate('You are signed out. Sign in with an approved group member account.');
     } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
