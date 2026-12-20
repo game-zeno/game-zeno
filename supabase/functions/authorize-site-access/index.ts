@@ -12,6 +12,7 @@ const LEGACY_GROUP_EMAILS = [
 ];
 const CACHE_MAX_AGE_MS = 3 * 60 * 60 * 1000;
 const NEGATIVE_CACHE_MAX_AGE_MS = 10 * 60 * 1000;
+const PRIMARY_ROSTER_SNAPSHOT_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -97,7 +98,7 @@ const handler = withSupabase({ auth: "user" }, async (_req: Request, ctx: any) =
 
   const { data: states, error: stateError } = await ctx.supabaseAdmin
     .from("google_group_sync_state")
-    .select("group_email,last_synced_at,last_error");
+    .select("group_email,last_synced_at,last_error,sync_id");
 
   if (stateError) {
     console.error("Google Group sync state query failed:", stateError.message);
@@ -123,18 +124,36 @@ const handler = withSupabase({ auth: "user" }, async (_req: Request, ctx: any) =
     return reply({ authorized: false, reason: "membership_cache_unavailable" }, 503);
   }
 
+  const primarySnapshot = (states || []).find((state: any) =>
+    state.group_email === PRIMARY_GROUP_EMAIL && !!state.last_synced_at
+  );
+  const primarySnapshotAge = primarySnapshot
+    ? now - new Date(primarySnapshot.last_synced_at).getTime()
+    : Number.POSITIVE_INFINITY;
+  const primarySnapshotFresh = primarySnapshotAge >= 0 &&
+    primarySnapshotAge <= PRIMARY_ROSTER_SNAPSHOT_MAX_AGE_MS;
+
   let primaryResult: "member" | "not_member" | "unavailable" = "unavailable";
   const primaryRow = primaryRows?.[0];
+  const primaryRowIsSnapshotMember = !!primarySnapshotFresh &&
+    !!primarySnapshot?.sync_id &&
+    primaryRow?.sync_id === primarySnapshot.sync_id;
+  const primaryIsPositive = !!primaryRow &&
+    ["OWNER", "MANAGER", "MEMBER"].includes(String(primaryRow.member_role).toUpperCase());
 
   if (primaryRow?.synced_at) {
     const age = now - new Date(primaryRow.synced_at).getTime();
-    const isPositive = ["OWNER", "MANAGER", "MEMBER"].includes(
-      String(primaryRow.member_role).toUpperCase()
-    );
-
-    if (age >= 0 && age <= (isPositive ? CACHE_MAX_AGE_MS : NEGATIVE_CACHE_MAX_AGE_MS)) {
-      primaryResult = isPositive ? "member" : "not_member";
+    if (primaryRowIsSnapshotMember && age >= 0) {
+      primaryResult = primaryIsPositive ? "member" : "not_member";
+    } else if (age >= 0 && age <= (primaryIsPositive ? CACHE_MAX_AGE_MS : NEGATIVE_CACHE_MAX_AGE_MS)) {
+      primaryResult = primaryIsPositive ? "member" : "not_member";
     }
+  }
+
+  // A recently imported complete CSV snapshot is authoritative for absent
+  // emails too, so normal logins do not need a Google Groups call.
+  if (primaryResult === "unavailable" && primarySnapshotFresh && !primaryRow) {
+    primaryResult = "not_member";
   }
 
   if (primaryResult === "member") {
