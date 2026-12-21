@@ -193,3 +193,8 @@ body{background:var(--bg);color:var(--text);transition:background-color .2s ease
 @media(max-width:700px){
   .catalogue-initial{flex-basis:46px;width:46px;height:58px}
 }
+
+/* Official Game Zeno logo */
+.brand-mark{display:block;object-fit:contain;background:#000;border:1px solid var(--accent)}
+.art-symbol-logo{position:relative;display:block;width:118px;height:130px;object-fit:contain;background:#000;box-shadow:0 8px 28px #0007}
+.closing-mark{display:block;width:58px;height:64px;object-fit:contain;background:#000;border:1px solid var(--accent)}
