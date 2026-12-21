@@ -70,7 +70,7 @@ function gameCard(game, index) {
     ? '<span class="catalogue-initial image-thumb" style="--initial-bg:' + colours[index % colours.length] + '">' + coverImageMarkup(game.title, 'catalogue-cover', 140) + '<span>' + escapeHtml(game.glyph) + '</span></span>'
     : '<span class="catalogue-initial" style="--initial-bg:' + colours[index % colours.length] + '">' + escapeHtml(game.glyph) + '</span>';
   return '<a class="catalogue-card" ' + openLinkAttrs(game) + '>' + initial +
-    '<span class="catalogue-game-text"><strong title="' + escapeHtml(game.title) + '">' + escapeHtml(game.title) + '</strong><small>' + escapeHtml(game.group.replace(' (A–Z)','').toUpperCase()) + '</small></span>' +
+    '<span class="catalogue-game-text"><strong title="' + escapeHtml(game.title) + '">' + escapeHtml(game.title) + '</strong><small>' + escapeHtml(game.group.replace(' (A–Z)','').toUpperCase()) + '</small>' + (game.fileSize ? '<span class="game-size-label">SIZE · ' + escapeHtml(game.fileSize) + '</span>' : '') + '</span>' +
     '<span class="catalogue-open" aria-hidden="true">↗</span></a>';
 }
 function renderAlphabet() {
@@ -99,7 +99,7 @@ function renderNewGames() {
       '<div class="game-poster" style="--poster:' + gradients[index] + '">' + image +
       '<div class="poster-orb"></div><div class="poster-glyph">' + escapeHtml(game.glyph) + '</div>' +
       '<span class="poster-label">GAME ZENO / NEWLY ADDED</span><strong class="poster-title">' + escapeHtml(game.title.toUpperCase()) + '</strong></div>' +
-      '<div class="new-card-info"><div><small>PC GAME / ' + escapeHtml(game.group.replace(' (A–Z)','').toUpperCase()) + '</small><strong>' + escapeHtml(game.title) + '</strong></div><span class="round-arrow" aria-hidden="true">↗</span></div></a>';
+      '<div class="new-card-info"><div><small>PC GAME / ' + escapeHtml(game.group.replace(' (A–Z)','').toUpperCase()) + '</small><strong>' + escapeHtml(game.title) + '</strong>' + (game.fileSize ? '<span class="game-size-label">SIZE · ' + escapeHtml(game.fileSize) + '</span>' : '') + '</div><span class="round-arrow" aria-hidden="true">↗</span></div></a>';
   }).join('');
 }
 catalogueTabs.addEventListener('click', event => {
@@ -172,7 +172,7 @@ document.addEventListener('keydown', event => {
     document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
   }
 });
-const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v2';
+const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v3';
 const CATALOGUE_CACHE_TTL_MS = 15 * 60 * 1000;
 const CATALOGUE_CACHE_STALE_FALLBACK_MS = 24 * 60 * 60 * 1000;
 
@@ -191,7 +191,7 @@ async function getCatalogueRows() {
   if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_TTL_MS) return cached.rows;
   const { data, error } = await memberDb
     .from('games')
-    .select('base_title,display_name,category,thumbnail_url,redirect_url,created_at')
+    .select('base_title,display_name,category,thumbnail_url,redirect_url,created_at,file_size')
     .order('display_name', { ascending: true });
   if (error) {
     if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_STALE_FALLBACK_MS) return cached.rows;
@@ -213,6 +213,7 @@ async function initializeGameCatalogue() {
       group: groupNames.includes(row.category) ? row.category : groupNames[0],
       sourceIndex: -1,
       cover: row.thumbnail_url || '',
+      fileSize: row.file_size || '',
       customRedirect: row.redirect_url || '',
       glyph: title.replace(/^The /i, '')[0] || 'G'
     };
