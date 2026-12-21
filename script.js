@@ -66,10 +66,13 @@ function coverImageMarkup(title, className, width = 480) {
 
 function gameCard(game, index) {
   const colours = ['#526f4c', '#7c5c43', '#4e6871', '#7a4e50', '#65734b', '#655a83', '#8a6c3e'];
+  const backdrop = game.cover
+    ? '<span class="catalogue-backdrop" aria-hidden="true">' + coverImageMarkup(game.title, 'catalogue-backdrop-image', 640) + '</span>'
+    : '';
   const initial = game.cover
     ? '<span class="catalogue-initial image-thumb" style="--initial-bg:' + colours[index % colours.length] + '">' + coverImageMarkup(game.title, 'catalogue-cover', 140) + '<span>' + escapeHtml(game.glyph) + '</span></span>'
     : '<span class="catalogue-initial" style="--initial-bg:' + colours[index % colours.length] + '">' + escapeHtml(game.glyph) + '</span>';
-  return '<a class="catalogue-card" ' + openLinkAttrs(game) + '>' + initial +
+  return '<a class="catalogue-card" ' + openLinkAttrs(game) + '>' + backdrop + initial +
     '<span class="catalogue-game-text"><strong title="' + escapeHtml(game.title) + '">' + escapeHtml(game.title) + '</strong><small>' + escapeHtml(game.group.replace(' (A–Z)','').toUpperCase()) + '</small>' + (game.fileSize ? '<span class="game-size-label">SIZE · ' + escapeHtml(game.fileSize) + '</span>' : '') + '</span>' +
     '<span class="catalogue-open" aria-hidden="true">↗</span></a>';
 }
