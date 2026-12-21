@@ -172,8 +172,8 @@ document.addEventListener('keydown', event => {
     document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
   }
 });
-const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v3';
-const CATALOGUE_CACHE_TTL_MS = 15 * 60 * 1000;
+const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v4';
+const CATALOGUE_CACHE_TTL_MS = 2 * 60 * 1000;
 const CATALOGUE_CACHE_STALE_FALLBACK_MS = 24 * 60 * 60 * 1000;
 
 function readCachedCatalogue() {
