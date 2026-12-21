@@ -3,7 +3,7 @@ module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   const encoded = typeof req.query.rows === 'string' ? req.query.rows : '';
   let games;
-  try { games = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')); }
+  try { games = JSON.parse(encoded); }
   catch { return res.status(400).json({ error: 'Pass rows as base64url-encoded JSON.' }); }
   if (!Array.isArray(games) || games.length > 25) return res.status(400).json({ error: 'Provide between 1 and 25 games per batch.' });
   const results = await Promise.all(games.map(async game => {
