@@ -75,6 +75,8 @@ module.exports = async function handler(req, res) {
     const found = [];
     for (const p of patterns) for (const m of body.matchAll(p)) found.push(m[1].trim());
     result.sizeCandidates = [...new Set(found)].slice(0,20);
+    result.scriptSources = [...body.matchAll(/<script[^>]+src=["']([^"']+)/ig)].map(m => m[1]).slice(0,30);
+    result.forms = [...body.matchAll(/<form[^>]*>/ig)].map(m => m[0]).slice(0,10);
     const contexts = [];
     for (const term of ['file_size','filesize','sizeFormatted','size_human','File size','Size:','size_bytes','<size>']) {
       const i = body.toLowerCase().indexOf(term.toLowerCase());
