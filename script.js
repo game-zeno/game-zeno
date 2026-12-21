@@ -168,7 +168,7 @@ document.addEventListener('keydown', event => {
     document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
   }
 });
-const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v1';
+const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v2';
 const CATALOGUE_CACHE_TTL_MS = 15 * 60 * 1000;
 const CATALOGUE_CACHE_STALE_FALLBACK_MS = 24 * 60 * 60 * 1000;
 
@@ -187,7 +187,7 @@ async function getCatalogueRows() {
   if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_TTL_MS) return cached.rows;
   const { data, error } = await memberDb
     .from('games')
-    .select('base_title,display_name,category,thumbnail_url,redirect_url,updated_at')
+    .select('base_title,display_name,category,thumbnail_url,redirect_url,created_at')
     .order('display_name', { ascending: true });
   if (error) {
     if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_STALE_FALLBACK_MS) return cached.rows;
@@ -214,7 +214,7 @@ async function initializeGameCatalogue() {
     };
   });
   featured = [...rows]
-    .sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0))
+    .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
     .slice(0, 6)
     .map(row => games.find(game => game.baseTitle === row.base_title))
     .filter(Boolean);
