@@ -236,7 +236,9 @@ let memberDb = null;
 let authorizedToken = null;
 let pendingAuthorizationToken = null;
 let siteCatalogueLoaded = false;
-let adminRedirectPromptPending = false;
+const oauthCallbackQuery = new URLSearchParams(window.location.search);
+const oauthCallbackHash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+let adminRedirectPromptPending = oauthCallbackQuery.has('code') || oauthCallbackHash.has('access_token');
 
 const adminRedirectDialog = document.getElementById('adminRedirectDialog');
 const openAdminDashboardButton = document.getElementById('openAdminDashboard');
