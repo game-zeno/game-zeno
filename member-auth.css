@@ -36,3 +36,5 @@
 .admin-redirect-open{border:0;background:#66c45a;color:#0b120a}
 .admin-redirect-actions button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:480px){.admin-redirect-actions{flex-direction:column-reverse}.admin-redirect-actions button{width:100%}}
+
+.google-g-mark svg{display:block;width:22px;height:22px}
