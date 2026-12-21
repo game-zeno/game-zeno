@@ -101,3 +101,9 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
  .editor-layout{gap:12px}
 }
 :root[data-theme="light"] body{background:#f1f4f1;color:#18201b}
+
+/* Admin wordmark without a duplicate G mark. */
+.brand{gap:0}
+.brand-wordmark strong{display:block;font:800 20px/1 var(--display);letter-spacing:.18em;color:#f0f3f1}
+.brand-wordmark small{display:block;margin-top:6px;font-size:8px;letter-spacing:.2em;color:#879397}
+@media(max-width:600px){.brand-wordmark strong{font-size:18px}}
