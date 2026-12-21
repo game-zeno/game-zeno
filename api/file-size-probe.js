@@ -35,11 +35,21 @@ module.exports = async function handler(req, res) {
         const id = input.pathname.split('/').filter(Boolean)[0];
         if (id) target = 'https://filekeeper.net/preview/' + encodeURIComponent(id);
       }
-    } else if (host === '1drv.ms') {
-      const h = await head(raw);
-      result.status = h.status; result.finalUrl = h.url; result.contentType = h.headers.get('content-type');
-      result.contentLength = h.headers.get('content-length');
-      return res.status(200).json(result);
+    } else if (host === '1drv.ms' || host === '1drv.com' || host === 'onedrive.live.com') {
+      const shareId = 'u!' + Buffer.from(raw).toString('base64url');
+      const metadata = await get('https://api.onedrive.com/v1.0/shares/' + shareId + '/driveItem');
+      const json = await metadata.json().catch(() => ({}));
+      result.status = metadata.status; result.finalUrl = metadata.url; result.contentType = metadata.headers.get('content-type');
+      if (metadata.ok && Number.isFinite(Number(json.size))) {
+        result.contentLength = String(json.size);
+        result.sizeCandidates = [String(json.size) + ' bytes'];
+        result.title = json.name || null;
+      } else {
+        const h = await head(raw);
+        result.status = h.status; result.finalUrl = h.url; result.contentType = h.headers.get('content-type');
+        result.contentLength = h.headers.get('content-length');
+      }
+      return res.status(200).json({ ...result, metadataResponse: json.error || null });
     } else if (host.endsWith('gofile.io')) {
       const m = input.pathname.match(/\/d\/([^/]+)/);
       if (m) target = 'https://gofile.io/d/' + encodeURIComponent(m[1]);
