@@ -107,3 +107,30 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 .brand-wordmark strong{display:block;font:800 20px/1 var(--display);letter-spacing:.18em;color:#f0f3f1}
 .brand-wordmark small{display:block;margin-top:6px;font-size:8px;letter-spacing:.2em;color:#879397}
 @media(max-width:600px){.brand-wordmark strong{font-size:18px}}
+
+
+/* Keep admin surfaces consistent with the sharp original site design. */
+.login-panel,
+.dashboard-section,
+.game-list-panel,
+.edit-panel,
+.app-toolbar,
+.stat-card,
+.progress-panel,
+.health-table-wrap,
+.health-table,
+.status-pill,
+.field-input,
+.search-field,
+.filter-label select,
+.primary-button,
+.text-button,
+.add-game-button,
+.game-item,
+.preview-row,
+.preview-frame,
+.upload-button,
+.empty-editor,
+.lock-mark{
+  border-radius:0!important;
+}
