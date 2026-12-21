@@ -87,8 +87,7 @@ function renderCatalogue() {
   renderTabs();
   renderAlphabet();
 }
-function renderNewGames() {
-  newGamesGrid.innerHTML = featured.map((game, index) => {
+function renderNewGames() {\n  if (!featured.length) {\n    newGamesGrid.innerHTML = '<p class="new-games-empty">Newly added games will appear here.</p>';\n    return;\n  }\n  newGamesGrid.innerHTML = featured.map((game, index) => {
     const image = coverImageMarkup(game.title, 'poster-image', 640);
     const gradients = ['linear-gradient(135deg,#9b4641,#28343a)','linear-gradient(135deg,#597f6d,#24353b)','linear-gradient(135deg,#7561a0,#262b3c)','linear-gradient(135deg,#a06d42,#2e3432)','linear-gradient(135deg,#6c598e,#272d3e)','linear-gradient(135deg,#4c7582,#26383c)'];
     return '<a class="new-game-card" ' + openLinkAttrs(game) + '>' +
@@ -213,8 +212,7 @@ async function initializeGameCatalogue() {
       glyph: title.replace(/^The /i, '')[0] || 'G'
     };
   });
-  featured = [...rows]
-    .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+  featured = [...rows]\n    .filter(row => row.created_at && Date.parse(row.created_at) > 0)\n    .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
     .slice(0, 6)
     .map(row => games.find(game => game.baseTitle === row.base_title))
     .filter(Boolean);
