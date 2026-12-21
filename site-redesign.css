@@ -614,3 +614,17 @@ a,button{ -webkit-tap-highlight-color:transparent }
   .game-poster{height:205px}
   .new-card-info{min-height:70px;padding:12px}
 }
+
+
+/* Verified download-size labels, shown only when a host reports a file size. */
+.game-size-label{
+  display:block;
+  margin-top:5px;
+  color:#75ee8d;
+  font-size:8px;
+  font-weight:900;
+  letter-spacing:.12em;
+  line-height:1.35;
+}
+.new-card-info .game-size-label{font-size:9px}
+:root[data-theme="light"] .game-size-label{color:#268b42}
