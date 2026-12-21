@@ -22,11 +22,29 @@
       <div class="member-gate-kicker">PRIVATE PC GAME LIBRARY</div>
       <h1 id="memberGateTitle">YOUR LIBRARY.<br><span>YOUR ACCESS.</span></h1>
       <p class="member-gate-copy">Sign in with the Google account that belongs to one of the approved Game Zeno PC Games groups. Membership is checked before the catalogue is loaded.</p>
-      <button class="member-google-button" id="memberGoogleLogin" type="button"><span class="google-g-mark" aria-hidden="true">G</span> CONTINUE WITH GOOGLE <span aria-hidden="true">↗</span></button>
+      <button class="member-google-button" id="memberGoogleLogin" type="button"><span class="google-g-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.7h11c-.5 2.5-2 4.6-4.2 6v5h6.8c4-3.7 6-9 6-14.6z"/>
+            <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.8-5.1c-1.8 1.2-4.1 1.9-6.7 1.9-5.1 0-9.4-3.4-11-8H6v5.2C9.4 39.6 16.1 44 24 44z"/>
+            <path fill="#FBBC05" d="M13 27.9a12 12 0 010-7.8v-5.2H6c-3 5.9-3 12.3 0 18.2l7-5.2z"/>
+            <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4 16.1 4 9.4 8.4 6 14.9l7 5.2c1.6-4.6 5.9-8.1 11-8.1z"/>
+          </svg>
+        </span> CONTINUE WITH GOOGLE <span aria-hidden="true">↗</span></button>
       <p class="member-gate-status" id="memberLoginStatus" role="status" aria-live="polite">Access is restricted to approved Google Group members.</p>
       <div class="member-gate-foot"><span>GROUP-VERIFIED ACCESS</span><span>GAME ZENO / PC LIBRARY</span></div>
     </div>
   </section>
+  <dialog class="admin-redirect-dialog" id="adminRedirectDialog" aria-labelledby="adminRedirectTitle" aria-describedby="adminRedirectCopy">
+    <div class="admin-redirect-dialog-inner">
+      <span class="admin-redirect-kicker">ADMIN ACCOUNT DETECTED</span>
+      <h2 id="adminRedirectTitle">OPEN ADMIN DASHBOARD?</h2>
+      <p id="adminRedirectCopy">You signed in with the Game Zeno administrator account. Would you like to open the separate admin dashboard?</p>
+      <div class="admin-redirect-actions">
+        <button class="admin-redirect-stay" id="stayOnMainSite" type="button">STAY ON MAIN SITE</button>
+        <button class="admin-redirect-open" id="openAdminDashboard" type="button">OPEN ADMIN DASHBOARD ↗</button>
+      </div>
+    </div>
+  </dialog>
   <div id="siteContent" hidden>
   <div class="announcement-bar">
     <span class="announcement-dot"></span>
