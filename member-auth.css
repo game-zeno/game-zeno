@@ -38,3 +38,6 @@
 @media(max-width:480px){.admin-redirect-actions{flex-direction:column-reverse}.admin-redirect-actions button{width:100%}}
 
 .google-g-mark svg{display:block;width:22px;height:22px}
+
+/* Official Game Zeno logo */
+.member-brand-mark{display:block;width:54px;height:59px;object-fit:contain;background:#000;border:1px solid #66c45a;flex:none}
