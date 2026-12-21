@@ -77,6 +77,7 @@ module.exports = async function handler(req, res) {
     result.sizeCandidates = [...new Set(found)].slice(0,20);
     result.scriptSources = [...body.matchAll(/<script[^>]+src=["']([^"']+)/ig)].map(m => m[1]).slice(0,30);
     result.forms = [...body.matchAll(/<form[^>]*>/ig)].map(m => m[0]).slice(0,10);
+    result.apiCandidates = [...body.matchAll(/.{0,120}(?:fetch\\(|axios|XMLHttpRequest|\\/api\\/|check_files).{0,260}/ig)].map(m => m[0].replace(/\\s+/g,' ')).slice(0,20);
     const contexts = [];
     for (const term of ['file_size','filesize','sizeFormatted','size_human','File size','Size:','size_bytes','<size>']) {
       const i = body.toLowerCase().indexOf(term.toLowerCase());
