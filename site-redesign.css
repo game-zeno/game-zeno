@@ -743,3 +743,70 @@ a,button{ -webkit-tap-highlight-color:transparent }
     height:auto;
   }
 }
+
+
+/* Keep a separate sharp thumbnail in front of the blurred full-card artwork. */
+.catalogue-card>.catalogue-backdrop{
+  position:absolute;
+  inset:-9px;
+  z-index:-2;
+  display:block;
+  overflow:hidden;
+  pointer-events:none;
+}
+.catalogue-card>.catalogue-backdrop img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:blur(8px) brightness(.52) saturate(.88);
+  transform:scale(1.08);
+}
+.catalogue-card>.catalogue-initial{
+  position:relative;
+  inset:auto;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  flex:0 0 76px;
+  width:76px;
+  height:98px;
+  overflow:hidden;
+  opacity:1;
+  color:#edf4ef;
+  font-size:30px;
+  background:var(--initial-bg,#20282d);
+  border:1px solid rgba(255,255,255,.16);
+}
+.catalogue-card>.catalogue-initial.image-thumb{
+  background:#20282d;
+}
+.catalogue-card>.catalogue-initial.image-thumb img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:none;
+  transform:none;
+}
+.catalogue-card>.catalogue-initial.image-thumb>span{
+  display:none;
+}
+.catalogue-card>.catalogue-initial:not(.image-thumb){
+  opacity:.9;
+}
+.catalogue-card .catalogue-game-text,
+.catalogue-card .catalogue-open{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:700px){
+  .catalogue-card>.catalogue-backdrop{inset:-8px}
+  .catalogue-card>.catalogue-initial{
+    flex:0 0 60px;
+    width:60px;
+    height:78px;
+  }
+}
