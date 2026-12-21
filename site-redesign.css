@@ -636,3 +636,110 @@ a,button{ -webkit-tap-highlight-color:transparent }
 .game-poster .poster-image{
   border-radius:0 !important;
 }
+
+
+/* Full-bleed blurred artwork backgrounds for catalogue game cards. */
+.catalogue-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:112px;
+  padding:13px 14px;
+  gap:0;
+  background:#11171b;
+  border-radius:0!important;
+}
+.catalogue-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(7,11,10,.84) 0%,rgba(7,11,10,.72) 56%,rgba(7,11,10,.5) 100%),
+    linear-gradient(0deg,rgba(0,0,0,.32),rgba(0,0,0,.12));
+}
+.catalogue-card:hover{
+  background:transparent;
+  border-color:rgba(53,208,91,.58);
+  transform:translateY(-2px);
+}
+.catalogue-card:hover::before{
+  background:
+    linear-gradient(90deg,rgba(7,11,10,.76) 0%,rgba(7,11,10,.64) 56%,rgba(7,11,10,.42) 100%),
+    linear-gradient(0deg,rgba(0,0,0,.26),rgba(0,0,0,.08));
+}
+.catalogue-card>.catalogue-initial{
+  position:absolute;
+  inset:-9px;
+  z-index:-2;
+  display:block;
+  width:auto;
+  height:auto;
+  flex:none;
+  overflow:hidden;
+  border-radius:0!important;
+}
+.catalogue-initial.image-thumb{
+  background:#20282d;
+}
+.catalogue-initial.image-thumb img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  filter:blur(8px) brightness(.52) saturate(.88);
+  transform:scale(1.08);
+}
+.catalogue-initial.image-thumb>span{
+  display:none;
+}
+.catalogue-card>.catalogue-initial:not(.image-thumb){
+  display:grid;
+  place-items:center;
+  color:#edf4ef;
+  font-size:76px;
+  opacity:.14;
+}
+.catalogue-game-text{
+  position:relative;
+  z-index:1;
+  flex:1;
+  min-width:0;
+  padding:3px 8px 3px 0;
+}
+.catalogue-game-text strong{
+  color:#f0f4f1;
+  text-shadow:0 1px 8px rgba(0,0,0,.28);
+}
+.catalogue-game-text small{
+  color:#c0cbc4;
+}
+.catalogue-open{
+  position:relative;
+  z-index:1;
+  color:#91ed9b;
+  text-shadow:0 1px 8px rgba(0,0,0,.45);
+}
+:root[data-theme="light"] .catalogue-game-text strong{
+  color:#f0f4f1;
+}
+:root[data-theme="light"] .catalogue-game-text small{
+  color:#c0cbc4;
+}
+:root[data-theme="light"] .catalogue-open{
+  color:#91ed9b;
+}
+@media(max-width:700px){
+  .catalogue-card{
+    min-height:104px;
+    padding:11px 10px;
+    gap:0;
+  }
+  .catalogue-card>.catalogue-initial{
+    inset:-8px;
+    width:auto;
+    height:auto;
+  }
+}
