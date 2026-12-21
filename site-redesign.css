@@ -504,3 +504,32 @@ a,button{ -webkit-tap-highlight-color:transparent }
 :root[data-theme="light"] .admin-redirect-dialog p{color:#657168}
 :root[data-theme="light"] .admin-redirect-open{background:#1b2420;color:#fff}
 :root[data-theme="light"] .admin-redirect-stay{color:#4c5b51;border-color:#cbd5cd}
+
+/* Brand wordmark — no separate G icon beside the full name. */
+.brand{gap:0}
+.brand-copy strong{font:800 21px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.18em;color:#f2f4f2}
+.brand-copy small{margin-top:6px;font-size:7px;letter-spacing:.22em;color:#879397}
+.member-brand{display:block;margin-bottom:36px}
+.member-brand-wordmark strong{display:block;font:800 24px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.2em;color:#f2f4f2}
+.member-brand-wordmark small{display:block;margin-top:7px;font-size:8px;letter-spacing:.22em;color:#8c979a}
+.art-card-top span:last-child{letter-spacing:.18em}
+.art-visual-window{
+  height:170px;margin:12px 0 9px;border-radius:2px;
+  background:
+    radial-gradient(circle at 52% 50%,rgba(222,230,225,.16) 0 1px,transparent 2px),
+    linear-gradient(145deg,#323b40 0%,#1c2429 56%,#11171b 100%);
+}
+.art-visual-number{font-size:106px;right:12px;top:10px;letter-spacing:-.08em;color:rgba(242,246,243,.11)}
+.art-visual-orbit{width:104px;height:104px;border:1px solid rgba(236,243,239,.42);box-shadow:0 0 0 15px rgba(240,245,242,.035),0 0 0 32px rgba(240,245,242,.025)}
+.art-visual-bar{width:3px;height:102px;left:25%;top:32px;background:#8a9d85;opacity:.8}
+.art-visual-caption{font-size:6px;letter-spacing:.22em;color:#c4ceca}
+.art-card-front{transform:rotate(-4deg) translate(-23px,-1px)}
+.art-card-back{transform:rotate(7deg) translate(48px,4px)}
+@media(max-width:700px){
+ .brand-copy strong{font-size:19px}
+ .member-brand-wordmark strong{font-size:22px}
+ .art-visual-window{height:120px}
+}
+:root[data-theme="light"] .brand-copy strong,
+:root[data-theme="light"] .member-brand-wordmark strong{color:#18201b}
+:root[data-theme="light"] .member-brand-wordmark small{color:#758078}
