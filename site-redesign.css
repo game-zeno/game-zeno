@@ -561,3 +561,16 @@ a,button{ -webkit-tap-highlight-color:transparent }
 .floating-chip{
   border-radius:0!important;
 }
+
+
+/* Empty state for the Newly Added section until a game is actually inserted. */
+.new-games-empty{
+  grid-column:1/-1;
+  margin:0;
+  padding:24px 0;
+  color:#929da0;
+  font-size:12px;
+  line-height:1.7;
+  border-top:1px solid var(--line);
+}
+:root[data-theme="light"] .new-games-empty{color:#657168}
