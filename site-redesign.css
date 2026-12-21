@@ -574,3 +574,43 @@ a,button{ -webkit-tap-highlight-color:transparent }
   border-top:1px solid var(--line);
 }
 :root[data-theme="light"] .new-games-empty{color:#657168}
+
+
+/* Larger, image-forward game artwork across the catalogue. */
+.catalogue-card{
+  min-height:118px;
+  padding:11px;
+  gap:14px;
+}
+.catalogue-initial{
+  flex:0 0 76px;
+  width:76px;
+  height:98px;
+}
+.catalogue-initial.image-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.catalogue-game-text strong{
+  font-size:11px;
+  line-height:1.35;
+  white-space:normal;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  overflow:hidden;
+}
+.game-poster{height:275px}
+.game-poster:before{
+  background:linear-gradient(0deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.04) 76%);
+}
+.new-card-info{min-height:78px;padding:16px 17px}
+
+@media(max-width:700px){
+  .catalogue-card{min-height:100px;padding:9px;gap:10px}
+  .catalogue-initial{flex:0 0 60px;width:60px;height:78px}
+  .game-poster{height:205px}
+  .new-card-info{min-height:70px;padding:12px}
+}
