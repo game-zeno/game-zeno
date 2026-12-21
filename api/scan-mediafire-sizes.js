@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
     q.searchParams.set('limit',String(limit));
     q.searchParams.set('offset',String(offset));
     const listResponse = await fetch(q, {
-      headers: { apikey: publishableKey, Authorization: 'Bearer ' + publishableKey },
+      headers: { apikey: publishableKey },
       signal: AbortSignal.timeout(10000)
     });
     if (!listResponse.ok) throw new Error('Supabase catalogue read failed: HTTP ' + listResponse.status);
