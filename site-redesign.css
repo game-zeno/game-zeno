@@ -533,3 +533,31 @@ a,button{ -webkit-tap-highlight-color:transparent }
 :root[data-theme="light"] .brand-copy strong,
 :root[data-theme="light"] .member-brand-wordmark strong{color:#18201b}
 :root[data-theme="light"] .member-brand-wordmark small{color:#758078}
+
+
+/* Preserve the original sharp, squared-off Game Zeno edge language. */
+.nav-cta,
+.button,
+.theme-toggle,
+.member-signout,
+.category-button,
+.letter-button,
+.catalogue-card,
+.new-game-card,
+.game-poster,
+.step-card,
+.announcement-card,
+.search-box,
+.sort-select,
+.empty-state,
+.game-dialog,
+.dialog-close,
+.member-gate-card,
+.member-google-button,
+.admin-redirect-dialog,
+.admin-redirect-actions button,
+.art-card,
+.art-visual-window,
+.floating-chip{
+  border-radius:0!important;
+}
