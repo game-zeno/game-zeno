@@ -628,3 +628,11 @@ a,button{ -webkit-tap-highlight-color:transparent }
 }
 .new-card-info .game-size-label{font-size:9px}
 :root[data-theme="light"] .game-size-label{color:#268b42}
+
+/* Square-edged game artwork thumbnails. Keep card corners and other UI unchanged. */
+.catalogue-initial,
+.catalogue-initial img,
+.game-poster,
+.game-poster .poster-image{
+  border-radius:0 !important;
+}
