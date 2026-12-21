@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Game Zeno">
+  <rect width="64" height="64" fill="#0b0e11"/>
+  <image href="/images/game-zeno-logo.png" x="12" y="8" width="40" height="48" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="29" y="58" width="6" height="2" fill="#35d05b"/>
+</svg>
