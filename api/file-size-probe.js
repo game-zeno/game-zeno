@@ -23,14 +23,18 @@ module.exports = async function handler(req, res) {
       target = 'https://www.mediafire.com/api/1.5/file/get_info.php?quick_key=' + encodeURIComponent(m[1]);
       headers.Accept = 'application/xml,text/xml,*/*';
     } else if (host.endsWith('datanodes.to') || host.endsWith('filekeeper.net')) {
-      const h = await head(raw);
-      result.status = h.status; result.finalUrl = h.url; result.contentType = h.headers.get('content-type');
-      result.contentLength = h.headers.get('content-length');
-      if (h.ok && result.contentLength && !/text\/html/i.test(result.contentType || '')) {
-        result.sizeCandidates = [result.contentLength + ' bytes'];
-        return res.status(200).json(result);
+      if (/\.js(?:\?|$)/i.test(input.pathname)) {
+        target = raw;
+      } else {
+        const h = await head(raw);
+        result.status = h.status; result.finalUrl = h.url; result.contentType = h.headers.get('content-type');
+        result.contentLength = h.headers.get('content-length');
+        if (h.ok && result.contentLength && !/text\/html/i.test(result.contentType || '')) {
+          result.sizeCandidates = [result.contentLength + ' bytes'];
+          return res.status(200).json(result);
+        }
+        target = raw;
       }
-      target = raw;
       if (host.endsWith('filekeeper.net')) {
         const id = input.pathname.split('/').filter(Boolean)[0];
         if (id) target = 'https://filekeeper.net/preview/' + encodeURIComponent(id);
@@ -77,7 +81,7 @@ module.exports = async function handler(req, res) {
     result.sizeCandidates = [...new Set(found)].slice(0,20);
     result.scriptSources = [...body.matchAll(/<script[^>]+src=["']([^"']+)/ig)].map(m => m[1]).slice(0,30);
     result.forms = [...body.matchAll(/<form[^>]*>/ig)].map(m => m[0]).slice(0,10);
-    result.apiCandidates = [...body.matchAll(/.{0,120}(?:fetch\\(|axios|XMLHttpRequest|\\/api\\/|check_files).{0,260}/ig)].map(m => m[0].replace(/\\s+/g,' ')).slice(0,20);
+    result.apiCandidates = [...body.matchAll(/.{0,120}(?:fetch\(|axios|XMLHttpRequest|\/api\/|check_files).{0,260}/ig)].map(m => m[0].replace(/\\s+/g,' ')).slice(0,20);
     const contexts = [];
     for (const term of ['file_size','filesize','sizeFormatted','size_human','File size','Size:','size_bytes','<size>']) {
       const i = body.toLowerCase().indexOf(term.toLowerCase());
