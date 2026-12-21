@@ -236,6 +236,34 @@ let memberDb = null;
 let authorizedToken = null;
 let pendingAuthorizationToken = null;
 let siteCatalogueLoaded = false;
+let adminRedirectPromptPending = false;
+
+const adminRedirectDialog = document.getElementById('adminRedirectDialog');
+const openAdminDashboardButton = document.getElementById('openAdminDashboard');
+const stayOnMainSiteButton = document.getElementById('stayOnMainSite');
+let adminRedirectChoiceResolver = null;
+
+function finishAdminRedirectChoice(openDashboard) {
+  const resolveChoice = adminRedirectChoiceResolver;
+  adminRedirectChoiceResolver = null;
+  if (adminRedirectDialog?.open) adminRedirectDialog.close();
+  if (resolveChoice) resolveChoice(openDashboard);
+}
+function askAdminRedirect() {
+  if (!adminRedirectDialog || typeof adminRedirectDialog.showModal !== 'function') {
+    return Promise.resolve(window.confirm('You signed in with the Game Zeno administrator account. Would you like to open the admin dashboard?'));
+  }
+  return new Promise(resolve => {
+    adminRedirectChoiceResolver = resolve;
+    adminRedirectDialog.showModal();
+  });
+}
+openAdminDashboardButton?.addEventListener('click', () => finishAdminRedirectChoice(true));
+stayOnMainSiteButton?.addEventListener('click', () => finishAdminRedirectChoice(false));
+adminRedirectDialog?.addEventListener('cancel', event => {
+  event.preventDefault();
+  finishAdminRedirectChoice(false);
+});
 
 function memberGateMessage(message, isError = false) {
   memberLoginStatus.textContent = message;
@@ -277,6 +305,17 @@ async function authorizeMemberSession(session) {
       showMemberGate(message, true);
       return;
     }
+    const shouldAskAdminRedirect = data?.role === 'admin' && adminRedirectPromptPending;
+    adminRedirectPromptPending = false;
+    if (shouldAskAdminRedirect) {
+      const openDashboard = await askAdminRedirect();
+      if (openDashboard) {
+        memberGateMessage('Opening the admin dashboard…');
+        window.location.assign(window.location.origin + '/admin.html');
+        return;
+      }
+    }
+
     authorizedToken = token;
     if (!siteCatalogueLoaded) {
       memberGateMessage('Membership confirmed. Loading the catalogue…');
@@ -338,6 +377,7 @@ if (!memberConfig.url || !memberConfig.publishableKey || !window.supabase?.creat
       authorizedToken = null;
       showMemberGate('You are signed out. Sign in with an approved group member account.');
     } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
+      if (event === 'SIGNED_IN') adminRedirectPromptPending = true;
       setTimeout(() => void authorizeMemberSession(session), 0);
     }
   });
