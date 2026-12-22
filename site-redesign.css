@@ -962,3 +962,46 @@ a,button{ -webkit-tap-highlight-color:transparent }
 :root[data-theme="light"] .admin-redirect-open{background:#176f34;color:#fff}
 :root[data-theme="light"] .admin-redirect-stay{color:#34463a;border-color:#bdcabe;background:#fff}
 :root[data-theme="light"] .new-games-empty{color:#46564b;border-color:#cbd5cd}
+
+
+/* Final light-mode polish: keep the navigation on one continuous surface
+   and preserve legible white type over featured-game artwork. */
+:root[data-theme="light"] .site-header{
+  background:rgba(238,243,239,.98);
+  border-bottom-color:#c6d1c8;
+  box-shadow:0 4px 18px rgba(24,43,28,.07);
+}
+:root[data-theme="light"] .primary-nav{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0;
+}
+:root[data-theme="light"] .member-signout,
+:root[data-theme="light"] .theme-toggle{
+  background:transparent;
+  color:#25362b;
+  border-color:#b9c7bc;
+}
+:root[data-theme="light"] .member-signout:hover,
+:root[data-theme="light"] .theme-toggle:hover{
+  background:#e3ebe4;
+  border-color:#19733a;
+  color:#135f30;
+}
+:root[data-theme="light"] .game-poster:before{
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.58) 42%,rgba(0,0,0,.16) 100%),
+    linear-gradient(135deg,rgba(0,0,0,.12),transparent 58%);
+}
+:root[data-theme="light"] .poster-title{
+  color:#fff!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.95),0 4px 16px rgba(0,0,0,.85);
+}
+:root[data-theme="light"] .poster-label{
+  color:#fff!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.9);
+}
+:root[data-theme="light"] .poster-glyph{
+  color:rgba(255,255,255,.25);
+  text-shadow:0 3px 16px rgba(0,0,0,.65);
+}
