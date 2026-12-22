@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="member-auth.css">
   <link rel="stylesheet" href="site-redesign.css">
+  <link rel="stylesheet" href="download-gate.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <script src="script.js" defer></script>
@@ -202,6 +203,64 @@
     <form method="dialog"><button class="dialog-close" aria-label="Close details">×</button></form>
     <div class="dialog-art" id="dialogArt"><span>GAME ZENO / PC LIBRARY</span></div>
     <div class="dialog-content"><span class="dialog-kicker">GAME DETAILS</span><h2 id="dialogTitle">Game title</h2><p id="dialogDescription"></p><div class="dialog-meta" id="dialogMeta"></div><a class="button button-primary dialog-link" id="officialLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Official game page ↗</a><p class="dialog-hint" id="dialogHint">Add an official game URL in <code>script.js</code> to enable this link.</p></div>
+  </dialog>
+
+  <dialog class="download-safety-dialog" id="downloadSafetyDialog" aria-labelledby="downloadGateTitle">
+    <div class="download-gate-shell">
+      <div class="download-gate-topline">
+        <span>GAME ZENO / DOWNLOAD SAFETY</span>
+        <button class="download-gate-x" type="button" id="downloadGateCloseTop" aria-label="Close download safety dialog">×</button>
+      </div>
+      <div class="download-gate-kicker">THIRD-PARTY HOST CHECK</div>
+      <h2 id="downloadGateTitle">Before you download.</h2>
+      <p class="download-gate-intro">This game opens an independent third-party file host. Its advertisements, pop-ups and download page are not operated or verified by Game Zeno.</p>
+
+      <div class="download-gate-video-heading">
+        <span>01 / HOST WALKTHROUGH</span>
+        <strong id="downloadGateProvider">DATANODES</strong>
+      </div>
+      <p class="download-gate-host" id="downloadGateHost">DATANODES.TO</p>
+      <div class="download-gate-video" id="downloadGateHostVideoWrap">
+        <iframe id="downloadGateHostVideo" title="Host-specific download walkthrough" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="download-gate-no-video" id="downloadGateHostVideoMissing" hidden>No walkthrough has been configured for this host. Contact the Game Zeno administrator before continuing.</p>
+
+      <div class="download-gate-file">
+        <div><small>GAME LISTING</small><strong id="downloadGateGame">Game title</strong></div>
+        <div><small>EXPECTED FILE SIZE</small><strong id="downloadGateSize">NOT RECORDED</strong></div>
+      </div>
+      <div class="download-gate-warning">
+        <strong>CHECK THE FULL FILENAME AND FILE SIZE</strong>
+        <p>On the host page, confirm that the complete archive filename is for this game and that its size matches the size shown here. Do not choose a similarly named file. If the size is not recorded here or the host shows conflicting details, stop rather than guess. A matching filename and size are not proof that a file is malware-free.</p>
+      </div>
+      <ul class="download-gate-reminders">
+        <li>Ignore unrelated ads, fake download buttons and extra tabs.</li>
+        <li>Do not install extensions, apps or software offered by advertisements or pop-ups.</li>
+        <li>Keep browser and antivirus protections enabled. Never disable them to complete a download.</li>
+      </ul>
+
+      <details class="download-gate-optional" id="downloadGateOptional">
+        <summary>OPTIONAL / uBLOCK ORIGIN WALKTHROUGH</summary>
+        <p>Want an extra layer of browser protection? This tutorial shows how to use uBlock Origin. Installing an ad blocker is optional and is not required to proceed.</p>
+        <div class="download-gate-video download-gate-video-optional">
+          <iframe id="downloadGateUblockVideo" title="Optional uBlock Origin installation walkthrough" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </details>
+
+      <label class="download-gate-ack" for="downloadGateAcknowledge">
+        <input id="downloadGateAcknowledge" type="checkbox">
+        <span>I’ve reviewed the host walkthrough and understand this is a third-party download page. I’ll verify the full archive filename and expected size, ignore unrelated ads and pop-ups, and keep my browser and antivirus protections enabled.</span>
+      </label>
+      <div class="download-gate-actions">
+        <button class="download-gate-cancel" type="button" id="downloadGateCancel">Cancel</button>
+        <button class="download-gate-proceed" type="button" id="downloadGateProceed" disabled>Proceed to host ↗</button>
+      </div>
+      <p class="download-gate-footnote">Game Zeno does not control third-party advertising or independently verify files hosted elsewhere.</p>
+    </div>
   </dialog>
   </div>
 </body>
