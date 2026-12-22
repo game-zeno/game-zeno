@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e11">
+  <meta name="description" content="The Game Zeno Player Guide — walkthroughs for downloads, extraction, setup, and troubleshooting.">
+  <title>Player Guide | Game Zeno</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/member-auth.css">
+  <link rel="stylesheet" href="/site-redesign.css">
+  <link rel="stylesheet" href="/guide.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/supabase-config.js"></script>
+  <script src="/guide.js" defer></script>
+</head>
+<body class="guide-page">
+  <section class="member-gate" id="playerGate" aria-labelledby="playerGateTitle">
+    <div class="member-gate-card">
+      <div class="member-brand"><span class="member-brand-wordmark"><strong>GAME ZENO</strong><small>MEMBER ACCESS</small></span></div>
+      <div class="member-gate-kicker">PLAYER RESOURCE CENTER</div>
+      <h1 id="playerGateTitle">YOUR GUIDE.<br><span>YOUR NEXT MOVE.</span></h1>
+      <p class="member-gate-copy">Sign in with the Google account that belongs to one of the approved Game Zeno PC Games groups to access the Player Guide.</p>
+      <button class="member-google-button" id="playerGoogleLogin" type="button"><span class="google-g-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.7h11c-.5 2.5-2 4.6-4.2 6v5h6.8c4-3.7 6-9 6-14.6z"/>
+          <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.8-5.1c-1.8 1.2-4.1 1.9-6.7 1.9-5.1 0-9.4-3.4-11-8H6v5.2C9.4 39.6 16.1 44 24 44z"/>
+          <path fill="#FBBC05" d="M13 27.9a12 12 0 010-7.8v-5.2H6c-3 5.9-3 12.3 0 18.2l7-5.2z"/>
+          <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.9 29.5 4 24 4 16.1 4 9.4 8.4 6 14.9l7 5.2c1.6-4.6 5.9-8.1 11-8.1z"/>
+        </svg>
+      </span> CONTINUE WITH GOOGLE <span aria-hidden="true">↗</span></button>
+      <p class="member-gate-status" id="playerLoginStatus" role="status" aria-live="polite">Access is restricted to approved Google Group members.</p>
+      <div class="member-gate-foot"><span>GROUP-VERIFIED ACCESS</span><span>GAME ZENO / PLAYER GUIDE</span></div>
+    </div>
+  </section>
+
+  <div id="playerContent" hidden>
+    <div class="announcement-bar">
+      <span class="announcement-dot"></span>
+      <span>GAME ZENO / PLAYER RESOURCES</span>
+      <span class="announcement-divider">/</span>
+      <span class="announcement-muted">Setup, walkthroughs & troubleshooting</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Game Zeno home">
+        <span class="brand-copy"><strong>GAME ZENO</strong><small>PC GAMES LIBRARY</small></span>
+      </a>
+      <button class="menu-toggle" id="playerMenuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="playerNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="playerNav" aria-label="Main navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/#new-games">Newly Added</a>
+        <a class="nav-link" href="/#library">Game Library</a>
+        <a class="nav-link active" href="/guide.html" aria-current="page">Player Guide</a>
+        <button class="member-signout" id="playerSignOut" type="button">SIGN OUT</button>
+        <button class="theme-toggle" id="playerThemeToggle" type="button" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode">
+          <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+          <span class="theme-toggle-label">LIGHT MODE</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="guide-hero">
+        <div class="guide-hero-grid" aria-hidden="true"></div>
+        <div class="guide-hero-inner">
+          <div class="section-kicker">PLAYER SUPPORT / THE FIELD GUIDE</div>
+          <h1>PLAY SMART.<br><span>GET SET.</span></h1>
+          <p>Your step-by-step resource for download setup, archive extraction, common game errors, and getting ready to play.</p>
+          <div class="guide-hero-actions">
+            <a class="button button-primary" href="#download-manager">Start with the basics <span>↓</span></a>
+            <a class="button button-quiet" href="/">Return to the library <span>↗</span></a>
+          </div>
+          <div class="guide-hero-meta"><span>01 / DOWNLOAD</span><i></i><span>02 / PREPARE</span><i></i><span>03 / TROUBLESHOOT</span></div>
+        </div>
+        <div class="guide-hero-mark" aria-hidden="true"><span>GZ</span><i></i></div>
+      </section>
+
+      <section class="guide-intro guide-wrap">
+        <div>
+          <div class="section-kicker">YOUR QUICK ROUTE</div>
+          <h2>FROM DOWNLOAD<br>TO <span>GAME ON.</span></h2>
+        </div>
+        <p>Choose a topic below and follow its walkthrough. Each section pairs the original Game Zeno guidance with its YouTube video, plus relevant links where available.</p>
+      </section>
+
+      <nav class="guide-index guide-wrap" aria-label="Player Guide sections">
+        <a href="#download-manager"><span>01</span> Download manager <b>↗</b></a>
+        <a href="#extracting"><span>02</span> Extracting games <b>↗</b></a>
+        <a href="#missing-files"><span>03</span> Missing files <b>↗</b></a>
+        <a href="#components"><span>04</span> Game components <b>↗</b></a>
+        <a href="#steam"><span>05</span> Steam issues <b>↗</b></a>
+      </nav>
+
+      <section class="guide-section guide-wrap" id="download-manager">
+        <div class="guide-section-heading">
+          <span class="guide-number">01</span>
+          <div><div class="section-kicker">DOWNLOAD SETUP</div><h2>SET UP A <span>DOWNLOAD MANAGER.</span></h2></div>
+        </div>
+        <div class="guide-content-grid">
+          <div class="guide-copy">
+            <h3>Installation & setup of Free Download Manager</h3>
+            <p>Follow the walkthrough all the way to the end. The setup includes installing Free Download Manager (FDM) and adding its browser extension so downloads can be handed off to the manager.</p>
+            <ol class="guide-steps">
+              <li>Install Free Download Manager.</li>
+              <li>Add the FDM extension to your browser.</li>
+              <li>Complete the remaining steps shown in the video and test a download.</li>
+            </ol>
+            <div class="guide-tip"><strong>Having trouble?</strong> The original guide suggests uninstalling FDM, removing its browser extension, and repeating the setup. When the installer asks whether to remove existing FDM settings, the original instructions say to choose <b>Yes</b>.</div>
+          </div>
+          <div class="guide-video-card">
+            <div class="guide-video-label"><span>VIDEO WALKTHROUGH</span><span>01 / 06</span></div>
+            <div class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/h--ckQPbB44?rel=0" title="How to use a Download Manager" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <a class="guide-video-link" href="https://www.youtube.com/watch?v=h--ckQPbB44" target="_blank" rel="noopener noreferrer">Watch on YouTube <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section guide-wrap" id="extracting">
+        <div class="guide-section-heading">
+          <span class="guide-number">02</span>
+          <div><div class="section-kicker">AFTER THE DOWNLOAD</div><h2>EXTRACT YOUR <span>GAME FILES.</span></h2></div>
+        </div>
+        <div class="guide-content-grid">
+          <div class="guide-copy">
+            <h3>Extracting the downloaded game</h3>
+            <p>This is the archive-extraction step to follow after a game has finished downloading. Use a reputable archive extractor that supports the file format you downloaded.</p>
+            <ol class="guide-steps">
+              <li>Make sure the download has finished and all archive parts are present.</li>
+              <li>Open the archive with your installed extraction utility.</li>
+              <li>Extract the contents to a folder with enough free disk space.</li>
+              <li>Follow the game's included instructions or publisher guidance to install and launch it.</li>
+            </ol>
+            <div class="guide-resource">
+              <div><span class="guide-resource-kicker">ORIGINAL GUIDE RESOURCE</span><strong>WinRAR download</strong><small>External OneDrive link supplied by the original Game Zeno guide.</small></div>
+              <a href="https://1drv.ms/u/c/f40c5040ce8de6bd/Ec3Wl83wh7VPt7dXbMHLhosB7qjuLgURuPPl1cF8YxZmXA?e=ATbgkM" target="_blank" rel="noopener noreferrer">Open link ↗</a>
+            </div>
+            <p class="guide-small-note">Only install archive tools from sources you trust. Scan downloaded installers before opening them.</p>
+          </div>
+          <div class="guide-video-card">
+            <div class="guide-video-label"><span>VIDEO WALKTHROUGH</span><span>02 / 06</span></div>
+            <div class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/5YA2IMGLSbM?rel=0" title="How to Extract a Game" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <a class="guide-video-link" href="https://www.youtube.com/watch?v=5YA2IMGLSbM" target="_blank" rel="noopener noreferrer">Watch on YouTube <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section guide-wrap" id="missing-files">
+        <div class="guide-section-heading">
+          <span class="guide-number">03</span>
+          <div><div class="section-kicker">TROUBLESHOOTING</div><h2>WHEN FILES ARE <span>MISSING.</span></h2></div>
+        </div>
+        <div class="guide-content-grid">
+          <div class="guide-copy">
+            <h3>Check the archive and Windows Security</h3>
+            <p>If a game reports missing files, first confirm that every download part completed successfully and that the archive extracted without errors. Check Windows Security's protection history to see whether a file was quarantined.</p>
+            <p>The original guide demonstrates creating a folder exclusion. An exclusion reduces scanning for that folder, so use it only when you have independently verified the files and trust their source.</p>
+            <div class="guide-safety">
+              <strong>Keep your protection on.</strong>
+              Do not disable or uninstall antivirus software just to make a game run, and do not exclude your whole Downloads folder or drive. If Windows flags a file, stop and verify it before taking any action.
+            </div>
+          </div>
+          <div class="guide-video-card">
+            <div class="guide-video-label"><span>VIDEO WALKTHROUGH</span><span>03 / 06</span></div>
+            <div class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/ZrU1dfSNVAQ?rel=0" title="How to Add an Exclusion" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <a class="guide-video-link" href="https://www.youtube.com/watch?v=ZrU1dfSNVAQ" target="_blank" rel="noopener noreferrer">Watch on YouTube <span>↗</span></a>
+          </div>
+        </div>
+        <div class="guide-video-card guide-caution-video">
+          <div class="guide-video-card-copy">
+            <div class="section-kicker">ORIGINAL VIDEO / SAFETY NOTE</div>
+            <h3>Antivirus software troubleshooting</h3>
+            <p>The original Google Sites page also included this video about disabling or uninstalling antivirus software. It is preserved here as part of the source material, but Game Zeno does <b>not</b> recommend turning off real-time protection or uninstalling security software to run a game.</p>
+          </div>
+          <div>
+            <div class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/sin0VuOMlVk?rel=0" title="Original Game Zeno video about antivirus software — watch with caution" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <a class="guide-video-link" href="https://www.youtube.com/watch?v=sin0VuOMlVk" target="_blank" rel="noopener noreferrer">Watch on YouTube <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section guide-wrap" id="components">
+        <div class="guide-section-heading">
+          <span class="guide-number">04</span>
+          <div><div class="section-kicker">COMMON GAME ERRORS</div><h2>CHECK REQUIRED <span>COMPONENTS.</span></h2></div>
+        </div>
+        <div class="guide-content-grid">
+          <div class="guide-copy">
+            <h3>Runtime components for game errors</h3>
+            <p>If errors persist after checking the archive and extraction, the original guide points to common runtime dependencies such as PhysX, DirectX, Microsoft Visual C++ runtimes, and .NET Framework.</p>
+            <p>Install only the components a game's publisher or error message identifies as missing. Prefer official vendor downloads whenever possible.</p>
+            <div class="guide-resource">
+              <div><span class="guide-resource-kicker">ORIGINAL GUIDE RESOURCE</span><strong>Components installer for games</strong><small>Community-provided OneDrive package referenced by the original guide; its contents have not been independently verified.</small></div>
+              <a href="https://1drv.ms/u/c/f40c5040ce8de6bd/EZBMVBNB03dJqSD7SOXWMn8BFQAciXZcMDNNtf92fZzSRw?e=VevJQr" target="_blank" rel="noopener noreferrer">Open link ↗</a>
+            </div>
+            <p class="guide-small-note">Scan any installer before running it. For safety, do not run bundled components from an unverified source.</p>
+          </div>
+          <div class="guide-video-card">
+            <div class="guide-video-label"><span>VIDEO WALKTHROUGH</span><span>05 / 06</span></div>
+            <div class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/Q3amZBQUaw8?rel=0" title="How to Install the Components for Errors" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <a class="guide-video-link" href="https://www.youtube.com/watch?v=Q3amZBQUaw8" target="_blank" rel="noopener noreferrer">Watch on YouTube <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section guide-wrap" id="steam">
+        <div class="guide-section-heading">
+          <span class="guide-number">05</span>
+          <div><div class="section-kicker">LAUNCH TROUBLESHOOTING</div><h2>STEAM-RELATED <span>ISSUES.</span></h2></div>
+        </div>
+        <div class="guide-content-grid">
+          <div class="guide-copy">
+            <h3>When a game says “Steam is not launched”</h3>
+            <p>The original guide suggests closing Steam, reopening it with administrator privileges, and then launching the game again.</p>
+            <ol class="guide-steps">
+              <li>Close the game and exit Steam.</li>
+              <li>Open Steam using <b>Run as administrator</b>.</li>
+              <li>Wait for Steam to finish starting, then try launching the game again.</li>
+            </ol>
+            <div class="guide-resource">
+              <div><span class="guide-resource-kicker">OFFICIAL SOURCE</span><strong>Install Steam</strong><small>Steam's official website and installer.</small></div>
+              <a href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer">Visit Steam ↗</a>
+            </div>
+          </div>
+          <div class="guide-video-card">
+            <div class="guide-video-label"><span>VIDEO WALKTHROUGH</span><span>06 / 06</span></div>
+            <div class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/5-biCuePDts?rel=0" title="How to fix Steam for some games" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <a class="guide-video-link" href="https://www.youtube.com/watch?v=5-biCuePDts" target="_blank" rel="noopener noreferrer">Watch on YouTube <span>↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-end guide-wrap">
+        <div>
+          <div class="section-kicker">NEED ANOTHER TITLE?</div>
+          <h2>BACK TO THE <span>LIBRARY.</span></h2>
+          <p>Head back to the catalogue to find your next game.</p>
+        </div>
+        <a class="button button-primary" href="/#library">Explore the game library <span>↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer guide-footer">
+      <a class="footer-brand" href="/">GAME <span>ZENO.</span></a>
+      <p>Browse smart. Play safe. Have fun.</p>
+      <div class="footer-right"><span>© <span id="guideYear"></span> GAME ZENO</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a></div>
+    </footer>
+  </div>
+</body>
+</html>
