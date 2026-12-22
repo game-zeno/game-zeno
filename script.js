@@ -420,16 +420,35 @@ async function initializeGameCatalogue() {
     const timestamp = Date.parse(row.created_at || '');
     return Number.isFinite(timestamp) && timestamp >= Date.UTC(2000, 0, 1);
   });
-  const featuredDateField = hasRealCreationDates ? 'created_at' : 'updated_at';
-  const featuredCandidates = rows.filter(row => {
-    const timestamp = Date.parse(row[featuredDateField] || '');
-    return Number.isFinite(timestamp) && timestamp > 0;
-  });
-  featured = [...featuredCandidates]
-    .sort((a, b) => Date.parse(b[featuredDateField]) - Date.parse(a[featuredDateField]))
-    .slice(0, 6)
-    .map(row => games.find(game => game.baseTitle === row.base_title))
-    .filter(Boolean);
+  if (hasRealCreationDates) {
+    featured = [...rows]
+      .filter(row => {
+        const timestamp = Date.parse(row.created_at || '');
+        return Number.isFinite(timestamp) && timestamp >= Date.UTC(2000, 0, 1);
+      })
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+      .slice(0, 6)
+      .map(row => games.find(game => game.baseTitle === row.base_title))
+      .filter(Boolean);
+  } else {
+    // Restore the exact six-game "NEWLY ADDED PC GAMES" row from the original Google Sites page.
+    // Imported legacy records have placeholder 1970 created_at timestamps, so do not infer
+    // their original display order from updated_at (which changes whenever an entry is edited).
+    const legacyNewlyAddedTitles = [
+      'Call of Duty: Modern Warfare 4',
+      'Prison Architect',
+      'Qliphah in Providences Shadow',
+      'Quarantine Zone The Last Check',
+      'Slay The Princess',
+      'Spider-man: Web of Shadows'
+    ];
+    const byTitle = new Map(rows.map(row => [String(row.display_name || row.base_title).trim().toLowerCase(), row]));
+    featured = legacyNewlyAddedTitles
+      .map(title => byTitle.get(title.toLowerCase()))
+      .filter(Boolean)
+      .map(row => games.find(game => game.baseTitle === row.base_title))
+      .filter(Boolean);
+  }
   renderNewGames();
   renderCatalogue();
 }
