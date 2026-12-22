@@ -63,6 +63,13 @@
     if (gate) gate.hidden = true;
     if (content) content.hidden = false;
     document.body.classList.add('member-authorized');
+    if (window.location.hash) {
+      let targetId = window.location.hash.slice(1);
+      try { targetId = decodeURIComponent(targetId); } catch (_) {}
+      requestAnimationFrame(() => {
+        document.getElementById(targetId)?.scrollIntoView({ block: 'start' });
+      });
+    }
   }
   function returnToMainLogin() {
     const destination = '/guide.html' + (window.location.hash || '');
