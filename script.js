@@ -35,11 +35,119 @@ function escapeHtml(value) {
 function officialDestination(game) {
   return game.customRedirect || null;
 }
+function getDownloadProvider(href) {
+  try {
+    const hostname = new URL(href).hostname.toLowerCase().replace(/^www\\./, '');
+    if (hostname === 'datanodes.to' || hostname.endsWith('.datanodes.to')) return 'datanodes';
+    if (hostname === 'filekeeper.net' || hostname.endsWith('.filekeeper.net')) return 'filekeeper';
+  } catch (error) {}
+  return null;
+}
 function openLinkAttrs(game) {
   const href = officialDestination(game);
   if (!href) return 'href="#" aria-disabled="true"';
+  const provider = getDownloadProvider(href);
+  if (provider) {
+    return `href="#" role="button" data-download-gate="true" data-download-provider="${provider}" data-download-url="${escapeHtml(href)}" data-game-title="${escapeHtml(game.title)}" data-file-size="${escapeHtml(game.fileSize || '')}" aria-haspopup="dialog" aria-label="Review download safety steps for ${escapeHtml(game.title)} on ${provider === 'datanodes' ? 'DataNodes' : 'FileKeeper'}"`;
+  }
   return `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Open original Game Zeno link for ${escapeHtml(game.title)}"`;
 }
+
+/*
+ * Safety interstitial for the two ad-supported hosts requested by the site owner.
+ * Video mapping follows the order the owner supplied:
+ * 1) uBlock Origin, 2) DataNodes walkthrough, 3) FileKeeper walkthrough.
+ */
+const DOWNLOAD_GUIDE_VIDEO_IDS = {
+  ublock: 'fzGQw2F2nf4',
+  datanodes: 'Xb4l2YNBJF8',
+  filekeeper: 'POj3jDTiOYQ'
+};
+const downloadSafetyDialog = document.getElementById('downloadSafetyDialog');
+const downloadGateProvider = document.getElementById('downloadGateProvider');
+const downloadGateHostVideo = document.getElementById('downloadGateHostVideo');
+const downloadGateUblockVideo = document.getElementById('downloadGateUblockVideo');
+const downloadGateOptional = document.getElementById('downloadGateOptional');
+const downloadGateGame = document.getElementById('downloadGateGame');
+const downloadGateSize = document.getElementById('downloadGateSize');
+const downloadGateAcknowledge = document.getElementById('downloadGateAcknowledge');
+const downloadGateProceed = document.getElementById('downloadGateProceed');
+let pendingGatedDownload = null;
+
+function setDownloadGuideVideo(frame, videoId) {
+  if (!frame || !videoId) return;
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?rel=0';
+}
+function clearDownloadGuideVideo(frame) {
+  if (frame) frame.removeAttribute('src');
+}
+function openDownloadSafetyGate(linkElement) {
+  const provider = linkElement.dataset.downloadProvider;
+  const url = linkElement.dataset.downloadUrl;
+  if (!url || !['datanodes', 'filekeeper'].includes(provider)) return;
+  if (!downloadSafetyDialog || typeof downloadSafetyDialog.showModal !== 'function') {
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  pendingGatedDownload = {
+    url,
+    provider,
+    opener: linkElement
+  };
+  const providerName = provider === 'datanodes' ? 'DataNodes' : 'FileKeeper';
+  downloadGateProvider.textContent = providerName.toUpperCase();
+  downloadGateGame.textContent = linkElement.dataset.gameTitle || 'Game listing';
+  downloadGateSize.textContent = linkElement.dataset.fileSize || 'Not listed for this game';
+  downloadGateProceed.textContent = 'Proceed to ' + providerName + ' ↗';
+  downloadGateAcknowledge.checked = false;
+  downloadGateProceed.disabled = true;
+  if (downloadGateOptional) downloadGateOptional.open = false;
+  clearDownloadGuideVideo(downloadGateUblockVideo);
+  setDownloadGuideVideo(downloadGateHostVideo, DOWNLOAD_GUIDE_VIDEO_IDS[provider]);
+  downloadSafetyDialog.showModal();
+}
+function closeDownloadSafetyGate() {
+  if (downloadSafetyDialog?.open) downloadSafetyDialog.close();
+}
+document.addEventListener('click', event => {
+  const gatedLink = event.target.closest?.('a[data-download-gate]');
+  if (!gatedLink) return;
+  event.preventDefault();
+  openDownloadSafetyGate(gatedLink);
+});
+document.getElementById('downloadGateCloseTop')?.addEventListener('click', closeDownloadSafetyGate);
+document.getElementById('downloadGateCancel')?.addEventListener('click', closeDownloadSafetyGate);
+downloadGateAcknowledge?.addEventListener('change', () => {
+  if (downloadGateProceed) downloadGateProceed.disabled = !downloadGateAcknowledge.checked;
+});
+downloadGateProceed?.addEventListener('click', () => {
+  if (!downloadGateAcknowledge?.checked || !pendingGatedDownload) return;
+  const destination = pendingGatedDownload.url;
+  window.open(destination, '_blank', 'noopener,noreferrer');
+  closeDownloadSafetyGate();
+});
+downloadGateOptional?.addEventListener('toggle', () => {
+  if (downloadGateOptional.open) {
+    setDownloadGuideVideo(downloadGateUblockVideo, DOWNLOAD_GUIDE_VIDEO_IDS.ublock);
+  } else {
+    clearDownloadGuideVideo(downloadGateUblockVideo);
+  }
+});
+downloadSafetyDialog?.addEventListener('click', event => {
+  if (event.target === downloadSafetyDialog) closeDownloadSafetyGate();
+});
+downloadSafetyDialog?.addEventListener('close', () => {
+  clearDownloadGuideVideo(downloadGateHostVideo);
+  clearDownloadGuideVideo(downloadGateUblockVideo);
+  if (downloadGateOptional) downloadGateOptional.open = false;
+  if (downloadGateAcknowledge) downloadGateAcknowledge.checked = false;
+  if (downloadGateProceed) downloadGateProceed.disabled = true;
+  const opener = pendingGatedDownload?.opener;
+  pendingGatedDownload = null;
+  opener?.focus?.();
+});
+
 function renderTabs() {
   catalogueTabs.innerHTML = tabNames.map(group => {
     const count = group === 'ALL GAMES' ? games.length : games.filter(game => game.group === group).length;
