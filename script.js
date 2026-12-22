@@ -61,7 +61,7 @@ function openLinkAttrs(game) {
   }
   return `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Open original Game Zeno link for ${escapeHtml(game.title)}"`;
 }
-/* Mandatory host-specific safety interstitial. */
+/* Mandatory host-specific safety interstitial with video-completion acknowledgement. */
 const DOWNLOAD_GUIDE_VIDEO_IDS = {
   ublock: 'fzGQw2F2nf4',
   datanodes: 'Xb4l2YNBJF8',
@@ -70,23 +70,104 @@ const DOWNLOAD_GUIDE_VIDEO_IDS = {
 const downloadSafetyDialog = document.getElementById('downloadSafetyDialog');
 const downloadGateProvider = document.getElementById('downloadGateProvider');
 const downloadGateHost = document.getElementById('downloadGateHost');
-const downloadGateHostVideo = document.getElementById('downloadGateHostVideo');
 const downloadGateHostVideoWrap = document.getElementById('downloadGateHostVideoWrap');
-const downloadGateHostVideoMissing = document.getElementById('downloadGateHostVideoMissing');
-const downloadGateUblockVideo = document.getElementById('downloadGateUblockVideo');
-const downloadGateOptional = document.getElementById('downloadGateOptional');
+const downloadGateWatchStatus = document.getElementById('downloadGateWatchStatus');
+const downloadGateWatchYoutube = document.getElementById('downloadGateWatchYoutube');
+const downloadGateExternalWatched = document.getElementById('downloadGateExternalWatched');
 const downloadGateGame = document.getElementById('downloadGateGame');
 const downloadGateSize = document.getElementById('downloadGateSize');
 const downloadGateAcknowledge = document.getElementById('downloadGateAcknowledge');
+const downloadGateAckLabel = document.getElementById('downloadGateAckLabel');
+const downloadGateAckTitle = document.getElementById('downloadGateAckTitle');
 const downloadGateProceed = document.getElementById('downloadGateProceed');
+const downloadGateOptional = document.getElementById('downloadGateOptional');
+const downloadGateUblockVideo = document.getElementById('downloadGateUblockVideo');
 let pendingGatedDownload = null;
+let downloadGatePlayer = null;
+let downloadGateVideoUnlocked = false;
+let youtubeIframeApiPromise = null;
 
-function setDownloadGuideVideo(frame, videoId) {
-  if (!frame || !videoId) return;
-  frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?rel=0';
+function loadYouTubeIframeApi() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (youtubeIframeApiPromise) return youtubeIframeApiPromise;
+  youtubeIframeApiPromise = new Promise((resolve, reject) => {
+    const previousReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof previousReady === 'function') previousReady();
+      resolve(window.YT);
+    };
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.async = true;
+    script.onerror = () => {
+      youtubeIframeApiPromise = null;
+      reject(new Error('The YouTube player could not be loaded.'));
+    };
+    document.head.appendChild(script);
+  });
+  return youtubeIframeApiPromise;
 }
-function clearDownloadGuideVideo(frame) {
-  if (frame) frame.removeAttribute('src');
+function unlockDownloadGateAcknowledgement(source) {
+  if (downloadGateVideoUnlocked) return;
+  downloadGateVideoUnlocked = true;
+  downloadGateAcknowledge.disabled = false;
+  downloadGateAckLabel.classList.remove('download-gate-ack-locked');
+  downloadGateAckTitle.textContent = source === 'external'
+    ? 'Walkthrough marked as watched.'
+    : 'Walkthrough complete — confirm before continuing.';
+  downloadGateWatchStatus.textContent = source === 'external'
+    ? 'You confirmed that you watched the walkthrough on YouTube. Please tick the acknowledgement below.'
+    : 'Video complete. Tick the acknowledgement below, then click Continue to Download.';
+  downloadGateExternalWatched.hidden = true;
+}
+function showDownloadGateVideoFallback(videoId) {
+  downloadGateWatchYoutube.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
+  downloadGateWatchYoutube.hidden = false;
+  downloadGateExternalWatched.hidden = false;
+  downloadGateWatchStatus.textContent = 'The embedded player could not start. Open the walkthrough on YouTube, watch it, then return here and confirm below.';
+}
+function clearDownloadGatePlayer() {
+  if (downloadGatePlayer) {
+    try { downloadGatePlayer.destroy(); } catch (error) {}
+    downloadGatePlayer = null;
+  }
+  if (downloadGateHostVideoWrap) {
+    downloadGateHostVideoWrap.innerHTML = '<div id="downloadGateHostVideoPlayer" aria-label="Host download walkthrough video"></div>';
+  }
+}
+function startDownloadGateVideo(videoId) {
+  clearDownloadGatePlayer();
+  downloadGateWatchYoutube.hidden = true;
+  downloadGateExternalWatched.hidden = true;
+  loadYouTubeIframeApi().then(YT => {
+    if (!downloadSafetyDialog.open) return;
+    const target = document.getElementById('downloadGateHostVideoPlayer');
+    if (!target) return;
+    downloadGatePlayer = new YT.Player(target, {
+      width: '100%',
+      height: '100%',
+      videoId,
+      playerVars: {
+        enablejsapi: 1,
+        origin: window.location.origin,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: () => {
+          downloadGateWatchStatus.textContent = 'Press play and watch the walkthrough to the end. The acknowledgement unlocks after playback finishes.';
+        },
+        onStateChange: event => {
+          if (event.data === YT.PlayerState.ENDED) {
+            unlockDownloadGateAcknowledgement('embedded');
+          } else if (event.data === YT.PlayerState.PLAYING && !downloadGateVideoUnlocked) {
+            downloadGateWatchStatus.textContent = 'Keep watching until the video finishes to unlock the acknowledgement.';
+          }
+        },
+        onError: () => showDownloadGateVideoFallback(videoId)
+      }
+    });
+  }).catch(() => showDownloadGateVideoFallback(videoId));
 }
 function openDownloadSafetyGate(linkElement) {
   const url = linkElement.dataset.downloadUrl;
@@ -95,31 +176,33 @@ function openDownloadSafetyGate(linkElement) {
   const customVideoId = linkElement.dataset.downloadVideoId || '';
   const videoId = customVideoId || DOWNLOAD_GUIDE_VIDEO_IDS[provider] || '';
   if (!url) return;
+  if (!videoId) {
+    window.alert('This download has no safety walkthrough configured yet. Please contact the Game Zeno administrator.');
+    return;
+  }
   if (!downloadSafetyDialog || typeof downloadSafetyDialog.showModal !== 'function') {
     window.alert('This browser cannot show the required download safety check. Please update your browser before continuing.');
     return;
   }
 
   pendingGatedDownload = {url, provider, opener: linkElement};
-  downloadGateProvider.textContent = provider === 'datanodes' ? 'DATANODES' : provider === 'filekeeper' ? 'FILEKEEPER' : 'HOST SAFETY GUIDE';
+  downloadGateProvider.textContent = provider === 'datanodes' ? 'DATANODES' : provider === 'filekeeper' ? 'FILEKEEPER' : 'DOWNLOAD SAFETY GUIDE';
   downloadGateHost.textContent = host.toUpperCase();
   downloadGateGame.textContent = linkElement.dataset.gameTitle || 'Game listing';
   downloadGateSize.textContent = linkElement.dataset.fileSize || 'NOT RECORDED';
-  downloadGateProceed.textContent = 'I UNDERSTAND — PROCEED ↗';
   downloadGateAcknowledge.checked = false;
+  downloadGateAcknowledge.disabled = true;
   downloadGateProceed.disabled = true;
+  downloadGateAckLabel.classList.add('download-gate-ack-locked');
+  downloadGateAckTitle.textContent = 'Finish the walkthrough to unlock this step.';
+  downloadGateWatchStatus.textContent = 'Loading the host walkthrough…';
+  downloadGateWatchYoutube.hidden = true;
+  downloadGateExternalWatched.hidden = true;
+  downloadGateVideoUnlocked = false;
   if (downloadGateOptional) downloadGateOptional.open = false;
-  clearDownloadGuideVideo(downloadGateUblockVideo);
-  clearDownloadGuideVideo(downloadGateHostVideo);
-  if (videoId) {
-    downloadGateHostVideoWrap.hidden = false;
-    downloadGateHostVideoMissing.hidden = true;
-    setDownloadGuideVideo(downloadGateHostVideo, videoId);
-  } else {
-    downloadGateHostVideoWrap.hidden = true;
-    downloadGateHostVideoMissing.hidden = false;
-  }
+  clearDownloadGatePlayer();
   downloadSafetyDialog.showModal();
+  startDownloadGateVideo(videoId);
 }
 function closeDownloadSafetyGate() {
   if (downloadSafetyDialog?.open) downloadSafetyDialog.close();
@@ -133,32 +216,34 @@ document.addEventListener('click', event => {
 document.getElementById('downloadGateCloseTop')?.addEventListener('click', closeDownloadSafetyGate);
 document.getElementById('downloadGateCancel')?.addEventListener('click', closeDownloadSafetyGate);
 downloadGateAcknowledge?.addEventListener('change', () => {
-  if (downloadGateProceed) downloadGateProceed.disabled = !downloadGateAcknowledge.checked;
+  downloadGateProceed.disabled = !downloadGateAcknowledge.checked || !downloadGateVideoUnlocked;
 });
 downloadGateProceed?.addEventListener('click', () => {
-  if (!downloadGateAcknowledge?.checked || !pendingGatedDownload) return;
+  if (!downloadGateAcknowledge.checked || !downloadGateVideoUnlocked || !pendingGatedDownload) return;
   const destination = pendingGatedDownload.url;
   window.open(destination, '_blank', 'noopener,noreferrer');
   closeDownloadSafetyGate();
 });
+downloadGateExternalWatched?.addEventListener('click', () => unlockDownloadGateAcknowledgement('external'));
 downloadGateOptional?.addEventListener('toggle', () => {
   if (downloadGateOptional.open) {
-    setDownloadGuideVideo(downloadGateUblockVideo, DOWNLOAD_GUIDE_VIDEO_IDS.ublock);
+    downloadGateUblockVideo.src = 'https://www.youtube-nocookie.com/embed/' + DOWNLOAD_GUIDE_VIDEO_IDS.ublock + '?rel=0';
   } else {
-    clearDownloadGuideVideo(downloadGateUblockVideo);
+    downloadGateUblockVideo.removeAttribute('src');
   }
 });
 downloadSafetyDialog?.addEventListener('click', event => {
   if (event.target === downloadSafetyDialog) closeDownloadSafetyGate();
 });
 downloadSafetyDialog?.addEventListener('close', () => {
-  clearDownloadGuideVideo(downloadGateHostVideo);
-  clearDownloadGuideVideo(downloadGateUblockVideo);
+  clearDownloadGatePlayer();
+  downloadGateUblockVideo?.removeAttribute('src');
   if (downloadGateOptional) downloadGateOptional.open = false;
-  if (downloadGateAcknowledge) downloadGateAcknowledge.checked = false;
-  if (downloadGateProceed) downloadGateProceed.disabled = true;
-  downloadGateHostVideoWrap.hidden = false;
-  downloadGateHostVideoMissing.hidden = true;
+  downloadGateAcknowledge.checked = false;
+  downloadGateAcknowledge.disabled = true;
+  downloadGateProceed.disabled = true;
+  downloadGateVideoUnlocked = false;
+  downloadGateAckLabel.classList.add('download-gate-ack-locked');
   const opener = pendingGatedDownload?.opener;
   pendingGatedDownload = null;
   opener?.focus?.();
