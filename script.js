@@ -85,6 +85,7 @@ const downloadGateUblockVideo = document.getElementById('downloadGateUblockVideo
 let pendingGatedDownload = null;
 let downloadGatePlayer = null;
 let downloadGateVideoUnlocked = false;
+let activeDownloadGateVideoId = null;
 let youtubeIframeApiPromise = null;
 
 function loadYouTubeIframeApi() {
@@ -139,8 +140,9 @@ function startDownloadGateVideo(videoId) {
   clearDownloadGatePlayer();
   downloadGateWatchYoutube.hidden = true;
   downloadGateExternalWatched.hidden = true;
+  activeDownloadGateVideoId = videoId;
   loadYouTubeIframeApi().then(YT => {
-    if (!downloadSafetyDialog.open) return;
+    if (!downloadSafetyDialog.open || activeDownloadGateVideoId !== videoId) return;
     const target = document.getElementById('downloadGateHostVideoPlayer');
     if (!target) return;
     downloadGatePlayer = new YT.Player(target, {
@@ -164,10 +166,10 @@ function startDownloadGateVideo(videoId) {
             downloadGateWatchStatus.textContent = 'Keep watching until the video finishes to unlock the acknowledgement.';
           }
         },
-        onError: () => showDownloadGateVideoFallback(videoId)
+        onError: () => { if (downloadSafetyDialog.open && activeDownloadGateVideoId === videoId) showDownloadGateVideoFallback(videoId); }
       }
     });
-  }).catch(() => showDownloadGateVideoFallback(videoId));
+  }).catch(() => { if (downloadSafetyDialog.open && activeDownloadGateVideoId === videoId) showDownloadGateVideoFallback(videoId); });
 }
 function openDownloadSafetyGate(linkElement) {
   const url = linkElement.dataset.downloadUrl;
@@ -243,6 +245,7 @@ downloadSafetyDialog?.addEventListener('close', () => {
   downloadGateAcknowledge.disabled = true;
   downloadGateProceed.disabled = true;
   downloadGateVideoUnlocked = false;
+  activeDownloadGateVideoId = videoId;
   downloadGateAckLabel.classList.add('download-gate-ack-locked');
   const opener = pendingGatedDownload?.opener;
   pendingGatedDownload = null;
