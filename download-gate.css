@@ -1,0 +1,74 @@
+
+/* Host-specific download safety interstitial */
+.download-safety-dialog{
+  width:min(760px,calc(100vw - 28px));
+  max-width:760px;
+  max-height:min(94vh,920px);
+  padding:0;
+  border:1px solid rgba(132,150,139,.3);
+  border-radius:0;
+  color:#eef4ef;
+  background:#0c110e;
+  box-shadow:0 28px 100px rgba(0,0,0,.68);
+}
+.download-safety-dialog::backdrop{background:rgba(2,6,4,.84);backdrop-filter:blur(5px)}
+.download-gate-shell{padding:clamp(19px,4vw,34px);overflow:auto;max-height:min(94vh,920px)}
+.download-gate-topline{display:flex;align-items:center;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.12);color:#91a198;font-size:9px;font-weight:800;letter-spacing:.18em}
+.download-gate-x{width:34px;height:34px;border:1px solid rgba(255,255,255,.17);background:transparent;color:#e9f0eb;font-size:23px;line-height:1;cursor:pointer}
+.download-gate-kicker{margin-top:25px;color:#61df79;font-size:9px;font-weight:900;letter-spacing:.19em}
+.download-gate-shell h2{margin:8px 0 10px;color:#f4f7f4;font:800 clamp(34px,6vw,48px)/.98 "Barlow Condensed",Impact,sans-serif;letter-spacing:.015em}
+.download-gate-intro{max-width:650px;margin:0;color:#aebbb2;font-size:13px;line-height:1.7}
+.download-gate-video-heading{display:flex;justify-content:space-between;gap:15px;align-items:center;margin:24px 0 3px;color:#91a198;font-size:9px;font-weight:800;letter-spacing:.14em}
+.download-gate-video-heading strong{color:#65e57e}
+.download-gate-host{margin:0 0 9px;color:#c4d0c8;font-size:10px;font-weight:700;letter-spacing:.08em}
+.download-gate-video{position:relative;width:100%;aspect-ratio:16/9;background:#050806;border:1px solid rgba(255,255,255,.13)}
+.download-gate-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.download-gate-no-video{margin:0;padding:16px;border:1px solid rgba(255,180,80,.35);background:rgba(130,83,20,.13);color:#f2d7a9;font-size:12px;line-height:1.6}
+.download-gate-file{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;border:1px solid rgba(255,255,255,.15);background:#111915}
+.download-gate-file>div{min-width:0;padding:13px 15px}
+.download-gate-file>div+div{border-left:1px solid rgba(255,255,255,.13)}
+.download-gate-file small{display:block;margin-bottom:6px;color:#91a198;font-size:8px;font-weight:900;letter-spacing:.16em}
+.download-gate-file strong{display:block;color:#f2f7f3;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.download-gate-warning{margin-top:13px;padding:14px 15px;border-left:3px solid #61df79;background:rgba(44,113,57,.14)}
+.download-gate-warning strong{display:block;margin-bottom:5px;color:#83ed94;font-size:10px;font-weight:900;letter-spacing:.12em}
+.download-gate-warning p{margin:0;color:#c0cbc3;font-size:11px;line-height:1.65}
+.download-gate-reminders{display:grid;gap:7px;margin:15px 0 0;padding-left:18px;color:#bac5bd;font-size:11px;line-height:1.55}
+.download-gate-reminders li::marker{color:#69e582}
+.download-gate-optional{margin-top:20px;border-top:1px solid rgba(255,255,255,.13);border-bottom:1px solid rgba(255,255,255,.13)}
+.download-gate-optional summary{padding:14px 0;color:#dce8df;font-size:9px;font-weight:900;letter-spacing:.12em;cursor:pointer}
+.download-gate-optional summary::marker{color:#68e47f}
+.download-gate-optional>p{margin:0 0 11px;color:#aebbb2;font-size:11px;line-height:1.6}
+.download-gate-video-optional{margin-bottom:15px}
+.download-gate-ack{display:flex;align-items:flex-start;gap:11px;margin-top:20px;padding:14px;border:1px solid rgba(104,228,127,.38);background:rgba(44,113,57,.1);color:#e4ece6;font-size:11px;line-height:1.6;cursor:pointer}
+.download-gate-ack input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#3ad65b}
+.download-gate-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+.download-gate-cancel,.download-gate-proceed{min-height:43px;padding:0 17px;border:1px solid rgba(255,255,255,.2);border-radius:0;font-size:10px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.download-gate-cancel{background:transparent;color:#c0cbc3}
+.download-gate-proceed{border-color:#32c953;background:#32c953;color:#061009}
+.download-gate-proceed:disabled{border-color:#334139;background:#27332b;color:#7c8a80;cursor:not-allowed}
+.download-gate-footnote{margin:13px 0 0;color:#728077;font-size:9px;line-height:1.55}
+a[data-download-gate]{cursor:pointer}
+:root[data-theme="light"] .download-safety-dialog{color:#19231c;background:#f6f8f6;border-color:#cbd5ce}
+:root[data-theme="light"] .download-safety-dialog::backdrop{background:rgba(12,20,15,.68)}
+:root[data-theme="light"] .download-gate-topline{border-color:#d5ded7;color:#657168}
+:root[data-theme="light"] .download-gate-x{border-color:#cbd5ce;color:#26352a}
+:root[data-theme="light"] .download-gate-shell h2{color:#17201a}
+:root[data-theme="light"] .download-gate-intro,:root[data-theme="light"] .download-gate-warning p,:root[data-theme="light"] .download-gate-reminders,:root[data-theme="light"] .download-gate-optional>p{color:#536158}
+:root[data-theme="light"] .download-gate-host{color:#536158}
+:root[data-theme="light"] .download-gate-file{background:#fff;border-color:#d5ded7}
+:root[data-theme="light"] .download-gate-file>div+div{border-color:#d5ded7}
+:root[data-theme="light"] .download-gate-file strong{color:#1c281f}
+:root[data-theme="light"] .download-gate-warning{background:#e9f5eb}
+:root[data-theme="light"] .download-gate-optional{border-color:#d5ded7}
+:root[data-theme="light"] .download-gate-optional summary{color:#26352a}
+:root[data-theme="light"] .download-gate-ack{background:#e9f5eb;color:#26352a;border-color:#c6e4cc}
+:root[data-theme="light"] .download-gate-cancel{border-color:#cbd5ce;color:#445248}
+:root[data-theme="light"] .download-gate-footnote{color:#68756c}
+@media(max-width:560px){
+  .download-gate-shell{padding:17px}
+  .download-gate-file{grid-template-columns:1fr}
+  .download-gate-file>div+div{border-top:1px solid rgba(255,255,255,.13);border-left:0}
+  .download-gate-actions{flex-direction:column-reverse}
+  .download-gate-actions button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.download-safety-dialog::backdrop{backdrop-filter:none}}
