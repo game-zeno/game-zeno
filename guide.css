@@ -135,3 +135,21 @@
 .guide-ublock-section{scroll-margin-top:100px}
 .guide-ublock-section .guide-safety{margin-top:20px}
 :root[data-theme="light"] .guide-home-link{color:#268b42}
+
+
+/* Download Manager subtopics */
+.guide-subsection{margin-top:38px;padding:24px;border:1px solid var(--line);background:rgba(19,26,29,.62);scroll-margin-top:100px}
+.guide-subsection-heading{display:flex;align-items:center;gap:13px;margin:0 0 20px}
+.guide-subsection-tag{flex:none;padding:6px 9px;border:1px solid rgba(53,208,91,.4);color:#91ed9b;font-size:8px;font-weight:900;letter-spacing:.14em}
+.guide-subsection-heading .section-kicker{margin:0 0 5px}
+.guide-subsection-heading h2{font:800 clamp(25px,3vw,34px)/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.01em;color:#edf1ef;margin:0}
+.guide-subsection .guide-content-grid{gap:25px}
+.guide-subsection .guide-copy{padding-top:2px}
+.guide-subsection .guide-video-card{align-self:start}
+:root[data-theme="light"] .guide-subsection{background:#f3f6f3;border-color:#d6ded8}
+:root[data-theme="light"] .guide-subsection-heading h2{color:#19211d}
+@media(max-width:720px){
+  .guide-subsection{margin-top:28px;padding:17px}
+  .guide-subsection .guide-content-grid{grid-template-columns:1fr}
+  .guide-subsection-heading{align-items:flex-start;gap:10px}
+}
