@@ -224,24 +224,17 @@ downloadGateProceed?.addEventListener('click', () => {
   closeDownloadSafetyGate();
 });
 downloadGateExternalWatched?.addEventListener('click', () => unlockDownloadGateAcknowledgement('external'));
-downloadGateOptional?.addEventListener('toggle', () => {
-  if (downloadGateOptional.open) {
-    downloadGateUblockVideo.src = 'https://www.youtube-nocookie.com/embed/' + DOWNLOAD_GUIDE_VIDEO_IDS.ublock + '?rel=0';
-  } else {
-    downloadGateUblockVideo.removeAttribute('src');
-  }
-});
+
 downloadSafetyDialog?.addEventListener('click', event => {
   if (event.target === downloadSafetyDialog) closeDownloadSafetyGate();
 });
 downloadSafetyDialog?.addEventListener('close', () => {
   clearDownloadGatePlayer();
-  if (downloadGateOptional) downloadGateOptional.open = false;
   downloadGateAcknowledge.checked = false;
   downloadGateAcknowledge.disabled = true;
   downloadGateProceed.disabled = true;
   downloadGateVideoUnlocked = false;
-  activeDownloadGateVideoId = videoId;
+  activeDownloadGateVideoId = null;
   downloadGateAckLabel.classList.add('download-gate-ack-locked');
   const opener = pendingGatedDownload?.opener;
   pendingGatedDownload = null;
