@@ -368,7 +368,7 @@ document.addEventListener('keydown', event => {
     document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
   }
 });
-const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v5';
+const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v6';
 const CATALOGUE_CACHE_TTL_MS = 2 * 60 * 1000;
 const CATALOGUE_CACHE_STALE_FALLBACK_MS = 24 * 60 * 60 * 1000;
 
@@ -387,7 +387,7 @@ async function getCatalogueRows() {
   if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_TTL_MS) return cached.rows;
   const { data, error } = await memberDb
     .from('games')
-    .select('base_title,display_name,category,thumbnail_url,redirect_url,created_at,file_size,download_safety_enabled,download_safety_video_id')
+    .select('base_title,display_name,category,thumbnail_url,redirect_url,created_at,updated_at,file_size,download_safety_enabled,download_safety_video_id')
     .order('display_name', { ascending: true });
   if (error) {
     if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_STALE_FALLBACK_MS) return cached.rows;
@@ -416,9 +416,17 @@ async function initializeGameCatalogue() {
       glyph: title.replace(/^The /i, '')[0] || 'G'
     };
   });
-  featured = [...rows]
-    .filter(row => row.created_at && Date.parse(row.created_at) > 0)
-    .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+  const hasRealCreationDates = rows.some(row => {
+    const timestamp = Date.parse(row.created_at || '');
+    return Number.isFinite(timestamp) && timestamp >= Date.UTC(2000, 0, 1);
+  });
+  const featuredDateField = hasRealCreationDates ? 'created_at' : 'updated_at';
+  const featuredCandidates = rows.filter(row => {
+    const timestamp = Date.parse(row[featuredDateField] || '');
+    return Number.isFinite(timestamp) && timestamp > 0;
+  });
+  featured = [...featuredCandidates]
+    .sort((a, b) => Date.parse(b[featuredDateField]) - Date.parse(a[featuredDateField]))
     .slice(0, 6)
     .map(row => games.find(game => game.baseTitle === row.base_title))
     .filter(Boolean);
