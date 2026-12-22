@@ -127,3 +127,63 @@ a[data-download-gate]{cursor:pointer}
   .download-gate-actions{flex-direction:column-reverse}
   .download-gate-actions button{width:100%}
 }
+
+
+/* Final layout polish: clearer hierarchy and comfortable reading sizes. */
+.download-safety-dialog{width:min(990px,calc(100vw - 28px));max-width:990px;max-height:min(93dvh,900px);border-color:rgba(137,159,144,.36)}
+.download-gate-shell{padding:clamp(20px,3.2vw,32px);max-height:min(93dvh,900px)}
+.download-gate-topline{font-size:10px;padding-bottom:15px}
+.download-gate-x{width:38px;height:38px;font-size:24px}
+.download-gate-kicker{margin-top:22px;font-size:10px}
+.download-gate-heading{margin-bottom:24px}
+.download-gate-heading h2{font-size:clamp(36px,5vw,46px);line-height:1.02}
+.download-gate-heading>p{font-size:13px;line-height:1.7;color:#bdc9c1}
+.download-gate-layout{grid-template-columns:minmax(0,1.08fr) minmax(290px,.92fr);gap:24px}
+.download-gate-watch,.download-gate-info{min-width:0}
+.download-gate-video-heading{font-size:10px;margin-bottom:7px}
+.download-gate-host{font-size:11px;margin-bottom:11px}
+.download-gate-video{border-color:rgba(255,255,255,.16)}
+.download-gate-video-status{font-size:12px;line-height:1.65}
+.download-gate-video-status.download-gate-video-error{color:#f1c68a}
+.download-gate-info{gap:13px}
+.download-gate-info .download-gate-file{border-color:rgba(255,255,255,.17)}
+.download-gate-file>div{padding:14px 15px}
+.download-gate-file small{font-size:9px}
+.download-gate-file strong{font-size:14px}
+.download-gate-warning{padding:15px 16px}
+.download-gate-warning strong{font-size:11px}
+.download-gate-warning p{font-size:12px;line-height:1.65}
+.download-gate-reminders{font-size:12px;line-height:1.65;gap:8px}
+.download-gate-ublock{padding:16px;gap:8px}
+.download-gate-ublock-kicker{font-size:9px}
+.download-gate-ublock strong{font-size:15px}
+.download-gate-ublock>span:not(.download-gate-ublock-kicker){font-size:11px;line-height:1.65}
+.download-gate-ublock b{font-size:10px}
+.download-gate-ack{gap:13px;padding:16px;margin-top:22px;font-size:12px;line-height:1.65}
+.download-gate-ack input{width:19px;height:19px}
+.download-gate-ack strong{font-size:12px}
+.download-gate-ack small{font-size:11px;line-height:1.65}
+.download-gate-actions{gap:12px;margin-top:15px}
+.download-gate-cancel,.download-gate-proceed{min-height:46px;padding:0 20px;font-size:11px}
+.download-gate-proceed{min-width:245px}
+.download-gate-footnote{font-size:10px;margin-top:14px}
+:root[data-theme="light"] .download-gate-heading>p{color:#536158}
+@media(max-width:760px){
+  .download-safety-dialog{max-height:94dvh}
+  .download-gate-shell{max-height:94dvh;padding:18px}
+  .download-gate-layout{grid-template-columns:1fr;gap:17px}
+  .download-gate-info{grid-template-columns:1fr}
+  .download-gate-info .download-gate-file{grid-template-columns:1fr 1fr}
+  .download-gate-info .download-gate-file>div+div{border-top:0;border-left:1px solid rgba(255,255,255,.13)}
+  .download-gate-actions{flex-direction:row}
+}
+@media(max-width:560px){
+  .download-safety-dialog{width:calc(100vw - 18px);max-height:96dvh}
+  .download-gate-shell{max-height:96dvh;padding:15px}
+  .download-gate-heading h2{font-size:36px}
+  .download-gate-info .download-gate-file{grid-template-columns:1fr}
+  .download-gate-info .download-gate-file>div+div{border-top:1px solid rgba(255,255,255,.13);border-left:0}
+  .download-gate-actions{flex-direction:column-reverse}
+  .download-gate-actions button{width:100%}
+  .download-gate-proceed{min-width:0}
+}
