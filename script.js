@@ -80,8 +80,6 @@ const downloadGateAcknowledge = document.getElementById('downloadGateAcknowledge
 const downloadGateAckLabel = document.getElementById('downloadGateAckLabel');
 const downloadGateAckTitle = document.getElementById('downloadGateAckTitle');
 const downloadGateProceed = document.getElementById('downloadGateProceed');
-const downloadGateOptional = document.getElementById('downloadGateOptional');
-const downloadGateUblockVideo = document.getElementById('downloadGateUblockVideo');
 let pendingGatedDownload = null;
 let downloadGatePlayer = null;
 let downloadGateVideoUnlocked = false;
@@ -201,7 +199,6 @@ function openDownloadSafetyGate(linkElement) {
   downloadGateWatchYoutube.hidden = true;
   downloadGateExternalWatched.hidden = true;
   downloadGateVideoUnlocked = false;
-  if (downloadGateOptional) downloadGateOptional.open = false;
   clearDownloadGatePlayer();
   downloadSafetyDialog.showModal();
   startDownloadGateVideo(videoId);
@@ -239,7 +236,6 @@ downloadSafetyDialog?.addEventListener('click', event => {
 });
 downloadSafetyDialog?.addEventListener('close', () => {
   clearDownloadGatePlayer();
-  downloadGateUblockVideo?.removeAttribute('src');
   if (downloadGateOptional) downloadGateOptional.open = false;
   downloadGateAcknowledge.checked = false;
   downloadGateAcknowledge.disabled = true;
