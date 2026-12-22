@@ -35,11 +35,128 @@ function escapeHtml(value) {
 function officialDestination(game) {
   return game.customRedirect || null;
 }
+function getDownloadProvider(href) {
+  try {
+    const hostname = new URL(href).hostname.toLowerCase().replace(/^www\./, '');
+    if (hostname === 'datanodes.to' || hostname.endsWith('.datanodes.to')) return 'datanodes';
+    if (hostname === 'filekeeper.net' || hostname.endsWith('.filekeeper.net')) return 'filekeeper';
+  } catch (error) {}
+  return null;
+}
 function openLinkAttrs(game) {
   const href = officialDestination(game);
   if (!href) return 'href="#" aria-disabled="true"';
-  return `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Open original Game Zeno link for ${escapeHtml(game.title)}"`;
+  const provider = getDownloadProvider(href);
+  const safetyEnabled = !!provider || !!game.downloadSafetyEnabled;
+  if (safetyEnabled) {
+    return \`href="#" role="button" data-download-gate="true" data-download-provider="\${provider || 'custom'}" data-download-host="\${escapeHtml((() => { try { return new URL(href).hostname; } catch (error) { return 'third-party host'; } })())}" data-download-url="\${escapeHtml(href)}" data-download-video-id="\${escapeHtml(game.downloadSafetyVideoId || '')}" data-game-title="\${escapeHtml(game.title)}" data-file-size="\${escapeHtml(game.fileSize || '')}" aria-haspopup="dialog" aria-label="Review download safety steps for \${escapeHtml(game.title)}"\`;
+  }
+  return \`href="\${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Open original Game Zeno link for \${escapeHtml(game.title)}"\`;
 }
+
+/* Mandatory host-specific safety interstitial. */
+const DOWNLOAD_GUIDE_VIDEO_IDS = {
+  ublock: 'fzGQw2F2nf4',
+  datanodes: 'Xb4l2YNBJF8',
+  filekeeper: 'POj3jDTiOYQ'
+};
+const downloadSafetyDialog = document.getElementById('downloadSafetyDialog');
+const downloadGateProvider = document.getElementById('downloadGateProvider');
+const downloadGateHost = document.getElementById('downloadGateHost');
+const downloadGateHostVideo = document.getElementById('downloadGateHostVideo');
+const downloadGateHostVideoWrap = document.getElementById('downloadGateHostVideoWrap');
+const downloadGateHostVideoMissing = document.getElementById('downloadGateHostVideoMissing');
+const downloadGateUblockVideo = document.getElementById('downloadGateUblockVideo');
+const downloadGateOptional = document.getElementById('downloadGateOptional');
+const downloadGateGame = document.getElementById('downloadGateGame');
+const downloadGateSize = document.getElementById('downloadGateSize');
+const downloadGateAcknowledge = document.getElementById('downloadGateAcknowledge');
+const downloadGateProceed = document.getElementById('downloadGateProceed');
+let pendingGatedDownload = null;
+
+function setDownloadGuideVideo(frame, videoId) {
+  if (!frame || !videoId) return;
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?rel=0';
+}
+function clearDownloadGuideVideo(frame) {
+  if (frame) frame.removeAttribute('src');
+}
+function openDownloadSafetyGate(linkElement) {
+  const url = linkElement.dataset.downloadUrl;
+  const provider = linkElement.dataset.downloadProvider || 'custom';
+  const host = linkElement.dataset.downloadHost || 'third-party host';
+  const customVideoId = linkElement.dataset.downloadVideoId || '';
+  const videoId = customVideoId || DOWNLOAD_GUIDE_VIDEO_IDS[provider] || '';
+  if (!url) return;
+  if (!downloadSafetyDialog || typeof downloadSafetyDialog.showModal !== 'function') {
+    window.alert('This browser cannot show the required download safety check. Please update your browser before continuing.');
+    return;
+  }
+
+  pendingGatedDownload = {url, provider, opener: linkElement};
+  downloadGateProvider.textContent = provider === 'datanodes' ? 'DATANODES' : provider === 'filekeeper' ? 'FILEKEEPER' : 'HOST SAFETY GUIDE';
+  downloadGateHost.textContent = host.toUpperCase();
+  downloadGateGame.textContent = linkElement.dataset.gameTitle || 'Game listing';
+  downloadGateSize.textContent = linkElement.dataset.fileSize || 'NOT RECORDED';
+  downloadGateProceed.textContent = 'I UNDERSTAND — PROCEED ↗';
+  downloadGateAcknowledge.checked = false;
+  downloadGateProceed.disabled = true;
+  if (downloadGateOptional) downloadGateOptional.open = false;
+  clearDownloadGuideVideo(downloadGateUblockVideo);
+  clearDownloadGuideVideo(downloadGateHostVideo);
+  if (videoId) {
+    downloadGateHostVideoWrap.hidden = false;
+    downloadGateHostVideoMissing.hidden = true;
+    setDownloadGuideVideo(downloadGateHostVideo, videoId);
+  } else {
+    downloadGateHostVideoWrap.hidden = true;
+    downloadGateHostVideoMissing.hidden = false;
+  }
+  downloadSafetyDialog.showModal();
+}
+function closeDownloadSafetyGate() {
+  if (downloadSafetyDialog?.open) downloadSafetyDialog.close();
+}
+document.addEventListener('click', event => {
+  const gatedLink = event.target.closest?.('a[data-download-gate]');
+  if (!gatedLink) return;
+  event.preventDefault();
+  openDownloadSafetyGate(gatedLink);
+});
+document.getElementById('downloadGateCloseTop')?.addEventListener('click', closeDownloadSafetyGate);
+document.getElementById('downloadGateCancel')?.addEventListener('click', closeDownloadSafetyGate);
+downloadGateAcknowledge?.addEventListener('change', () => {
+  if (downloadGateProceed) downloadGateProceed.disabled = !downloadGateAcknowledge.checked;
+});
+downloadGateProceed?.addEventListener('click', () => {
+  if (!downloadGateAcknowledge?.checked || !pendingGatedDownload) return;
+  const destination = pendingGatedDownload.url;
+  window.open(destination, '_blank', 'noopener,noreferrer');
+  closeDownloadSafetyGate();
+});
+downloadGateOptional?.addEventListener('toggle', () => {
+  if (downloadGateOptional.open) {
+    setDownloadGuideVideo(downloadGateUblockVideo, DOWNLOAD_GUIDE_VIDEO_IDS.ublock);
+  } else {
+    clearDownloadGuideVideo(downloadGateUblockVideo);
+  }
+});
+downloadSafetyDialog?.addEventListener('click', event => {
+  if (event.target === downloadSafetyDialog) closeDownloadSafetyGate();
+});
+downloadSafetyDialog?.addEventListener('close', () => {
+  clearDownloadGuideVideo(downloadGateHostVideo);
+  clearDownloadGuideVideo(downloadGateUblockVideo);
+  if (downloadGateOptional) downloadGateOptional.open = false;
+  if (downloadGateAcknowledge) downloadGateAcknowledge.checked = false;
+  if (downloadGateProceed) downloadGateProceed.disabled = true;
+  downloadGateHostVideoWrap.hidden = false;
+  downloadGateHostVideoMissing.hidden = true;
+  const opener = pendingGatedDownload?.opener;
+  pendingGatedDownload = null;
+  opener?.focus?.();
+});
+
 function renderTabs() {
   catalogueTabs.innerHTML = tabNames.map(group => {
     const count = group === 'ALL GAMES' ? games.length : games.filter(game => game.group === group).length;
@@ -175,7 +292,7 @@ document.addEventListener('keydown', event => {
     document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
   }
 });
-const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v4';
+const CATALOGUE_CACHE_KEY = 'gamezeno-catalogue-cache-v5';
 const CATALOGUE_CACHE_TTL_MS = 2 * 60 * 1000;
 const CATALOGUE_CACHE_STALE_FALLBACK_MS = 24 * 60 * 60 * 1000;
 
@@ -194,7 +311,7 @@ async function getCatalogueRows() {
   if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_TTL_MS) return cached.rows;
   const { data, error } = await memberDb
     .from('games')
-    .select('base_title,display_name,category,thumbnail_url,redirect_url,created_at,file_size')
+    .select('base_title,display_name,category,thumbnail_url,redirect_url,created_at,file_size,download_safety_enabled,download_safety_video_id')
     .order('display_name', { ascending: true });
   if (error) {
     if (cached && Date.now() - cached.cachedAt < CATALOGUE_CACHE_STALE_FALLBACK_MS) return cached.rows;
@@ -218,6 +335,8 @@ async function initializeGameCatalogue() {
       cover: row.thumbnail_url || '',
       fileSize: row.file_size || '',
       customRedirect: row.redirect_url || '',
+      downloadSafetyEnabled: row.download_safety_enabled === true,
+      downloadSafetyVideoId: row.download_safety_video_id || '',
       glyph: title.replace(/^The /i, '')[0] || 'G'
     };
   });
