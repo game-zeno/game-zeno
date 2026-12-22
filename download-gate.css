@@ -72,3 +72,58 @@ a[data-download-gate]{cursor:pointer}
   .download-gate-actions button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.download-safety-dialog::backdrop{backdrop-filter:none}}
+
+/* Split-panel safety dialog: video and host walkthrough on the left, checks on the right. */
+.download-safety-dialog{width:min(1040px,calc(100vw - 30px));max-width:1040px}
+.download-gate-heading{margin-bottom:22px}
+.download-gate-heading h2{margin:8px 0}
+.download-gate-heading>p{margin:0;color:#aebbb2;font-size:12px;line-height:1.65;max-width:720px}
+.download-gate-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;align-items:start}
+.download-gate-watch{min-width:0}
+.download-gate-watch .download-gate-video-heading{margin-top:0}
+.download-gate-video{height:auto;aspect-ratio:16/9}
+#downloadGateHostVideoPlayer{position:absolute;inset:0;width:100%;height:100%}
+#downloadGateHostVideoPlayer iframe{position:absolute;inset:0;width:100%;height:100%}
+.download-gate-video-status{margin:10px 0 0;color:#aebbb2;font-size:10px;line-height:1.55}
+.download-gate-watch-youtube{display:inline-block;margin-top:9px;color:#8be99b;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.download-gate-external-complete{display:inline-block;margin-top:10px;padding:9px 12px;border:1px solid rgba(104,228,127,.4);background:rgba(44,113,57,.1);color:#c9f4d0;font-size:10px;font-weight:800;cursor:pointer}
+.download-gate-info{display:grid;gap:12px;min-width:0}
+.download-gate-info .download-gate-file{grid-template-columns:1fr;gap:0;margin-top:0}
+.download-gate-info .download-gate-file>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.13)}
+.download-gate-info .download-gate-warning{margin-top:0}
+.download-gate-info .download-gate-reminders{margin:0}
+.download-gate-ublock{display:grid;gap:7px;padding:14px;border:1px solid rgba(104,228,127,.34);background:linear-gradient(140deg,rgba(49,130,65,.16),rgba(24,36,28,.38));text-decoration:none}
+.download-gate-ublock:hover{border-color:#66e27d;background:rgba(44,113,57,.22)}
+.download-gate-ublock-kicker{color:#8be99b;font-size:8px;font-weight:900;letter-spacing:.13em}
+.download-gate-ublock strong{color:#f1f7f2;font-size:14px}
+.download-gate-ublock>span:not(.download-gate-ublock-kicker){color:#b8c8bd;font-size:10px;line-height:1.55}
+.download-gate-ublock b{margin-top:2px;color:#8be99b;font-size:9px;letter-spacing:.08em}
+.download-gate-ack{margin-top:20px}
+.download-gate-ack>span{display:grid;gap:5px}
+.download-gate-ack strong{font-size:10px;letter-spacing:.04em}
+.download-gate-ack small{color:#bac8be;font-size:10px;line-height:1.6}
+.download-gate-ack-locked{opacity:.62}
+.download-gate-ack-locked input{cursor:not-allowed}
+.download-gate-ack:not(.download-gate-ack-locked){opacity:1}
+.download-gate-actions{margin-top:12px}
+.download-gate-proceed{min-width:230px}
+:root[data-theme="light"] .download-gate-heading>p,
+:root[data-theme="light"] .download-gate-video-status{color:#536158}
+:root[data-theme="light"] .download-gate-info .download-gate-file>div+div{border-color:#d5ded7}
+:root[data-theme="light"] .download-gate-ublock{background:#edf7ef;border-color:#c4dfc8}
+:root[data-theme="light"] .download-gate-ublock strong{color:#1d2a21}
+:root[data-theme="light"] .download-gate-ublock>span:not(.download-gate-ublock-kicker){color:#536158}
+:root[data-theme="light"] .download-gate-ack small{color:#536158}
+@media(max-width:760px){
+  .download-gate-layout{grid-template-columns:1fr;gap:16px}
+  .download-gate-info{grid-template-columns:1fr}
+  .download-gate-info .download-gate-file{grid-template-columns:1fr 1fr}
+  .download-gate-info .download-gate-file>div+div{border-top:0;border-left:1px solid rgba(255,255,255,.13)}
+  .download-gate-proceed{min-width:0;flex:1}
+}
+@media(max-width:560px){
+  .download-gate-info .download-gate-file{grid-template-columns:1fr}
+  .download-gate-info .download-gate-file>div+div{border-top:1px solid rgba(255,255,255,.13);border-left:0}
+  .download-gate-actions{flex-direction:column-reverse}
+  .download-gate-actions button{width:100%}
+}
