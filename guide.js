@@ -1,4 +1,4 @@
-/* Player Guide uses the main site's existing Supabase session; no second login flow. */
+/* FAQs use the main site's existing Supabase session; no second login flow. */
 (() => {
   'use strict';
   const gate = document.getElementById('playerGate');
@@ -105,7 +105,7 @@
       if (data?.authorized !== true) {
         approvedToken = null;
         await db.auth.signOut();
-        showGate('This session is not authorised for the Player Guide. Returning you to the main site sign-in.', true);
+        showGate('This session is not authorised to view the FAQs. Returning you to the main site sign-in.', true);
         returnToMainLogin();
         return;
       }
