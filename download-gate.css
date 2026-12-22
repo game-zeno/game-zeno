@@ -381,3 +381,39 @@ a[data-download-gate]{cursor:pointer}
     overflow: visible;
   }
 }
+
+
+/* High-contrast light theme for the download safety dialog */
+:root[data-theme="light"] .download-safety-dialog{background:#fff;color:#121c15;border-color:#aebeb0}
+:root[data-theme="light"] .download-gate-topline{color:#3e4e43;border-color:#cbd6cd}
+:root[data-theme="light"] .download-gate-x{background:#17271c;color:#fff;border-color:#17271c}
+:root[data-theme="light"] .download-gate-kicker{color:#176f34}
+:root[data-theme="light"] .download-gate-shell h2{color:#111a14}
+:root[data-theme="light"] .download-gate-heading>p{color:#3e4d43}
+:root[data-theme="light"] .download-gate-video-heading{color:#425248}
+:root[data-theme="light"] .download-gate-video-heading strong{color:#176f34}
+:root[data-theme="light"] .download-gate-host{color:#3c4c41}
+:root[data-theme="light"] .download-gate-video-status{color:#405046}
+:root[data-theme="light"] .download-gate-video-status.download-gate-video-error{color:#8a4d0b}
+:root[data-theme="light"] .download-gate-file{background:#f0f4f0;border-color:#c6d2c8}
+:root[data-theme="light"] .download-gate-file>div+div{border-color:#c6d2c8}
+:root[data-theme="light"] .download-gate-file small{color:#45564a}
+:root[data-theme="light"] .download-gate-file strong{color:#152018}
+:root[data-theme="light"] .download-gate-warning{background:#eaf3eb;border-left-color:#1d7b39}
+:root[data-theme="light"] .download-gate-warning strong{color:#145b2a}
+:root[data-theme="light"] .download-gate-warning p{color:#35473b}
+:root[data-theme="light"] .download-gate-reminders{color:#35463b}
+:root[data-theme="light"] .download-gate-reminders li::marker{color:#176f34}
+:root[data-theme="light"] .download-gate-ublock{background:#f0f6f0;border-color:#bfd3c3}
+:root[data-theme="light"] .download-gate-ublock-kicker{color:#176f34}
+:root[data-theme="light"] .download-gate-ublock strong{color:#17231a}
+:root[data-theme="light"] .download-gate-ublock>span:not(.download-gate-ublock-kicker){color:#3f5045}
+:root[data-theme="light"] .download-gate-ublock b{color:#176f34}
+:root[data-theme="light"] .download-gate-ack{background:#eaf3eb;color:#1c2a20;border-color:#b7d2bd}
+:root[data-theme="light"] .download-gate-ack strong{color:#173820}
+:root[data-theme="light"] .download-gate-ack small{color:#35483b}
+:root[data-theme="light"] .download-gate-ack-locked{opacity:.74}
+:root[data-theme="light"] .download-gate-cancel{background:#fff;color:#35463b;border-color:#b9c8bc}
+:root[data-theme="light"] .download-gate-proceed{background:#176f34;border-color:#176f34;color:#fff}
+:root[data-theme="light"] .download-gate-proceed:disabled{background:#e3e9e4;border-color:#c1ccc3;color:#66746a}
+:root[data-theme="light"] .download-gate-footnote{color:#4b5a50}
