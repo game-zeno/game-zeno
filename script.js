@@ -460,6 +460,18 @@ const oauthCallbackQuery = new URLSearchParams(window.location.search);
 const oauthCallbackHash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
 let adminRedirectPromptPending = oauthCallbackQuery.has('code') || oauthCallbackHash.has('access_token');
 
+function getSafePostLoginDestination() {
+  const requested = oauthCallbackQuery.get('returnTo');
+  if (!requested || requested.startsWith('//')) return null;
+  try {
+    const destination = new URL(requested, window.location.origin);
+    if (destination.origin !== window.location.origin || destination.pathname !== '/guide.html') return null;
+    return destination.pathname + destination.search + destination.hash;
+  } catch (error) {
+    return null;
+  }
+}
+
 const adminRedirectDialog = document.getElementById('adminRedirectDialog');
 const openAdminDashboardButton = document.getElementById('openAdminDashboard');
 const stayOnMainSiteButton = document.getElementById('stayOnMainSite');
@@ -538,6 +550,12 @@ async function authorizeMemberSession(session) {
       }
     }
 
+    const postLoginDestination = getSafePostLoginDestination();
+    if (postLoginDestination && postLoginDestination !== window.location.pathname + window.location.hash) {
+      window.location.replace(postLoginDestination);
+      return;
+    }
+
     authorizedToken = token;
     if (!siteCatalogueLoaded) {
       memberGateMessage('Membership confirmed. Loading the catalogue…');
@@ -565,7 +583,12 @@ async function beginGoogleMemberLogin() {
   const { error } = await memberDb.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: window.location.origin + window.location.pathname,
+      redirectTo: (() => {
+        const callback = new URL(window.location.pathname, window.location.origin);
+        const destination = getSafePostLoginDestination();
+        if (destination) callback.searchParams.set('returnTo', destination);
+        return callback.toString();
+      })(),
       queryParams: { prompt: 'select_account' }
     }
   });
