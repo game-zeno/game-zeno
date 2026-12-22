@@ -63,9 +63,9 @@ function openLinkAttrs(game) {
 }
 /* Mandatory host-specific safety interstitial with video-completion acknowledgement. */
 const DOWNLOAD_GUIDE_VIDEO_IDS = {
-  ublock: 'fzGQw2F2nf4',
-  datanodes: 'Xb4l2YNBJF8',
-  filekeeper: 'POj3jDTiOYQ'
+  datanodes: 'fzGQw2F2nf4',
+  filekeeper: 'Xb4l2YNBJF8',
+  ublock: 'POj3jDTiOYQ'
 };
 const downloadSafetyDialog = document.getElementById('downloadSafetyDialog');
 const downloadGateProvider = document.getElementById('downloadGateProvider');
