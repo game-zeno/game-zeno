@@ -132,8 +132,6 @@
 /* Shared-auth notice and the uBlock walkthrough section. */
 .guide-home-link{color:#91ed9b;font-size:8px;font-weight:900;letter-spacing:.14em;text-decoration:none}
 .guide-home-link:hover{color:#d6f5dc}
-.guide-ublock-section{scroll-margin-top:100px}
-.guide-ublock-section .guide-safety{margin-top:20px}
 :root[data-theme="light"] .guide-home-link{color:#268b42}
 
 
