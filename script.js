@@ -94,8 +94,8 @@ function loadYouTubeIframeApi() {
   youtubeIframeApiPromise = new Promise((resolve, reject) => {
     const previousReady = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
-      if (typeof previousReady === 'function') previousReady();
-      resolve(window.YT);
+      try { if (typeof previousReady === 'function') previousReady(); }
+      finally { resolve(window.YT); }
     };
     const script = document.createElement('script');
     script.src = 'https://www.youtube.com/iframe_api';
@@ -145,7 +145,7 @@ function startDownloadGateVideo(videoId) {
     if (!downloadSafetyDialog.open || activeDownloadGateVideoId !== videoId) return;
     const target = document.getElementById('downloadGateHostVideoPlayer');
     if (!target) return;
-    downloadGatePlayer = new YT.Player(target, {
+    downloadGatePlayer = new YT.Player('downloadGateHostVideoPlayer', {
       width: '100%',
       height: '100%',
       videoId,
