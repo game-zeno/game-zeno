@@ -49,11 +49,18 @@ function openLinkAttrs(game) {
   const provider = getDownloadProvider(href);
   const safetyEnabled = !!provider || !!game.downloadSafetyEnabled;
   if (safetyEnabled) {
-    return \`href="#" role="button" data-download-gate="true" data-download-provider="\${provider || 'custom'}" data-download-host="\${escapeHtml((() => { try { return new URL(href).hostname; } catch (error) { return 'third-party host'; } })())}" data-download-url="\${escapeHtml(href)}" data-download-video-id="\${escapeHtml(game.downloadSafetyVideoId || '')}" data-game-title="\${escapeHtml(game.title)}" data-file-size="\${escapeHtml(game.fileSize || '')}" aria-haspopup="dialog" aria-label="Review download safety steps for \${escapeHtml(game.title)}"\`;
+    let host = 'third-party host';
+    try { host = new URL(href).hostname; } catch (error) {}
+    return 'href="#" role="button" data-download-gate="true" data-download-provider="' +
+      escapeHtml(provider || 'custom') + '" data-download-host="' + escapeHtml(host) +
+      '" data-download-url="' + escapeHtml(href) + '" data-download-video-id="' +
+      escapeHtml(game.downloadSafetyVideoId || '') + '" data-game-title="' +
+      escapeHtml(game.title) + '" data-file-size="' + escapeHtml(game.fileSize || '') +
+      '" aria-haspopup="dialog" aria-label="Review download safety steps for ' +
+      escapeHtml(game.title) + '"';
   }
-  return \`href="\${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Open original Game Zeno link for \${escapeHtml(game.title)}"\`;
+  return `href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" aria-label="Open original Game Zeno link for ${escapeHtml(game.title)}"`;
 }
-
 /* Mandatory host-specific safety interstitial. */
 const DOWNLOAD_GUIDE_VIDEO_IDS = {
   ublock: 'fzGQw2F2nf4',
