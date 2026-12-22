@@ -72,8 +72,6 @@ const downloadGateProvider = document.getElementById('downloadGateProvider');
 const downloadGateHost = document.getElementById('downloadGateHost');
 const downloadGateHostVideoWrap = document.getElementById('downloadGateHostVideoWrap');
 const downloadGateWatchStatus = document.getElementById('downloadGateWatchStatus');
-const downloadGateWatchYoutube = document.getElementById('downloadGateWatchYoutube');
-const downloadGateExternalWatched = document.getElementById('downloadGateExternalWatched');
 const downloadGateGame = document.getElementById('downloadGateGame');
 const downloadGateSize = document.getElementById('downloadGateSize');
 const downloadGateAcknowledge = document.getElementById('downloadGateAcknowledge');
@@ -106,24 +104,17 @@ function loadYouTubeIframeApi() {
   });
   return youtubeIframeApiPromise;
 }
-function unlockDownloadGateAcknowledgement(source) {
+function unlockDownloadGateAcknowledgement() {
   if (downloadGateVideoUnlocked) return;
   downloadGateVideoUnlocked = true;
   downloadGateAcknowledge.disabled = false;
   downloadGateAckLabel.classList.remove('download-gate-ack-locked');
-  downloadGateAckTitle.textContent = source === 'external'
-    ? 'Walkthrough marked as watched.'
-    : 'Walkthrough complete — confirm before continuing.';
-  downloadGateWatchStatus.textContent = source === 'external'
-    ? 'You confirmed that you watched the walkthrough on YouTube. Please tick the acknowledgement below.'
-    : 'Video complete. Tick the acknowledgement below, then click Continue to Download.';
-  downloadGateExternalWatched.hidden = true;
+  downloadGateAckTitle.textContent = 'Walkthrough complete — confirm before continuing.';
+  downloadGateWatchStatus.textContent = 'Video complete. Tick the acknowledgement below, then click Continue to Download.';
 }
-function showDownloadGateVideoFallback(videoId) {
-  downloadGateWatchYoutube.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
-  downloadGateWatchYoutube.hidden = false;
-  downloadGateExternalWatched.hidden = false;
-  downloadGateWatchStatus.textContent = 'The embedded player could not start. Open the walkthrough on YouTube, watch it, then return here and confirm below.';
+function showDownloadGateVideoError() {
+  downloadGateWatchStatus.textContent = 'The walkthrough could not be played inside Game Zeno. Check your browser’s YouTube playback settings and try again. The download will stay locked until the video completes here.';
+  downloadGateWatchStatus.classList.add('download-gate-video-error');
 }
 function clearDownloadGatePlayer() {
   if (downloadGatePlayer) {
@@ -136,8 +127,7 @@ function clearDownloadGatePlayer() {
 }
 function startDownloadGateVideo(videoId) {
   clearDownloadGatePlayer();
-  downloadGateWatchYoutube.hidden = true;
-  downloadGateExternalWatched.hidden = true;
+  downloadGateWatchStatus.classList.remove('download-gate-video-error');
   activeDownloadGateVideoId = videoId;
   loadYouTubeIframeApi().then(YT => {
     if (!downloadSafetyDialog.open || activeDownloadGateVideoId !== videoId) return;
@@ -159,22 +149,24 @@ function startDownloadGateVideo(videoId) {
         },
         onStateChange: event => {
           if (event.data === YT.PlayerState.ENDED) {
-            unlockDownloadGateAcknowledgement('embedded');
+            unlockDownloadGateAcknowledgement();
           } else if (event.data === YT.PlayerState.PLAYING && !downloadGateVideoUnlocked) {
             downloadGateWatchStatus.textContent = 'Keep watching until the video finishes to unlock the acknowledgement.';
           }
         },
-        onError: () => { if (downloadSafetyDialog.open && activeDownloadGateVideoId === videoId) showDownloadGateVideoFallback(videoId); }
+        onError: () => { if (downloadSafetyDialog.open && activeDownloadGateVideoId === videoId) showDownloadGateVideoError(); }
       }
     });
-  }).catch(() => { if (downloadSafetyDialog.open && activeDownloadGateVideoId === videoId) showDownloadGateVideoFallback(videoId); });
+  }).catch(() => { if (downloadSafetyDialog.open && activeDownloadGateVideoId === videoId) showDownloadGateVideoError(); });
 }
 function openDownloadSafetyGate(linkElement) {
   const url = linkElement.dataset.downloadUrl;
   const provider = linkElement.dataset.downloadProvider || 'custom';
   const host = linkElement.dataset.downloadHost || 'third-party host';
   const customVideoId = linkElement.dataset.downloadVideoId || '';
-  const videoId = customVideoId || DOWNLOAD_GUIDE_VIDEO_IDS[provider] || '';
+  const videoId = provider === 'datanodes' || provider === 'filekeeper'
+    ? DOWNLOAD_GUIDE_VIDEO_IDS[provider]
+    : customVideoId || '';
   if (!url) return;
   if (!videoId) {
     window.alert('This download has no safety walkthrough configured yet. Please contact the Game Zeno administrator.');
@@ -196,8 +188,8 @@ function openDownloadSafetyGate(linkElement) {
   downloadGateAckLabel.classList.add('download-gate-ack-locked');
   downloadGateAckTitle.textContent = 'Finish the walkthrough to unlock this step.';
   downloadGateWatchStatus.textContent = 'Loading the host walkthrough…';
-  downloadGateWatchYoutube.hidden = true;
-  downloadGateExternalWatched.hidden = true;
+  downloadGateWatchStatus.classList.remove('download-gate-video-error');
+
   downloadGateVideoUnlocked = false;
   clearDownloadGatePlayer();
   downloadSafetyDialog.showModal();
@@ -223,7 +215,6 @@ downloadGateProceed?.addEventListener('click', () => {
   window.open(destination, '_blank', 'noopener,noreferrer');
   closeDownloadSafetyGate();
 });
-downloadGateExternalWatched?.addEventListener('click', () => unlockDownloadGateAcknowledgement('external'));
 
 downloadSafetyDialog?.addEventListener('click', event => {
   if (event.target === downloadSafetyDialog) closeDownloadSafetyGate();
@@ -234,6 +225,7 @@ downloadSafetyDialog?.addEventListener('close', () => {
   downloadGateAcknowledge.disabled = true;
   downloadGateProceed.disabled = true;
   downloadGateVideoUnlocked = false;
+  downloadGateWatchStatus.classList.remove('download-gate-video-error');
   activeDownloadGateVideoId = null;
   downloadGateAckLabel.classList.add('download-gate-ack-locked');
   const opener = pendingGatedDownload?.opener;
