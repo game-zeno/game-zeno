@@ -134,3 +134,23 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 .lock-mark{
   border-radius:0!important;
 }
+
+/* Per-game third-party download safety controls in the admin editor. */
+.download-safety-admin{
+  display:grid;
+  gap:10px;
+  margin:20px 0;
+  padding:15px;
+  border:1px solid rgba(102,196,90,.3);
+  background:rgba(102,196,90,.055);
+}
+.field-checkbox{display:flex;align-items:flex-start;gap:11px;cursor:pointer}
+.field-checkbox input{width:17px;height:17px;margin:2px 0 0;accent-color:#48d65f;flex:0 0 auto}
+.field-checkbox strong,.field-checkbox small{display:block}
+.field-checkbox strong{font-size:9px;letter-spacing:.13em;color:#e7eee8}
+.field-checkbox small{margin-top:4px;color:#9ba6a8;font-size:11px;line-height:1.5;letter-spacing:0}
+.download-safety-admin .field-label{margin-top:3px}
+.download-safety-admin .field-help{margin:0}
+:root[data-theme="light"] .download-safety-admin{background:#f0f7f0;border-color:#c8ddc8}
+:root[data-theme="light"] .field-checkbox strong{color:#26352a}
+:root[data-theme="light"] .field-checkbox small{color:#657168}
