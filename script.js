@@ -37,7 +37,7 @@ function officialDestination(game) {
 }
 function getDownloadProvider(href) {
   try {
-    const hostname = new URL(href).hostname.toLowerCase().replace(/^www\\./, '');
+    const hostname = new URL(href).hostname.toLowerCase().replace(/^www\./, '');
     if (hostname === 'datanodes.to' || hostname.endsWith('.datanodes.to')) return 'datanodes';
     if (hostname === 'filekeeper.net' || hostname.endsWith('.filekeeper.net')) return 'filekeeper';
   } catch (error) {}
