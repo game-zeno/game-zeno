@@ -130,6 +130,7 @@ function addCopyField(parent,field,values,target='copy'){
     control.className='field-input download-copy-control';
     control.maxLength=field.max||1200;
     control.value=values[field.key]??'';
+    control.placeholder=field.placeholder||'';
     control.dataset[target==='host'?'hostKey':'copyKey']=field.key;
     wrapper.append(label,control);
     if(field.key==='ublockHref'){
@@ -175,7 +176,10 @@ function renderDownloadCopyFields(){
   hostGrid.className='download-host-setup';
   addCopyField(hostGrid,{key:'hostDisplayName',label:'Name shown in the popup',type:'input',max:120},values,'host');
   addCopyField(hostGrid,{key:'hostDomain',label:'Website domain used by game links',type:'input',max:253},values,'host');
-  addCopyField(hostGrid,{key:'tutorialVideoId',label:'YouTube walkthrough URL or video ID',type:'input',max:300},values,'host');
+  addCopyField(hostGrid,{key:'tutorialVideoId',label:'WALKTHROUGH VIDEO LINK',type:'input',max:300,placeholder:'https://youtu.be/XXXXXXXXXXX'},{
+    ...values,
+    tutorialVideoId:values.tutorialVideoId?'https://youtu.be/'+parseYouTubeVideoId(values.tutorialVideoId):''
+  },'host');
   hostPanel.append(hostGrid);
   container.append(hostPanel);
 
@@ -284,6 +288,10 @@ async function saveDownloadCopySettings(){
     settings.tutorialVideoId=parseYouTubeVideoId(settings.tutorialVideoId);
     if(!settings.providerName)throw Error('Enter a host label.');
     if(!settings.tutorialVideoId)throw Error('Enter a valid YouTube walkthrough URL or video ID.');
+    const domainOwner=Object.entries(state.downloadCopySettings).find(([otherId,profile])=>
+      otherId!==provider&&String(profile.hostDomain||'').toLowerCase().replace(/^www\\./,'')===settings.hostDomain
+    );
+    if(domainOwner)throw Error('This domain is already assigned to '+providerLabel(domainOwner[0])+'.');
     for(const value of Object.values(settings)){
       if(typeof value==='string'&&value.length>1600)throw Error('One of the text fields is too long. Keep it under 1,600 characters.');
     }
