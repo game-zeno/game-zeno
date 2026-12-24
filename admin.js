@@ -158,7 +158,7 @@ async function saveDownloadCopySettings(){
       if(typeof value==='string'&&value.length>1600)throw Error('One of the text fields is too long. Keep each field under 1,600 characters.');
     }
     const href=String(settings.ublockHref||'').trim();
-    if(settings.ublockEnabled&&(!href.startsWith('/')||href.startsWith('//')||href.includes('\\')||/[\\s]/.test(href))){
+    if(settings.ublockEnabled&&(!href.startsWith('/')||href.startsWith('//')||href.includes('\\')||/\s/.test(href))){
       throw Error('The uBlock destination must be a same-site path beginning with /, such as /guide.html#ublock-origin.');
     }
     settings.ublockHref=href;
