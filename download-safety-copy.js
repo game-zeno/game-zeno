@@ -4,6 +4,8 @@
   window.GAMEZENO_DOWNLOAD_COPY_DEFAULTS = Object.freeze({
   "datanodes": {
     "providerName": "DATANODES",
+    "hostDomain": "datanodes.to",
+    "tutorialVideoId": "fzGQw2F2nf4",
     "topline": "GAME ZENO / DOWNLOAD SAFETY",
     "closeLabel": "Close download safety dialog",
     "kicker": "THIRD-PARTY HOST CHECK",
@@ -42,6 +44,8 @@
   },
   "filekeeper": {
     "providerName": "FILEKEEPER",
+    "hostDomain": "filekeeper.net",
+    "tutorialVideoId": "Xb4l2YNBJF8",
     "topline": "GAME ZENO / DOWNLOAD SAFETY",
     "closeLabel": "Close download safety dialog",
     "kicker": "THIRD-PARTY HOST CHECK",
