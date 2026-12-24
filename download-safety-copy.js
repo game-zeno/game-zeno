@@ -37,7 +37,8 @@
     "proceedLabel": "CONTINUE TO DOWNLOAD ↗",
     "footnote": "Game Zeno does not control third-party advertising or independently verify files hosted elsewhere.",
     "missingVideoAlert": "This download has no safety walkthrough configured yet. Please contact the Game Zeno administrator.",
-    "unsupportedBrowserAlert": "This browser cannot show the required download safety check. Please update your browser before continuing."
+    "unsupportedBrowserAlert": "This browser cannot show the required download safety check. Please update your browser before continuing.",
+    "hostDisplayName": "DATANODES.TO"
   },
   "filekeeper": {
     "providerName": "FILEKEEPER",
@@ -74,7 +75,8 @@
     "proceedLabel": "CONTINUE TO DOWNLOAD ↗",
     "footnote": "Game Zeno does not control third-party advertising or independently verify files hosted elsewhere.",
     "missingVideoAlert": "This download has no safety walkthrough configured yet. Please contact the Game Zeno administrator.",
-    "unsupportedBrowserAlert": "This browser cannot show the required download safety check. Please update your browser before continuing."
+    "unsupportedBrowserAlert": "This browser cannot show the required download safety check. Please update your browser before continuing.",
+    "hostDisplayName": "FILEKEEPER.NET"
   }
 });
 })();
