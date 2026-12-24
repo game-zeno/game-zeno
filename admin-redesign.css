@@ -215,3 +215,32 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
   .download-copy-grid{grid-template-columns:1fr;padding:12px}
   .download-copy-field:nth-child(2n+1):last-child{grid-column:auto}
 }
+
+/* Simplified host profiles and visitor-visible popup copy. */
+.download-add-host,.download-host-profile{
+  margin:14px 0;padding:16px;border:1px solid var(--line);background:var(--panel);
+}
+.download-add-host-heading h3,.download-host-profile-heading h3{
+  margin:3px 0 5px;color:var(--text);font-size:16px;letter-spacing:.04em;
+}
+.download-add-host-heading p,.download-host-profile-heading p{
+  margin:0;color:var(--muted);font-size:11px;line-height:1.55;
+}
+.download-host-setup{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.download-host-profile-heading{margin-bottom:14px}
+.download-host-create-grid{margin-top:14px}
+.download-add-host-actions{display:flex;justify-content:flex-end;margin-top:14px}
+.download-add-host[hidden]{display:none}
+.download-copy-section .download-copy-group>summary{font-size:10px}
+.download-copy-section .download-copy-grid{gap:14px}
+.download-copy-section .download-copy-field .field-label{line-height:1.4}
+.download-copy-section .download-copy-field textarea{min-height:42px}
+.download-copy-section .download-copy-field textarea:focus,
+.download-copy-section .download-copy-field input:focus{outline:2px solid var(--green);outline-offset:1px}
+:root[data-theme="light"] .download-add-host,
+:root[data-theme="light"] .download-host-profile{background:#fff}
+@media(max-width:850px){
+  .download-host-setup{grid-template-columns:1fr}
+}
