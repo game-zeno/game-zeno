@@ -38,10 +38,14 @@ function officialDestination(game) {
 function getDownloadProvider(href) {
   try {
     const hostname = new URL(href).hostname.toLowerCase().replace(/^www\./, '');
-    if (hostname === 'datanodes.to' || hostname.endsWith('.datanodes.to')) return 'datanodes';
-    if (hostname === 'filekeeper.net' || hostname.endsWith('.filekeeper.net')) return 'filekeeper';
-  } catch (error) {}
-  return null;
+    const matches = Object.entries(downloadSafetyCopyCache || {})
+      .filter(([,settings]) => {
+        const domain = String(settings.hostDomain || '').toLowerCase().replace(/^www\./, '');
+        return domain && (hostname === domain || hostname.endsWith('.' + domain));
+      })
+      .sort((a,b) => String(b[1].hostDomain || '').length - String(a[1].hostDomain || '').length);
+    return matches[0]?.[0] || null;
+  } catch (error) { return null; }
 }
 function openLinkAttrs(game) {
   const href = officialDestination(game);
@@ -186,33 +190,36 @@ function defaultDownloadSafetyCopy(provider) {
   const defaults = window.GAMEZENO_DOWNLOAD_COPY_DEFAULTS || {};
   return defaults[provider] || defaults.datanodes || {};
 }
-async function getDownloadSafetyCopy(provider) {
-  const safeProvider = provider === 'filekeeper' ? 'filekeeper' : 'datanodes';
-  if (!downloadSafetyCopyLoadedAt || Date.now() - downloadSafetyCopyLoadedAt > 60 * 1000) {
-    try {
-      const {data,error} = await memberDb
-        .from('download_safety_settings')
-        .select('provider,settings');
-      if (error) throw error;
-      const rows = new Map((data || []).map(row => [row.provider,row.settings || {}]));
+async function loadDownloadSafetyProfiles(force = false) {
+  if (!memberDb) return;
+  if (!force && downloadSafetyCopyLoadedAt && Date.now() - downloadSafetyCopyLoadedAt < 60 * 1000 &&
+      Object.keys(downloadSafetyCopyCache).length) return;
+  try {
+    const {data,error} = await memberDb
+      .from('download_safety_settings')
+      .select('provider,settings');
+    if (error) throw error;
+    const defaults = window.GAMEZENO_DOWNLOAD_COPY_DEFAULTS || {};
+    const profiles = {};
+    for (const [provider,settings] of Object.entries(defaults)) profiles[provider] = {...settings};
+    for (const row of data || []) {
+      const base = defaults[row.provider] || defaults.datanodes || {};
+      profiles[row.provider] = {...base, ...(row.settings || {})};
+    }
+    downloadSafetyCopyCache = profiles;
+    downloadSafetyCopyLoadedAt = Date.now();
+  } catch (error) {
+    console.warn('Could not load custom host profiles; built-in host defaults will be used.',error);
+    if (!downloadSafetyCopyLoadedAt) {
       const defaults = window.GAMEZENO_DOWNLOAD_COPY_DEFAULTS || {};
-      downloadSafetyCopyCache = {
-        datanodes: {...(defaults.datanodes || {}), ...(rows.get('datanodes') || {})},
-        filekeeper: {...(defaults.filekeeper || {}), ...(rows.get('filekeeper') || {})}
-      };
+      downloadSafetyCopyCache = Object.fromEntries(Object.entries(defaults).map(([id,settings])=>[id,{...settings}]));
       downloadSafetyCopyLoadedAt = Date.now();
-    } catch (error) {
-      console.warn('Could not load editable download popup wording; using defaults.',error);
-      if (!downloadSafetyCopyLoadedAt) {
-        const defaults = window.GAMEZENO_DOWNLOAD_COPY_DEFAULTS || {};
-        downloadSafetyCopyCache = {
-          datanodes: {...(defaults.datanodes || {})},
-          filekeeper: {...(defaults.filekeeper || {})}
-        };
-        downloadSafetyCopyLoadedAt = Date.now();
-      }
     }
   }
+}
+async function getDownloadSafetyCopy(provider) {
+  await loadDownloadSafetyProfiles();
+  const safeProvider = provider && provider !== 'custom' ? provider : 'datanodes';
   return {...defaultDownloadSafetyCopy(safeProvider), ...(downloadSafetyCopyCache[safeProvider] || {})};
 }
 function applyDownloadSafetyCopy(copy) {
@@ -254,16 +261,14 @@ async function openDownloadSafetyGate(linkElement) {
   const provider = linkElement.dataset.downloadProvider || 'custom';
   const host = linkElement.dataset.downloadHost || 'third-party host';
   const customVideoId = linkElement.dataset.downloadVideoId || '';
-  const videoId = provider === 'datanodes' || provider === 'filekeeper'
-    ? DOWNLOAD_GUIDE_VIDEO_IDS[provider]
-    : customVideoId || '';
   if (!url) return;
-  if (provider !== 'datanodes' && provider !== 'filekeeper') {
-    activeDownloadGateCopy = defaultDownloadSafetyCopy('datanodes');
-  } else {
-    activeDownloadGateCopy = await getDownloadSafetyCopy(provider);
-  }
+  activeDownloadGateCopy = provider === 'custom'
+    ? defaultDownloadSafetyCopy('datanodes')
+    : await getDownloadSafetyCopy(provider);
   const copy = activeDownloadGateCopy;
+  const videoId = provider === 'custom'
+    ? customVideoId
+    : copy.tutorialVideoId || DOWNLOAD_GUIDE_VIDEO_IDS[provider] || customVideoId;
   if (!videoId) {
     window.alert(copy.missingVideoAlert || 'This download has no safety walkthrough configured yet. Please contact the Game Zeno administrator.');
     return;
@@ -496,6 +501,7 @@ async function getCatalogueRows() {
   return rows;
 }
 async function initializeGameCatalogue() {
+  await loadDownloadSafetyProfiles(true);
   const rows = await getCatalogueRows();
   games = rows.map(row => {
     const title = row.display_name || row.base_title;
