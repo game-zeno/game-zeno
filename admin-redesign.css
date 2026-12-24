@@ -244,3 +244,45 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 @media(max-width:850px){
   .download-host-setup{grid-template-columns:1fr}
 }
+
+/* Sticky admin section shortcuts: quick navigation without losing the dashboard header. */
+.admin-shortcut-bar{
+  position:sticky;top:74px;z-index:9;
+  display:flex;align-items:center;gap:7px;
+  margin:0 0 16px;padding:9px 12px;
+  border:1px solid var(--admin-line);
+  background:rgba(16,21,25,.97);
+  box-shadow:0 8px 25px rgba(0,0,0,.22);
+  backdrop-filter:blur(14px);
+}
+.admin-shortcut-label{
+  flex:0 0 auto;margin:0 8px 0 2px;
+  color:#79868a;font-size:8px;font-weight:900;letter-spacing:.18em;
+}
+.admin-shortcut-bar a{
+  display:inline-flex;align-items:center;gap:10px;
+  min-height:32px;padding:0 12px;
+  color:#d0d8d3;font-size:10px;font-weight:800;letter-spacing:.04em;
+  border:1px solid transparent;white-space:nowrap;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.admin-shortcut-bar a span{
+  color:#728079;font-size:8px;font-weight:900;
+}
+.admin-shortcut-bar a:hover,
+.admin-shortcut-bar a:focus-visible{
+  color:#fff;background:rgba(53,208,91,.09);
+  border-color:rgba(53,208,91,.35);outline:none;
+}
+.admin-shortcut-bar a:hover span{color:#91ed9b}
+#admin-link-health,#admin-host-popup,#admin-catalogue,#admin-edit-panel{scroll-margin-top:132px}
+@media(max-width:900px){
+  .admin-shortcut-bar{top:66px;overflow-x:auto;justify-content:flex-start}
+  .admin-shortcut-bar a{padding:0 9px;font-size:9px}
+}
+@media(max-width:600px){
+  .admin-shortcut-bar{top:66px;margin:0 -1px 13px;padding:7px 8px;gap:3px}
+  .admin-shortcut-label{margin-right:4px;font-size:7px}
+  .admin-shortcut-bar a{min-height:31px;padding:0 8px;font-size:8px;gap:6px}
+  #admin-link-health,#admin-host-popup,#admin-catalogue,#admin-edit-panel{scroll-margin-top:112px}
+}
