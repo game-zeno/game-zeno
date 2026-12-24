@@ -12,6 +12,7 @@ function syncDownloadSafetyControls(){const provider=downloadProvider($('gameRed
 const DOWNLOAD_COPY_GROUPS = [
   {title:'01 / POPUP HEADER & INTRO',fields:[
     {key:'providerName',label:'Provider label',rows:1,max:80},
+    {key:'hostDisplayName',label:'Host name shown below provider label',rows:1,max:120},
     {key:'topline',label:'Top line',rows:1,max:160},
     {key:'closeLabel',label:'Close button accessible label',rows:1,max:120},
     {key:'kicker',label:'Small section label',rows:1,max:120},
