@@ -210,19 +210,19 @@
   <dialog class="download-safety-dialog" id="downloadSafetyDialog" aria-labelledby="downloadGateTitle">
     <div class="download-gate-shell">
       <div class="download-gate-topline">
-        <span>GAME ZENO / DOWNLOAD SAFETY</span>
+        <span id="downloadGateTopline">GAME ZENO / DOWNLOAD SAFETY</span>
         <button class="download-gate-x" type="button" id="downloadGateCloseTop" aria-label="Close download safety dialog">×</button>
       </div>
       <div class="download-gate-heading">
-        <div class="download-gate-kicker">THIRD-PARTY HOST CHECK</div>
+        <div class="download-gate-kicker" id="downloadGateKicker">THIRD-PARTY HOST CHECK</div>
         <h2 id="downloadGateTitle">Before you download.</h2>
-        <p>This game opens an independent file host. Review its walkthrough first, then confirm the download details before proceeding.</p>
+        <p id="downloadGateIntro">This game opens an independent file host. Review its walkthrough first, then confirm the download details before proceeding.</p>
       </div>
 
       <div class="download-gate-layout">
         <section class="download-gate-watch">
           <div class="download-gate-video-heading">
-            <span>01 / HOST WALKTHROUGH</span>
+            <span id="downloadGateVideoHeading">01 / HOST WALKTHROUGH</span>
             <strong id="downloadGateProvider">DATANODES</strong>
           </div>
           <p class="download-gate-host" id="downloadGateHost">DATANODES.TO</p>
@@ -234,37 +234,37 @@
 
         <aside class="download-gate-info">
           <div class="download-gate-file">
-            <div><small>GAME LISTING</small><strong id="downloadGateGame">Game title</strong></div>
-            <div><small>EXPECTED FILE SIZE</small><strong id="downloadGateSize">NOT RECORDED</strong></div>
+            <div><small id="downloadGateGameLabel">GAME LISTING</small><strong id="downloadGateGame">Game title</strong></div>
+            <div><small id="downloadGateSizeLabel">EXPECTED FILE SIZE</small><strong id="downloadGateSize">NOT RECORDED</strong></div>
           </div>
           <div class="download-gate-warning">
-            <strong>CHECK THE FULL FILENAME AND SIZE</strong>
-            <p>On the host page, confirm the complete archive filename matches this game and the file size matches the value shown here. If the size is missing or anything conflicts, stop rather than guess. A matching name and size do not prove a file is safe.</p>
+            <strong id="downloadGateWarningHeading">CHECK THE FULL FILENAME AND SIZE</strong>
+            <p id="downloadGateWarningBody">On the host page, confirm the complete archive filename matches this game and the file size matches the value shown here. If the size is missing or anything conflicts, stop rather than guess. A matching name and size do not prove a file is safe.</p>
           </div>
           <ul class="download-gate-reminders">
-            <li>Ignore unrelated ads, fake download buttons and extra tabs.</li>
-            <li>Do not install software or browser extensions offered by advertisements.</li>
-            <li>Keep browser and antivirus protections enabled. Never disable them to download.</li>
+            <li id="downloadGateReminder1">Ignore unrelated ads, fake download buttons and extra tabs.</li>
+            <li id="downloadGateReminder2">Do not install software or browser extensions offered by advertisements.</li>
+            <li id="downloadGateReminder3">Keep browser and antivirus protections enabled. Never disable them to download.</li>
           </ul>
 
-          <a class="download-gate-ublock" href="/guide.html#ublock-origin" target="_blank" rel="noopener noreferrer">
-            <span class="download-gate-ublock-kicker">OPTIONAL / EXTRA BROWSER PROTECTION</span>
-            <strong>Want fewer ads and pop-ups?</strong>
-            <span>See the uBlock Origin walkthrough in the Player Guide. It's recommended, but you don't have to install an ad blocker to continue.</span>
-            <b>OPEN THE uBLOCK GUIDE ↗</b>
+          <a class="download-gate-ublock" id="downloadGateUblock" href="/guide.html#ublock-origin" target="_blank" rel="noopener noreferrer">
+            <span class="download-gate-ublock-kicker" id="downloadGateUblockKicker">OPTIONAL / EXTRA BROWSER PROTECTION</span>
+            <strong id="downloadGateUblockTitle">Want fewer ads and pop-ups?</strong>
+            <span id="downloadGateUblockBody">See the uBlock Origin walkthrough in the Player Guide. It's recommended, but you don't have to install an ad blocker to continue.</span>
+            <b id="downloadGateUblockLinkLabel">OPEN THE uBLOCK GUIDE ↗</b>
           </a>
         </aside>
       </div>
 
       <label class="download-gate-ack download-gate-ack-locked" for="downloadGateAcknowledge" id="downloadGateAckLabel">
         <input id="downloadGateAcknowledge" type="checkbox" disabled>
-        <span><strong id="downloadGateAckTitle">Finish the walkthrough to unlock this step.</strong><small>I watched the host walkthrough. I will close or ignore unrelated ads and pop-ups, select only the intended archive, check its full filename and size, and keep my browser and antivirus protections enabled.</small></span>
+        <span><strong id="downloadGateAckTitle">Finish the walkthrough to unlock this step.</strong><small id="downloadGateAckBody">I watched the host walkthrough. I will close or ignore unrelated ads and pop-ups, select only the intended archive, check its full filename and size, and keep my browser and antivirus protections enabled.</small></span>
       </label>
       <div class="download-gate-actions">
         <button class="download-gate-cancel" type="button" id="downloadGateCancel">Cancel</button>
         <button class="download-gate-proceed" type="button" id="downloadGateProceed" disabled>CONTINUE TO DOWNLOAD ↗</button>
       </div>
-      <p class="download-gate-footnote">Game Zeno does not control third-party advertising or independently verify files hosted elsewhere.</p>
+      <p class="download-gate-footnote" id="downloadGateFootnote">Game Zeno does not control third-party advertising or independently verify files hosted elsewhere.</p>
     </div>
   </dialog>
   </div>
