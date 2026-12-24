@@ -79,6 +79,7 @@ const downloadGateAckLabel = document.getElementById('downloadGateAckLabel');
 const downloadGateAckTitle = document.getElementById('downloadGateAckTitle');
 const downloadGateProceed = document.getElementById('downloadGateProceed');
 const downloadGateCloseTop = document.getElementById('downloadGateCloseTop');
+const downloadGateTitle = document.getElementById('downloadGateTitle');
 const downloadGateIntro = document.getElementById('downloadGateIntro');
 const downloadGateKicker = document.getElementById('downloadGateKicker');
 const downloadGateTopline = document.getElementById('downloadGateTopline');
@@ -222,6 +223,7 @@ function applyDownloadSafetyCopy(copy) {
   setText(downloadGateIntro,copy.intro);
   setText(downloadGateVideoHeading,copy.videoHeading);
   setText(downloadGateProvider,copy.providerName);
+  downloadGateUblock && (downloadGateUblock.style.display = copy.ublockEnabled === false ? 'none' : 'grid');
   setText(downloadGateGameLabel,copy.gameLabel);
   setText(downloadGateSizeLabel,copy.fileSizeLabel);
   setText(downloadGateWarningHeading,copy.warningHeading);
@@ -285,6 +287,7 @@ async function openDownloadSafetyGate(linkElement) {
 
   downloadGateVideoUnlocked = false;
   clearDownloadGatePlayer();
+  applyDownloadSafetyCopy(copy);
   downloadSafetyDialog.showModal();
   startDownloadGateVideo(videoId);
 }
