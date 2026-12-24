@@ -275,7 +275,7 @@ async function openDownloadSafetyGate(linkElement) {
 
   applyDownloadSafetyCopy(copy);
   pendingGatedDownload = {url, provider, opener: linkElement};
-  downloadGateHost.textContent = host.toUpperCase();
+  downloadGateHost.textContent = copy.hostDisplayName || host.toUpperCase();
   downloadGateGame.textContent = linkElement.dataset.gameTitle || 'Game listing';
   downloadGateSize.textContent = linkElement.dataset.fileSize || copy.missingSize || 'NOT RECORDED';
   downloadGateAcknowledge.checked = false;
