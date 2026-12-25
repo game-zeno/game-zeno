@@ -1,5 +1,5 @@
 /* Game Zeno admin console — matching graphite UI with quiet green status accents. */
-:root{--admin-bg:#0b0e11;--admin-panel:#14191e;--admin-panel2:#1b2228;--admin-text:#f1f3f2;--admin-muted:#9ba5a8;--admin-line:rgba(235,241,239,.11);--green:#35d05b;--red:#ce7771;--amber:#b99b67;--display:"Barlow Condensed",Impact,sans-serif;--font:"DM Sans",Arial,sans-serif}
+:root{--admin-bg:#0b0e11;--admin-panel:#14191e;--admin-panel2:#1b2228;--admin-text:#f1f3f2;--admin-muted:#9ba5a8;--admin-line:rgba(235,241,239,.11);--green:#52b043;--red:#ce7771;--amber:#b99b67;--display:"Barlow Condensed",Impact,sans-serif;--font:"DM Sans",Arial,sans-serif}
 body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 .admin-topbar{height:74px;padding:0 max(4vw,calc((100vw - 1280px)/2));background:rgba(10,13,16,.96);border-color:var(--admin-line);box-shadow:0 8px 26px #0003}
 .brand{gap:13px}
@@ -11,7 +11,7 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 .top-actions a:hover{color:#fff}
 .admin-wrap{max-width:1380px;padding:40px 32px 76px}
 .admin-heading{padding:15px 0 32px}
-.eyebrow,.step-label{font-size:8px;letter-spacing:.2em;color:#91ed9b}
+.eyebrow,.step-label{font-size:8px;letter-spacing:.2em;color:#8bdd52}
 .admin-heading h1{font:900 clamp(52px,6.5vw,78px)/.9 var(--display);letter-spacing:-.02em;margin:17px 0}
 .admin-heading h1 span{color:#f2f4f2}
 .admin-heading p{max-width:620px;color:#9ba6a8;font-size:12px;line-height:1.85}
@@ -21,24 +21,24 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 }
 .login-panel{max-width:500px;padding:27px}
 .panel-heading h2,.list-head h2,.edit-panel-head h2,.section-head h2{font:800 27px/1 var(--display);letter-spacing:.02em}
-.lock-mark{border:1px solid rgba(53,208,91,.4);border-radius:5px;color:#9af0a6}
+.lock-mark{border:1px solid rgba(82,176,67,.4);border-radius:5px;color:#8bdd52}
 .panel-copy,.form-hint,.field-help{color:#9ba6a8}
 .field-label{font-size:8px;color:#b7c0be;letter-spacing:.13em}
 .field-input,.search-field input{
   border-radius:4px;background:#0c1115;color:#eef2ef;border:1px solid rgba(235,241,239,.14);
   padding:12px 13px
 }
-.field-input:focus{border-color:rgba(53,208,91,.65)}
+.field-input:focus{border-color:rgba(82,176,67,.65)}
 .primary-button{
   border-radius:4px;background:#e9edeb;color:#131a17;padding:13px 17px;
   font-size:9px;transition:background .18s,transform .18s
 }
 .primary-button:hover{background:#fff;transform:translateY(-1px)}
 .primary-button:disabled{opacity:.55}
-.status-message{color:#91ed9b}
+.status-message{color:#8bdd52}
 .app-toolbar{background:#151b20;border:1px solid var(--admin-line);border-radius:7px;padding:15px 18px}
 .app-toolbar strong{color:#f0f3f1}
-.text-button{color:#aaf0b5}
+.text-button{color:#8bdd52}
 .text-button:hover{color:#fff}
 .dashboard-section{padding:22px;margin-bottom:18px}
 .section-head{margin-bottom:19px}
@@ -60,27 +60,27 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 .health-table-wrap{border:1px solid var(--admin-line);border-radius:6px}
 .health-table th{background:#10161a;color:#8e999c;font-size:8px}
 .health-table td{color:#d8dfdc;border-color:rgba(235,241,239,.08)}
-.health-table td a{color:#a1f0a7}
+.health-table td a{color:#8bdd52}
 .status-pill{border-radius:3px}
-.status-working{color:#91ed9b;border-color:rgba(53,208,91,.5)}
+.status-working{color:#8bdd52;border-color:rgba(82,176,67,.5)}
 .status-not_found{color:#d99a92}
 .status-blocked,.status-server_error,.status-timeout,.status-error{color:#c6b58e}
 .editor-layout{gap:15px}
 .game-list-panel,.edit-panel{padding:18px}
 .game-list-panel{top:90px}
-.add-game-button{border-radius:4px;color:#aaf0b5;border-color:rgba(53,208,91,.5)}
-.add-game-button:hover{background:rgba(53,208,91,.1);border-color:var(--green)}
+.add-game-button{border-radius:4px;color:#8bdd52;border-color:rgba(82,176,67,.5)}
+.add-game-button:hover{background:rgba(82,176,67,.1);border-color:var(--green)}
 .search-field{border-radius:4px;background:#0e1418;border-color:var(--admin-line)}
 .search-field input{background:transparent;border:0}
 .game-item{border-radius:4px;padding:8px}
-.game-item:hover,.game-item.active{background:#222b2f;border-color:rgba(53,208,91,.38)}
+.game-item:hover,.game-item.active{background:#222b2f;border-color:rgba(82,176,67,.38)}
 .game-item strong{color:#e6ece8}
 .game-item small{color:#879396}
 .game-item img,.mini-cover{border-radius:3px}
-.mini-cover{background:#252e32;color:#9af0a6}
+.mini-cover{background:#252e32;color:#8bdd52}
 .preview-row{background:#10161a;border:1px solid var(--admin-line);border-radius:5px}
 .preview-frame{border-radius:4px;background:#252d31}
-.upload-button{border-radius:4px;color:#c1d0bb;border-color:rgba(53,208,91,.48)}
+.upload-button{border-radius:4px;color:#c1d0bb;border-color:rgba(82,176,67,.48)}
 .selected-meta{border-color:var(--admin-line);color:#8c989b}
 .save-note{color:#8b9798}
 .admin-disclaimer{color:#697579;font-size:8px}
@@ -141,11 +141,11 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
   gap:10px;
   margin:20px 0;
   padding:15px;
-  border:1px solid rgba(102,196,90,.3);
-  background:rgba(102,196,90,.055);
+  border:1px solid rgba(82,176,67,.3);
+  background:rgba(82,176,67,.055);
 }
 .field-checkbox{display:flex;align-items:flex-start;gap:11px;cursor:pointer}
-.field-checkbox input{width:17px;height:17px;margin:2px 0 0;accent-color:#48d65f;flex:0 0 auto}
+.field-checkbox input{width:17px;height:17px;margin:2px 0 0;accent-color:#52b043;flex:0 0 auto}
 .field-checkbox strong,.field-checkbox small{display:block}
 .field-checkbox strong{font-size:9px;letter-spacing:.13em;color:#e7eee8}
 .field-checkbox small{margin-top:4px;color:#9ba6a8;font-size:11px;line-height:1.5;letter-spacing:0}
@@ -204,7 +204,7 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 :root[data-theme="light"] .download-copy-toolbar,
 :root[data-theme="light"] .download-copy-group{background:#fff}
 :root[data-theme="light"] .download-copy-group>summary{color:#24352a}
-:root[data-theme="light"] .download-copy-group[open]>summary{color:#268b42}
+:root[data-theme="light"] .download-copy-group[open]>summary{color:#107c10}
 :root[data-theme="light"] .download-copy-checkbox{color:#24352a}
 @media(max-width:700px){
   .download-copy-toolbar{align-items:stretch;flex-direction:column}
@@ -271,10 +271,10 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 }
 .admin-shortcut-bar a:hover,
 .admin-shortcut-bar a:focus-visible{
-  color:#fff;background:rgba(53,208,91,.09);
-  border-color:rgba(53,208,91,.35);outline:none;
+  color:#fff;background:rgba(82,176,67,.09);
+  border-color:rgba(82,176,67,.35);outline:none;
 }
-.admin-shortcut-bar a:hover span{color:#91ed9b}
+.admin-shortcut-bar a:hover span{color:#8bdd52}
 #admin-link-health,#admin-host-popup,#admin-catalogue,#admin-edit-panel{scroll-margin-top:132px}
 @media(max-width:900px){
   .admin-shortcut-bar{top:66px;overflow-x:auto;justify-content:flex-start}
@@ -286,3 +286,7 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
   .admin-shortcut-bar a{min-height:31px;padding:0 8px;font-size:8px;gap:6px}
   #admin-link-health,#admin-host-popup,#admin-catalogue,#admin-edit-panel{scroll-margin-top:112px}
 }
+
+/* Xbox-inspired admin accent palette. */
+:root{--green:#52b043}
+:root[data-theme="light"] .download-copy-group[open]>summary{color:#107c10}
