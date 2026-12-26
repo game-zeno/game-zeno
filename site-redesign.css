@@ -509,7 +509,7 @@ a,button{ -webkit-tap-highlight-color:transparent }
 .brand{gap:0}
 .brand-copy strong{font:600 21px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.18em;color:#f2f4f2}
 .brand-copy small{margin-top:6px;font-size:7px;letter-spacing:.22em;color:#879397}
-.member-brand{display:block;margin-bottom:36px}
+.member-brand{display:flex;align-items:center;gap:14px;margin-bottom:36px}
 .member-brand-wordmark strong{display:block;font:800 24px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.2em;color:#f2f4f2}
 .member-brand-wordmark small{display:block;margin-top:7px;font-size:8px;letter-spacing:.22em;color:#8c979a}
 .art-card-top span:last-child{letter-spacing:.18em}
@@ -2372,9 +2372,9 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 /* Login brand: use the transparent PNG as a standalone mark, without a black tile. */
 .member-brand-logo{
   display:block;
-  flex:0 0 auto;
-  width:52px;
-  height:61px;
+  flex:0 0 46px;
+  width:46px;
+  height:54px;
   object-fit:contain;
   background:transparent !important;
   border:0 !important;
