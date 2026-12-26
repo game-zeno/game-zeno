@@ -2416,3 +2416,9 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
   box-shadow:none !important;
   filter:none !important;
 }
+
+
+/* Slightly enlarge only the header logo to match its older visual presence. */
+.site-header .brand-mark{
+  transform:scale(5.6);
+}
