@@ -421,9 +421,9 @@ a[data-download-gate]{cursor:pointer}
 
 /* Download safety popup: indigo accent in light mode. */
 :root[data-theme="light"]{
-  --accent:#4f46e5;
-  --accent-strong:#6366f1;
-  --accent-soft:#eef2ff;
+  --accent:#16852A;
+  --accent-strong:#21943A;
+  --accent-soft:#eff7f0;
 }
 :root[data-theme="light"] .download-gate-kicker,
 :root[data-theme="light"] .download-gate-video-heading strong,
@@ -431,27 +431,27 @@ a[data-download-gate]{cursor:pointer}
 :root[data-theme="light"] .download-gate-reminders li::marker,
 :root[data-theme="light"] .download-gate-ublock-kicker,
 :root[data-theme="light"] .download-gate-ublock b{
-  color:#4f46e5;
+  color:#16852A;
 }
 :root[data-theme="light"] .download-gate-warning{
-  background:#eef2ff;border-left-color:#4f46e5;
+  background:#eff7f0;border-left-color:#16852A;
 }
-:root[data-theme="light"] .download-gate-warning strong{color:#3730a3}
+:root[data-theme="light"] .download-gate-warning strong{color:#145a25}
 :root[data-theme="light"] .download-gate-ublock{
-  background:#f2f2ff;border-color:#c9caf4;
+  background:#f0f7f1;border-color:#c5dfca;
 }
 :root[data-theme="light"] .download-gate-ublock:hover{
-  background:#e9eaff;border-color:#4f46e5;
+  background:#e5f2e8;border-color:#16852A;
 }
 :root[data-theme="light"] .download-gate-ack{
-  background:#eef2ff;border-color:#c9caf4;
+  background:#eff7f0;border-color:#c5dfca;
 }
 :root[data-theme="light"] .download-gate-proceed,
 :root[data-theme="light"] .download-gate-x{
-  background:#4f46e5;border-color:#4f46e5;color:#fff;
+  background:#16852A;border-color:#16852A;color:#fff;
 }
 :root[data-theme="light"] .download-gate-proceed:hover,
 :root[data-theme="light"] .download-gate-x:hover{
-  background:#4338ca;border-color:#4338ca;color:#fff;
+  background:#126d25;border-color:#126d25;color:#fff;
 }
-:root[data-theme="light"] .download-gate-ack input{accent-color:#4f46e5}
+:root[data-theme="light"] .download-gate-ack input{accent-color:#16852A}
