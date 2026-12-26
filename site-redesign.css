@@ -1127,7 +1127,7 @@ a,button{ -webkit-tap-highlight-color:transparent }
 .hero-content h1 span{
   color:#f4f7f4;
   border-bottom:4px solid var(--accent);
-  padding-bottom:3px;
+  padding-bottom:10px;
 }
 .hero-description{
   max-width:450px;
