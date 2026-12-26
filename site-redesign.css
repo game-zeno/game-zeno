@@ -1861,3 +1861,7 @@ body:not(.guide-page) .site-header .nav-link.active:after{
 :root[data-theme="light"] body:not(.guide-page) .site-header .nav-link{color:#b8c0bb}
 :root[data-theme="light"] body:not(.guide-page) .site-header .nav-link:hover,
 :root[data-theme="light"] body:not(.guide-page) .site-header .nav-link.active{color:#fff}
+
+
+/* Give the hero description a little more breathing room below the headline. */
+.hero-description{margin-top:9px}
