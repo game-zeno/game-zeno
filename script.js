@@ -499,6 +499,10 @@ async function getCatalogueRows() {
   } catch (error) {}
   return rows;
 }
+async function loadHomepageAnnouncement(){
+  try{const {data,error}=await memberDb.from('site_announcement').select('label,title,body,is_published').eq('slot','homepage').maybeSingle();if(error)throw error;const section=document.getElementById('announcements');if(!data||!data.is_published){if(section)section.hidden=true;return;}const label=document.getElementById('announcementLabelText'),title=document.getElementById('announcementTitleText'),body=document.getElementById('announcementBodyText');if(label)label.textContent=data.label||'SITE NOTICE';if(title)title.textContent=data.title||'';if(body)body.textContent=data.body||'';if(section)section.hidden=false;}catch(error){console.warn('Could not load homepage announcement:',error);}
+}
+
 async function initializeGameCatalogue() {
   await loadDownloadSafetyProfiles(true);
   const rows = await getCatalogueRows();
@@ -672,6 +676,7 @@ async function authorizeMemberSession(session) {
     if (!siteCatalogueLoaded) {
       memberGateMessage('Membership confirmed. Loading the catalogue…');
       await initializeGameCatalogue();
+      await loadHomepageAnnouncement();
       siteCatalogueLoaded = true;
     }
     memberGate.hidden = true;
