@@ -2453,3 +2453,8 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 .site-header .brand-mark{
   transform:scale(4.2);
 }
+
+
+/* Keep the login wordmark hidden until the original logo image has loaded. */
+.member-brand-wordmark{visibility:hidden}
+.member-brand.logo-loaded .member-brand-wordmark{visibility:visible}
