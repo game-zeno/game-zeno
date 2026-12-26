@@ -507,7 +507,7 @@ a,button{ -webkit-tap-highlight-color:transparent }
 
 /* Brand wordmark — no separate G icon beside the full name. */
 .brand{gap:0}
-.brand-copy strong{font:800 21px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.18em;color:#f2f4f2}
+.brand-copy strong{font:600 21px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.18em;color:#f2f4f2}
 .brand-copy small{margin-top:6px;font-size:7px;letter-spacing:.22em;color:#879397}
 .member-brand{display:block;margin-bottom:36px}
 .member-brand-wordmark strong{display:block;font:800 24px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.2em;color:#f2f4f2}
@@ -1420,7 +1420,7 @@ body:not(.guide-page) .site-header .brand-copy{
 body:not(.guide-page) .site-header .brand-copy strong{
   display:block;margin:0;padding:0;
   color:#f3f6f3;
-  font:900 20px/1 "Barlow Condensed",Impact,sans-serif;
+  font:600 20px/1 "Barlow Condensed",Impact,sans-serif;
   letter-spacing:.12em;white-space:nowrap;
 }
 body:not(.guide-page) .site-header .brand-copy small{
