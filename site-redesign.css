@@ -2363,3 +2363,7 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 :root[data-theme="light"] body:not(.guide-page) .how-section .step-card-link:focus-visible{
   outline-color:#777 !important;
 }
+
+:root[data-theme="light"] body:not(.guide-page) .how-section .section-kicker{
+  color:#777 !important;
+}
