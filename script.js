@@ -1,3 +1,16 @@
+/* Reveal the login wordmark only after its logo image is ready. */
+(() => {
+  const brand = document.querySelector('.member-brand');
+  const logo = brand?.querySelector('.member-brand-logo');
+  if (!brand || !logo) return;
+  const revealWordmark = () => brand.classList.add('logo-loaded');
+  if (logo.complete && logo.naturalWidth > 0) {
+    revealWordmark();
+  } else {
+    logo.addEventListener('load', revealWordmark, { once: true });
+  }
+})();
+
 /*
  * Game Zeno catalogue replica
  * Catalogue titles and sections are transcribed from the public reference page.
