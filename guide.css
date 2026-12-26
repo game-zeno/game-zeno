@@ -202,3 +202,51 @@
 @media(max-width:720px){
   :root[data-theme="light"] .guide-index a{border-color:#cbd5cd}
 }
+
+
+/* FAQs page: use indigo for the light-mode accent only. */
+:root[data-theme="light"]{
+  --accent:#4f46e5;
+  --accent-strong:#6366f1;
+  --accent-soft:#eef2ff;
+}
+:root[data-theme="light"] .guide-hero{
+  background:radial-gradient(ellipse at 82% 50%,rgba(79,70,229,.09),transparent 34%),linear-gradient(110deg,#f1f2fa,#e6e9f7 60%,#f5f5fb);
+}
+:root[data-theme="light"] .guide-hero-mark i{background:#4f46e5;filter:drop-shadow(0 0 14px rgba(79,70,229,.35))}
+:root[data-theme="light"] .guide-section-heading h2 span,
+:root[data-theme="light"] .guide-intro h2 span,
+:root[data-theme="light"] .guide-end h2 span,
+:root[data-theme="light"] .guide-index a span,
+:root[data-theme="light"] .guide-resource-kicker,
+:root[data-theme="light"] .guide-video-label,
+:root[data-theme="light"] .guide-video-link,
+:root[data-theme="light"] .guide-video-link span,
+:root[data-theme="light"] .guide-home-link,
+:root[data-theme="light"] .guide-subsection-tag{
+  color:#4f46e5;
+}
+:root[data-theme="light"] .guide-section-heading h2 span{
+  border-color:#4f46e5;
+}
+:root[data-theme="light"] .guide-index a:hover{
+  background:#eef2ff;color:#26245b;border-color:#c7c8f5;
+}
+:root[data-theme="light"] .guide-steps li{
+  border-left-color:#4f46e5;
+}
+:root[data-theme="light"] .guide-steps li:before{color:#4f46e5}
+:root[data-theme="light"] .guide-tip{
+  background:#eef2ff;border-color:#d3d4fa;border-left-color:#4f46e5;color:#37406a;
+}
+:root[data-theme="light"] .guide-tip strong{color:#3730a3}
+:root[data-theme="light"] .guide-resource,
+:root[data-theme="light"] .guide-video-card{
+  border-color:#d1d3f3;
+}
+:root[data-theme="light"] .guide-subsection{
+  background:#f0f1fb;border-color:#d5d6f1;
+}
+:root[data-theme="light"] .guide-subsection-tag{border-color:rgba(79,70,229,.4)}
+:root[data-theme="light"] .guide-home-link:hover,
+:root[data-theme="light"] .guide-video-link:hover{color:#3730a3}
