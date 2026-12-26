@@ -1865,3 +1865,10 @@ body:not(.guide-page) .site-header .nav-link.active:after{
 
 /* Give the hero description a little more breathing room below the headline. */
 .hero-description{margin-top:30px}
+
+
+/* Light theme: keep every heading monochrome for consistent contrast. */
+:root[data-theme="light"] body:not(.guide-page) :is(h1,h2,h3,h4,h5,h6),
+:root[data-theme="light"] body:not(.guide-page) :is(h1,h2,h3,h4,h5,h6) span {
+  color:#111a14 !important;
+}
