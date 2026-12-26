@@ -2458,3 +2458,20 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 /* Keep the login wordmark hidden until the original logo image has loaded. */
 .member-brand-wordmark{visibility:hidden}
 .member-brand.logo-loaded .member-brand-wordmark{visibility:visible}
+
+
+/* Login palette swap: page background takes the card shade, card takes the page shade. */
+.member-gate{
+  background:radial-gradient(ellipse at 50% 4%,rgba(169,183,174,.09),transparent 42%),#141a1f !important;
+}
+.member-gate-card{
+  background:#090c0f !important;
+  border-color:rgba(238,243,240,.16) !important;
+}
+:root[data-theme="light"] .member-gate{
+  background:radial-gradient(ellipse at 50% 8%,rgba(16,124,16,.1),transparent 48%),#fff !important;
+}
+:root[data-theme="light"] .member-gate-card{
+  background:#edf2ee !important;
+  border-color:#c4d0c6 !important;
+}
