@@ -238,8 +238,9 @@ async function createDownloadHost(){
     let provider=base,number=2;
     while(state.downloadCopySettings[provider])provider=base+'-'+number++;
     const defaults=window.GAMEZENO_DOWNLOAD_COPY_DEFAULTS||{};
+    const wording=window.GAMEZENO_DOWNLOAD_COPY_TEXT_DEFAULTS||defaults.datanodes||{};
     const settings={
-      ...(defaults.datanodes||{}),
+      ...wording,
       providerName:name,
       hostDisplayName:domain.toUpperCase(),
       hostDomain:domain,
