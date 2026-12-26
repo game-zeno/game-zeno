@@ -6,7 +6,6 @@
  */
 const groupNames = [
   "PRE-INSTALLED PC GAMES (A–Z)",
-  "MORE PRE-INSTALLED GAMES",
   "CLASSIC GAMES (A–Z)",
   "EMULATOR GAMES (A–Z)"
 ];
