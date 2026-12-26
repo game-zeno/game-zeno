@@ -4,12 +4,34 @@
 <section class="login-panel" id="loginPanel"><div class="panel-heading"><div><span class="step-label">SECURE ADMIN ACCESS</span><h2>ADMIN LOGIN</h2></div><span class="lock-mark">⌑</span></div><p class="panel-copy">Sign in with Supabase Auth. Only the authorised administrator can access this page.</p><form id="loginForm"><label class="field-label" for="loginEmail">ADMIN EMAIL</label><input class="field-input" id="loginEmail" type="email" autocomplete="username" required><label class="field-label" for="loginPassword">PASSWORD</label><input class="field-input" id="loginPassword" type="password" autocomplete="current-password" required><button class="primary-button" id="loginButton" type="submit">SIGN IN ↗</button></form><p class="status-message" id="loginStatus" role="status"></p><p class="form-hint" id="setupHint"></p></section>
 <section id="adminApp" hidden><nav class="admin-shortcut-bar" aria-label="Admin section shortcuts">
   <span class="admin-shortcut-label">JUMP TO</span>
+  <a href="#admin-announcement">What's Happening</a>
   <a href="#admin-link-health">Link Health <span>01</span></a>
   <a href="#admin-host-popup">Host Popup <span>02</span></a>
   <a href="#admin-catalogue">Game Catalogue <span>03</span></a>
   <a href="#admin-edit-panel">Game Editor <span>04</span></a>
 </nav>
 <div class="app-toolbar"><div><span class="step-label">CONNECTED ADMIN</span><strong id="signedInEmail">ADMIN</strong></div><button class="text-button" id="logoutButton" type="button">SIGN OUT</button></div>
+<section class="dashboard-section announcement-editor-section" id="admin-announcement">
+  <div class="section-head">
+    <div><span class="step-label">HOMEPAGE CONTENT / WHAT'S HAPPENING</span><h2>ANNOUNCEMENT EDITOR <small>HOMEPAGE NOTICE</small></h2></div>
+  </div>
+  <p class="dashboard-note">Edit the notice displayed on the homepage after a member signs in. Save it as a draft to hide it, or publish it to make it visible.</p>
+  <label class="field-label" for="announcementLabel">SMALL LABEL</label>
+  <input class="field-input" id="announcementLabel" maxlength="80" placeholder="SITE NOTICE">
+  <label class="field-label" for="announcementTitle">ANNOUNCEMENT TITLE</label>
+  <input class="field-input" id="announcementTitle" maxlength="160" placeholder="A short headline">
+  <label class="field-label" for="announcementBody">MESSAGE</label>
+  <textarea class="field-input" id="announcementBody" rows="4" maxlength="1200" placeholder="Write the notice members will see on the homepage."></textarea>
+  <label class="field-checkbox" for="announcementPublished">
+    <input id="announcementPublished" type="checkbox">
+    <span><strong>PUBLISH ON HOMEPAGE</strong><small>Turn this off to save the notice as a draft and hide it from members.</small></span>
+  </label>
+  <div class="field-actions">
+    <button class="text-button" id="reloadAnnouncement" type="button">RELOAD CURRENT</button>
+    <button class="primary-button" id="saveAnnouncement" type="button">SAVE ANNOUNCEMENT ↗</button>
+  </div>
+  <p class="status-message" id="announcementStatus" role="status"></p>
+</section>
 <section class="dashboard-section" id="admin-link-health"><div class="section-head"><div><span class="step-label">01 / LINK HEALTH</span><h2>LINK STATUS <small id="checkedAt">NOT CHECKED YET</small></h2></div><button class="primary-button" id="checkAllLinks" type="button">CHECK ALL LINKS + SIZES ↻</button></div>
 <div class="stats-grid"><article class="stat-card"><span>WORKING</span><strong id="workingCount">—</strong><small>Destination responded</small></article><article class="stat-card stat-danger"><span>NOT FOUND</span><strong id="notFoundCount">—</strong><small>404, 410 or removed page</small></article><article class="stat-card stat-warn"><span>NEEDS REVIEW</span><strong id="reviewCount">—</strong><small>Blocked, timeout or server error</small></article><article class="stat-card"><span>NOT CHECKED</span><strong id="uncheckedCount">—</strong><small>No result yet</small></article></div>
 <div class="progress-panel" id="progressPanel" hidden><div class="progress-top"><strong id="progressLabel">Preparing scan…</strong><span id="progressValue">0%</span></div><div class="progress-track"><span id="progressFill"></span></div></div>
