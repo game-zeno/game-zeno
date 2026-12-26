@@ -206,14 +206,14 @@
 
 /* FAQs page: use indigo for the light-mode accent only. */
 :root[data-theme="light"]{
-  --accent:#4f46e5;
-  --accent-strong:#6366f1;
-  --accent-soft:#eef2ff;
+  --accent:#16852A;
+  --accent-strong:#21943A;
+  --accent-soft:#eff7f0;
 }
 :root[data-theme="light"] .guide-hero{
-  background:radial-gradient(ellipse at 82% 50%,rgba(79,70,229,.09),transparent 34%),linear-gradient(110deg,#f1f2fa,#e6e9f7 60%,#f5f5fb);
+  background:radial-gradient(ellipse at 82% 50%,rgba(22,133,42,.09),transparent 34%),linear-gradient(110deg,#f1f6f2,#e7f0e8 60%,#f5f8f5);
 }
-:root[data-theme="light"] .guide-hero-mark i{background:#4f46e5;filter:drop-shadow(0 0 14px rgba(79,70,229,.35))}
+:root[data-theme="light"] .guide-hero-mark i{background:#16852A;filter:drop-shadow(0 0 14px rgba(22,133,42,.35))}
 :root[data-theme="light"] .guide-section-heading h2 span,
 :root[data-theme="light"] .guide-intro h2 span,
 :root[data-theme="light"] .guide-end h2 span,
@@ -224,29 +224,29 @@
 :root[data-theme="light"] .guide-video-link span,
 :root[data-theme="light"] .guide-home-link,
 :root[data-theme="light"] .guide-subsection-tag{
-  color:#4f46e5;
+  color:#16852A;
 }
 :root[data-theme="light"] .guide-section-heading h2 span{
-  border-color:#4f46e5;
+  border-color:#16852A;
 }
 :root[data-theme="light"] .guide-index a:hover{
-  background:#eef2ff;color:#26245b;border-color:#c7c8f5;
+  background:#eff7f0;color:#23462a;border-color:#c6dfca;
 }
 :root[data-theme="light"] .guide-steps li{
-  border-left-color:#4f46e5;
+  border-left-color:#16852A;
 }
-:root[data-theme="light"] .guide-steps li:before{color:#4f46e5}
+:root[data-theme="light"] .guide-steps li:before{color:#16852A}
 :root[data-theme="light"] .guide-tip{
-  background:#eef2ff;border-color:#d3d4fa;border-left-color:#4f46e5;color:#37406a;
+  background:#eff7f0;border-color:#d3e7d6;border-left-color:#16852A;color:#37406a;
 }
-:root[data-theme="light"] .guide-tip strong{color:#3730a3}
+:root[data-theme="light"] .guide-tip strong{color:#145a25}
 :root[data-theme="light"] .guide-resource,
 :root[data-theme="light"] .guide-video-card{
-  border-color:#d1d3f3;
+  border-color:#cbdcca;
 }
 :root[data-theme="light"] .guide-subsection{
-  background:#f0f1fb;border-color:#d5d6f1;
+  background:#edf5ee;border-color:#cbdcca;
 }
-:root[data-theme="light"] .guide-subsection-tag{border-color:rgba(79,70,229,.4)}
+:root[data-theme="light"] .guide-subsection-tag{border-color:rgba(22,133,42,.4)}
 :root[data-theme="light"] .guide-home-link:hover,
-:root[data-theme="light"] .guide-video-link:hover{color:#3730a3}
+:root[data-theme="light"] .guide-video-link:hover{color:#145a25}
