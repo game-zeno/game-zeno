@@ -2367,3 +2367,21 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 :root[data-theme="light"] body:not(.guide-page) .how-section .section-kicker{
   color:#777 !important;
 }
+
+
+/* Login brand: use the transparent PNG as a standalone mark, without a black tile. */
+.member-brand-logo{
+  display:block;
+  flex:0 0 auto;
+  width:52px;
+  height:61px;
+  object-fit:contain;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0;
+  box-shadow:none !important;
+  filter:none !important;
+}
+@media(max-width:540px){
+  .member-brand-logo{width:46px;height:54px}
+}
