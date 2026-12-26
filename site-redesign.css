@@ -1763,3 +1763,101 @@ body:not(.guide-page) .site-header .nav-link.active:after{
 :root[data-theme="light"] body:not(.guide-page) .site-footer .footer-right a{
   color:#d0d7d2;
 }
+
+
+/* Light theme accent: indigo. Dark theme keeps the Xbox-green palette. */
+:root[data-theme="light"]{
+  --accent:#4f46e5;
+  --accent-strong:#6366f1;
+  --accent-soft:#eef2ff;
+  --accent-border:rgba(79,70,229,.30);
+}
+:root[data-theme="light"] body:not(.guide-page) .announcement-bar{
+  background:#4f46e5;color:#fff;
+}
+:root[data-theme="light"] body:not(.guide-page) .announcement-dot{
+  background:#fff;box-shadow:0 0 0 4px rgba(79,70,229,.16);
+}
+:root[data-theme="light"] body:not(.guide-page) .announcement-divider,
+:root[data-theme="light"] body:not(.guide-page) .section-kicker,
+:root[data-theme="light"] body:not(.guide-page) .hero-content .eyebrow{
+  color:#4f46e5;
+}
+:root[data-theme="light"] body:not(.guide-page) .eyebrow-line,
+:root[data-theme="light"] body:not(.guide-page) .hero-content h1 span{
+  border-color:#4f46e5;background-color:#4f46e5;
+}
+:root[data-theme="light"] body:not(.guide-page) .hero-content h1 span{
+  background:transparent;
+}
+:root[data-theme="light"] body:not(.guide-page) .hero-actions .button-primary,
+:root[data-theme="light"] body:not(.guide-page) .member-google-button,
+:root[data-theme="light"] body:not(.guide-page) .admin-redirect-open{
+  background:#4f46e5;border-color:#4f46e5;color:#fff;
+}
+:root[data-theme="light"] body:not(.guide-page) .hero-actions .button-primary:hover,
+:root[data-theme="light"] body:not(.guide-page) .member-google-button:hover,
+:root[data-theme="light"] body:not(.guide-page) .admin-redirect-open:hover{
+  background:#4338ca;border-color:#4338ca;color:#fff;
+}
+:root[data-theme="light"] body:not(.guide-page) .hero-actions .button-quiet{
+  border-color:rgba(79,70,229,.32);
+}
+:root[data-theme="light"] body:not(.guide-page) .hero-actions .button-quiet:hover,
+:root[data-theme="light"] body:not(.guide-page) .hero-actions .button-quiet span,
+:root[data-theme="light"] body:not(.guide-page) .member-gate-kicker,
+:root[data-theme="light"] body:not(.guide-page) .admin-redirect-kicker,
+:root[data-theme="light"] body:not(.guide-page) .member-brand-mark span{
+  color:#4f46e5;
+}
+:root[data-theme="light"] body:not(.guide-page) .step-icon,
+:root[data-theme="light"] body:not(.guide-page) .closing-mark{
+  color:#4f46e5;border-color:rgba(79,70,229,.55);
+}
+:root[data-theme="light"] body:not(.guide-page) .step-card:hover,
+:root[data-theme="light"] body:not(.guide-page) .new-game-card:hover{
+  border-color:rgba(79,70,229,.48);
+}
+:root[data-theme="light"] body:not(.guide-page) .guide-footnote span,
+:root[data-theme="light"] body:not(.guide-page) .text-link,
+:root[data-theme="light"] body:not(.guide-page) .live-tag,
+:root[data-theme="light"] body:not(.guide-page) .notice-footer b,
+:root[data-theme="light"] body:not(.guide-page) .library-count strong,
+:root[data-theme="light"] body:not(.guide-page) .search-icon,
+:root[data-theme="light"] body:not(.guide-page) .catalogue-open,
+:root[data-theme="light"] body:not(.guide-page) .empty-state>div,
+:root[data-theme="light"] body:not(.guide-page) .round-arrow,
+:root[data-theme="light"] body:not(.guide-page) .community-heading h2 span,
+:root[data-theme="light"] body:not(.guide-page) .community-card-arrow{
+  color:#4f46e5;
+}
+:root[data-theme="light"] body:not(.guide-page) .live-tag i,
+:root[data-theme="light"] body:not(.guide-page) .community-footnote-line{
+  background:#4f46e5;
+}
+:root[data-theme="light"] body:not(.guide-page) .announcement-card,
+:root[data-theme="light"] body:not(.guide-page) .step-icon,
+:root[data-theme="light"] body:not(.guide-page) .button-outline,
+:root[data-theme="light"] body:not(.guide-page) .search-box:focus-within{
+  border-color:rgba(79,70,229,.32);
+}
+:root[data-theme="light"] body:not(.guide-page) .catalogue-card:hover{
+  border-color:rgba(79,70,229,.45);
+}
+:root[data-theme="light"] body:not(.guide-page) .letter-button:hover,
+:root[data-theme="light"] body:not(.guide-page) .letter-button.active,
+:root[data-theme="light"] body:not(.guide-page) .button-outline:hover{
+  background:#4f46e5;border-color:#4f46e5;color:#fff;
+}
+:root[data-theme="light"] body:not(.guide-page) .member-brand-mark,
+:root[data-theme="light"] body:not(.guide-page) .admin-redirect-open{
+  border-color:#4f46e5;
+}
+:root[data-theme="light"] body:not(.guide-page) .site-header .nav-link,
+:root[data-theme="light"] body:not(.guide-page) .site-header .nav-link:hover,
+:root[data-theme="light"] body:not(.guide-page) .site-header .nav-link.active{
+  color:inherit;
+}
+:root[data-theme="light"] body:not(.guide-page) .site-header .nav-link{color:#b8c0bb}
+:root[data-theme="light"] body:not(.guide-page) .site-header .nav-link:hover,
+:root[data-theme="light"] body:not(.guide-page) .site-header .nav-link.active{color:#fff}
