@@ -2418,7 +2418,7 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 }
 
 
-/* Slightly enlarge only the header logo to match its older visual presence. */
+/* Keep the header logo slightly smaller while preserving the original PNG canvas. */
 .site-header .brand-mark{
-  transform:scale(5.6);
+  transform:scale(5.1);
 }
