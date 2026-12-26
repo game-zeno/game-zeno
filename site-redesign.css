@@ -2385,3 +2385,7 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 @media(max-width:540px){
   .member-brand-logo{width:46px;height:54px}
 }
+
+:root[data-theme="light"] .member-brand-logo{
+  filter:invert(1) !important;
+}
