@@ -381,3 +381,10 @@
     border-color:rgba(235,241,239,.09);
   }
 }
+
+
+/* Light theme: keep every heading monochrome for consistent contrast. */
+:root[data-theme="light"] body.guide-page :is(h1,h2,h3,h4,h5,h6),
+:root[data-theme="light"] body.guide-page :is(h1,h2,h3,h4,h5,h6) span {
+  color:#111a14 !important;
+}
