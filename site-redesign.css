@@ -2401,3 +2401,18 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
   border-color:#c4d0c6;
   box-shadow:0 20px 60px rgba(22,40,26,.12);
 }
+
+
+/* Display the exact Issue #2 PNG without cropping its transparent canvas. */
+.member-brand-logo,
+.site-header .brand-mark{
+  transform:scale(5.1);
+  transform-origin:center center;
+  pointer-events:none;
+}
+.site-header .brand-mark{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  filter:none !important;
+}
