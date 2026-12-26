@@ -2403,13 +2403,44 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 }
 
 
-/* Display the exact Issue #2 PNG without cropping its transparent canvas. */
-.member-brand-logo,
-.site-header .brand-mark{
-  transform:scale(5.1);
+/* Display the exact Issue #2 PNG canvas while keeping login branding in one tidy row. */
+.member-brand-logo-wrap{
+  position:relative;
+  display:block;
+  flex:0 0 46px;
+  width:46px;
+  height:54px;
+  overflow:visible;
+}
+.member-brand-logo{
+  position:absolute;
+  display:block;
+  left:-94px;
+  top:-60.75px;
+  width:234px;
+  height:175.5px;
+  max-width:none;
+  object-fit:fill;
+  transform:none !important;
   transform-origin:center center;
   pointer-events:none;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  filter:none !important;
 }
+.member-brand-wordmark strong{
+  display:block;
+  font-size:19px;
+  line-height:1;
+  letter-spacing:.16em;
+}
+.member-brand-wordmark small{
+  margin-top:5px;
+  font-size:8px;
+  letter-spacing:.18em;
+}
+
 .site-header .brand-mark{
   background:transparent !important;
   border:0 !important;
@@ -2418,7 +2449,7 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 }
 
 
-/* Header mark: a little smaller than the previous header sizing. */
+/* Header mark: slightly reduced, without changing its source artwork or layout box. */
 .site-header .brand-mark{
-  transform:scale(4.6);
+  transform:scale(4.2);
 }
