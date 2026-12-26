@@ -417,3 +417,41 @@ a[data-download-gate]{cursor:pointer}
 :root[data-theme="light"] .download-gate-proceed{background:#107c10;border-color:#107c10;color:#fff}
 :root[data-theme="light"] .download-gate-proceed:disabled{background:#e3e9e4;border-color:#c1ccc3;color:#66746a}
 :root[data-theme="light"] .download-gate-footnote{color:#4b5a50}
+
+
+/* Download safety popup: indigo accent in light mode. */
+:root[data-theme="light"]{
+  --accent:#4f46e5;
+  --accent-strong:#6366f1;
+  --accent-soft:#eef2ff;
+}
+:root[data-theme="light"] .download-gate-kicker,
+:root[data-theme="light"] .download-gate-video-heading strong,
+:root[data-theme="light"] .download-gate-warning strong,
+:root[data-theme="light"] .download-gate-reminders li::marker,
+:root[data-theme="light"] .download-gate-ublock-kicker,
+:root[data-theme="light"] .download-gate-ublock b{
+  color:#4f46e5;
+}
+:root[data-theme="light"] .download-gate-warning{
+  background:#eef2ff;border-left-color:#4f46e5;
+}
+:root[data-theme="light"] .download-gate-warning strong{color:#3730a3}
+:root[data-theme="light"] .download-gate-ublock{
+  background:#f2f2ff;border-color:#c9caf4;
+}
+:root[data-theme="light"] .download-gate-ublock:hover{
+  background:#e9eaff;border-color:#4f46e5;
+}
+:root[data-theme="light"] .download-gate-ack{
+  background:#eef2ff;border-color:#c9caf4;
+}
+:root[data-theme="light"] .download-gate-proceed,
+:root[data-theme="light"] .download-gate-x{
+  background:#4f46e5;border-color:#4f46e5;color:#fff;
+}
+:root[data-theme="light"] .download-gate-proceed:hover,
+:root[data-theme="light"] .download-gate-x:hover{
+  background:#4338ca;border-color:#4338ca;color:#fff;
+}
+:root[data-theme="light"] .download-gate-ack input{accent-color:#4f46e5}
