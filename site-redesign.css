@@ -2389,3 +2389,12 @@ body:not(.guide-page) .how-section .step-card-link:focus-visible{
 :root[data-theme="light"] .member-brand-logo{
   filter:invert(1) !important;
 }
+
+
+/* Header logo PNG has transparency: let the header surface show through. */
+body .site-header .brand-mark{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+}
