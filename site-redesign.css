@@ -2286,3 +2286,80 @@ body:not(.guide-page) .step-card-link-hint b{
 body:not(.guide-page) .step-card-link:hover .step-card-link-hint b{
   transform:translate(3px,-2px);
 }
+
+
+/* How to Get Started: monochrome treatment to match the footer. */
+body:not(.guide-page) .how-section .section-kicker,
+body:not(.guide-page) .how-section .step-number{
+  color:#929292 !important;
+}
+body:not(.guide-page) .how-section .section-heading-row h2,
+body:not(.guide-page) .how-section .section-heading-row h2 span,
+body:not(.guide-page) .how-section .step-card h3{
+  color:#f4f4f4 !important;
+}
+body:not(.guide-page) .how-section .step-card{
+  color:#f4f4f4;
+  background:#0b0b0b;
+  border-color:#303030 !important;
+  box-shadow:none !important;
+}
+body:not(.guide-page) .how-section .step-card:hover,
+body:not(.guide-page) .how-section .step-card:focus-visible{
+  color:#fff;
+  background:#141414;
+  border-color:#777 !important;
+  box-shadow:none !important;
+}
+body:not(.guide-page) .how-section .step-icon{
+  color:#fff !important;
+  background:#292929 !important;
+  border-color:#444 !important;
+}
+body:not(.guide-page) .how-section .step-card p{
+  color:#aaa !important;
+}
+body:not(.guide-page) .how-section .step-card-link-hint,
+body:not(.guide-page) .how-section .step-card-link-hint b{
+  color:#ccc !important;
+}
+body:not(.guide-page) .how-section .step-card-link:focus-visible{
+  outline:2px solid #aaa !important;
+  outline-offset:4px;
+}
+
+/* Keep the same monochrome palette when the main site is in light mode. */
+:root[data-theme="light"] body:not(.guide-page) .how-section .section-heading-row h2,
+:root[data-theme="light"] body:not(.guide-page) .how-section .section-heading-row h2 span,
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-card h3{
+  color:#171717 !important;
+}
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-card{
+  color:#171717;
+  background:#fff;
+  border-color:#d0d0d0 !important;
+}
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-card:hover,
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-card:focus-visible{
+  color:#111;
+  background:#f7f7f7;
+  border-color:#777 !important;
+}
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-icon{
+  color:#252525 !important;
+  background:#f0f0f0 !important;
+  border-color:#c9c9c9 !important;
+}
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-card p{
+  color:#666 !important;
+}
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-number{
+  color:#777 !important;
+}
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-card-link-hint,
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-card-link-hint b{
+  color:#444 !important;
+}
+:root[data-theme="light"] body:not(.guide-page) .how-section .step-card-link:focus-visible{
+  outline-color:#777 !important;
+}
