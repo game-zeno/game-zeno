@@ -290,3 +290,23 @@ body{background:var(--admin-bg);color:var(--admin-text);font-family:var(--font)}
 /* Xbox-inspired admin accent palette. */
 :root{--green:#52b043}
 :root[data-theme="light"] .download-copy-group[open]>summary{color:#107c10}
+
+
+/* Admin light mode shares the indigo accent; dark mode remains Xbox green. */
+:root[data-theme="light"]{
+  --green:#4f46e5;
+  --admin-accent:#4f46e5;
+}
+:root[data-theme="light"] .download-copy-group[open]>summary,
+:root[data-theme="light"] .admin-shortcut-bar a:hover span{
+  color:#4f46e5;
+}
+:root[data-theme="light"] .field-checkbox input,
+:root[data-theme="light"] input[type="checkbox"],
+:root[data-theme="light"] input[type="radio"]{
+  accent-color:#4f46e5;
+}
+:root[data-theme="light"] .admin-shortcut-bar a:hover{
+  border-color:rgba(79,70,229,.45);
+  background:rgba(79,70,229,.07);
+}
